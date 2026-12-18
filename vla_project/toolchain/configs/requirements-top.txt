@@ -1,0 +1,8 @@
+uv
+pytest
+idna
+duckdb
+rerun-sdk==0.28.2
+av
+tensorboard
+pin==3.8.0

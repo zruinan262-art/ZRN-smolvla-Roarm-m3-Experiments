@@ -1,0 +1,14 @@
+<section class="card"><h2>留出集 · 预测方案对照</h2>
+<div class="row"><label>样本　<select id="group"><option>全部</option><option>近静止</option><option>运动</option><option>有历史</option></select></label>
+<label>逐轴指标　<select id="measure"><option value="mae">MAE</option><option value="rmse">RMSE</option></select></label>
+<b id="count"></b></div>
+<div class="scroll"><table id="baselines"></table></div>
+<p class="note">每个预测步按相邻两帧的最大关节变化分组，≤ 0.25° 为近静止。11 窗口 × 10 步包含重复目标，等权计分。恒速只用前一个合格步的角度差外推。槽 291、352、412 缺合格历史，退回保持姿态。选择“有历史”可在其余 8 窗口比较纯恒速。<a href="errors.csv">下载逐轴误差</a></p>
+<h3>训练片段覆盖了哪些姿态</h3><div class="scroll"><table id="ranges"></table></div>
+<p class="note">J4 留出目标全部超出训练样本的取值范围，J3 有 90 / 110 步在范围外。两轴贡献了 Step 100 绝对误差总量的 62.4%。这里比较数据分布，不代表硬件越限。</p>
+<h3>逐窗口查看预测</h3>
+<div class="row"><label>起始槽　<select id="slot"></select></label><label>关节　<select id="axis"></select></label><b id="hist"></b></div>
+<div class="legend"><span style="color:#142738">实测</span><span style="color:#9961ba">保持</span><span style="color:#c68816">恒速</span><span class="red">Step 0</span><span class="teal" id="chosen"></span></div>
+<div id="overlay"></div><p class="note">横轴为未来秒数。上方检查点选择控制绿色曲线。这里独立选择留出窗口，下方三维视图使用页首固定样本。</p>
+<div class="split"><div><h3>检查点误差</h3><div class="scroll"><table id="trend"></table></div><p class="note">固定训练子样本 10 窗口与全部留出 11 窗口。第 25 步未存权重。训练与留出不共享观测，间隔 5.79 秒。</p></div>
+<div><h3>输入消融 · 3 个窗口</h3><div class="scroll"><table id="abl"></table></div><p class="note">槽 291、352、412。变化量为相对完整输入的预测平均绝对差。灰图像素为 128，状态替换为训练均值。其余输入与噪声不变。</p></div></div></section>

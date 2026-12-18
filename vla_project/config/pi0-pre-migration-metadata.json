@@ -1,0 +1,31 @@
+{
+  "record_kind": "fixed_revision_config_and_lfs_metadata",
+  "repository": "lerobot/pi0_old",
+  "revision": "8f50aacbe079a026391616cf22453de528f2a873",
+  "config_evidence": "https://huggingface.co/lerobot/pi0_old/resolve/8f50aacbe079a026391616cf22453de528f2a873/config.json",
+  "observed_config": {
+    "type": "pi0",
+    "input_features": {},
+    "output_features": {},
+    "chunk_size": 50,
+    "n_action_steps": 50,
+    "max_state_dim": 32,
+    "max_action_dim": 32,
+    "resize_imgs_with_padding": [
+      224,
+      224
+    ],
+    "tokenizer_max_length": 48,
+    "normalization_mapping": {
+      "VISUAL": "IDENTITY",
+      "STATE": "MEAN_STD",
+      "ACTION": "MEAN_STD"
+    }
+  },
+  "tokenizer_repository_from_waveshare": "google/paligemma-3b-pt-224",
+  "weight_name": "model.safetensors",
+  "weight_size_bytes": 14005620648,
+  "weight_sha256": "229db1ecbab7025e02a6bc7e251dce6ca2a8102351b78ada462d2a5a46440b72",
+  "runtime_validation": "weights_and_real_inference_pending",
+  "local_config": "pi0-pre-migration-config.json"
+}

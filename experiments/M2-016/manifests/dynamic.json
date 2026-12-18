@@ -1,0 +1,1 @@
+{"start":1797603570,"train_deadline":1797607170,"deadline":1797610770,"min":800,"max":2000,"interval":200,"criterion":"2 successive gains vs best <2% after min steps or projected budget","weights":{"mae":0.1,"moving":0.1,"j6":0.25,"grasp":0.15,"closing":0.1,"carry":0.1,"release":0.2}}

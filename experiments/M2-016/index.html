@@ -1,0 +1,22 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>M2-016 · 两轮抓放对比</title><link rel=stylesheet href=theme.css>
+<style>
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(385px,100%),1fr));gap:20px}.stage{background:#e8eff2;position:relative;aspect-ratio:1.35;touch-action:none;cursor:grab}.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+img,video,svg{max-width:100%}video{width:100%}#seek{flex:1;accent-color:#009583}section{overflow:auto}h2{margin-top:10px}.stat{font-size:18px;font-weight:600;color:#03776b}header a{margin-right:18px}#photo{width:136px}table{white-space:nowrap}td{text-align:right}#langplot{display:flex;flex-wrap:wrap}#langplot svg{width:min(500px,100%)}
+</style><main>
+<header><small>ROARM M3-S　 /　 M2-015 → M2-016　 /　 CPU · 5 Hz</small><h1>第二轮抓放实验</h1><p>公开版保留数值轨迹和模拟图像，已省略原始相机画面。</p><p id=summary></p>
+<a href="reports/report.html">验收报告</a><a href=loss.html>训练监控</a><a href="../M2-015/README.md">数据诊断</a><a href="../M2-014/summary.json">第一轮</a></header>
+<section class=card><h2>M2-016-GOAL-001 · 六任务挑战</h2><p id=ratio></p><div id=goal></div><p>只在抓取、抬升、持球搬运、框上释放、稳定落框且无违规时计成功。每项展示首次成功或进展最远的失败。球半径 22 mm、质量 25 g、摩擦及坐标均为仿真假设。<a href="simulation/challenge/progress.json">全部尝试</a></p><p>14 次未接近，4 次接近未触指，3 次触指后未能夹持。TASK-03 最后一次因时间预算截断，已计入分母。9 次发生桌面拦截，3 次出现大于 0.5 mm 的球臂穿透。无稳定抓取或放置。</p></section>
+<section class=card><h2>三维轨迹</h2>
+<div class=row><select id=task></select><select id=mode><option value=goal>挑战 · 精选仿真</option><option value=bullet>第二轮 · 首次动力学闭环</option><option value=ref>同条件运动学 · 红球左框</option><option value=e>E 真实观测 · 同窗预测</option><option value=d>D 固定窗口 · 训练阶段</option></select><select id=model></select><select id=slot></select></div>
+<p id=note></p><div class=pair><div class=stage><canvas id=arm width=864 height=640></canvas><canvas width=864 height=640></canvas></div>
+<div><div class=row><img id=photo><div><b id=timer></b><div id=tcp></div><div class=stat id=distance></div></div></div><p id=joint></p><p id=event></p><small>拖动旋转，滚轮缩放。物体位置为估计值。橙线为对照，青线为当前轨迹。</small><div id=dist></div></div></div>
+<div class=row><button id=play>播放</button><button id=reset>回到开头</button><input type=range id=seek min=0 value=0><select id=speed><option>1</option><option>0.25</option><option>2</option><option>5</option><option>10</option></select>倍速</div>
+<div class=pair><div>六轴对比（°） <select id=axis></select><div id=qchart></div></div><div>J6 开度角（°）<div id=grip></div></div></div></section>
+<section class=card><h2>首轮六次动力学尝试</h2><p>六条指令使用同一起点。接触帧按 5 Hz 汇总，双指持续接触和随夹爪抬升分别判断。仅接近球心不计成功。</p><div id=phys></div></section>
+<section class=card><h2>相同观测，预测未来 1 秒</h2><p>E 已参与历史分析，仅复评。统计每个窗口的前五步，单位为度。破折号表示没有相应样本。</p><select id=metric></select><div id=scores></div><a href=reports/evaluation.json>全部指标及开合检测</a><p>第一轮与第二轮最佳的 J6 平均误差为 3.22° 和 2.52°。明显闭合命中从 6/14 降至 2/14，未发现可比的明显释放事件。</p></section>
+<section class=card><h2>只改变语言指令</h2><div class=row><select id=phase><option value=approach>接近</option><option value=carry>搬运</option></select><select id=seed><option>7014</option><option>7015</option><option>7016</option></select></div><p>红、绿、蓝对应目标颜色。实线左框，虚线右框。横轴 Y，纵轴 X，原点为输入姿态的 TCP。</p><div id=langplot></div><div id=langstat></div><p>三色顺序 0/6。搬运阶段左右相对次序 9/9，但第二轮只有 3/18 条预测缩短了到目标框的距离，且指令波动低于随机波动。两种选择能力均未通过。换图引起约 0.48～0.67° 差异，换状态约 11.36～11.49°，提示较依赖关节状态。</p></section>
+<section class=card><h2>训练数据与采样</h2><p>完整窗口　ABC 1,345 → 1,977　 /　 D 497 → 699　 /　 E 352 → 577</p><p>释放主边覆盖 2/24 → 3/24。旧统计使用释放后的窗口起点，计为 3/24。保留人工辅助与派生动作标记，按原始连续段切分。</p><p id=sampling></p>
+<a href=reports/phases.csv>逐条阶段明细</a>　<a href=../M2-015/visual.json>输入张量摘要</a>　<a href=selection.json>D 检查点选择</a>　<a href=manifests/check.json>回读校验</a>
+<div class=row><img width=240 src=simulation/reference.png alt=运动学>运动学<img width=240 src=simulation/bullet.png alt=动力学>动力学</div></section>
+
+</main><script src=scene.js></script><script src=arm.js></script><script src=chart.js></script><script src=data16.js></script><script src=challenge.js></script><script src=ui16.js></script></html>

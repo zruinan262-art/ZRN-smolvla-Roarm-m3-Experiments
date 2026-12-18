@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src file: 'self' data:; media-src file: 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>红球入左筐 · 示教与预测复核</title>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<header><div class="shell top"><div><div class="over"><span class="emblem"><i></i><i></i><i></i></span>ROARM M3-S　/　SMOLVLA　<span>001</span></div>
+<h1>红球入左筐 <span>示教与预测复核</span></h1></div>
+<div class="lock"><svg width="15" height="17" viewBox="0 0 16 18" aria-hidden="true"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M4 8V5a4 4 0 1 1 8 0v3"/></svg>
+Action Adapter 已锁定　·　实机指令 0</div></div>
+<div class="shell"><nav id="nav" aria-label="工作区"><button data-tab="review" aria-pressed="true">示教复核</button><button data-tab="trace">指令回放</button><button data-tab="compare">版本对照</button><button data-tab="train">训练与验收</button><a data-link="instructions" class="manualNav">操作卡 ↗</a></nav></div></header>
+
+<main class="shell">
+<section id="review" class="page">
+<div class="bar"><div><div class="kicker">2026 年 12 月 17 日　·　M3S-PHONE-001　/　韩国时间</div>
+<h2>主记录在抓起前结束</h2></div><span class="tag amber">PARTIAL_DEMO　·　禁止训练</span></div>
+<p class="intro">13:42:54 相机停录。此后只有手机录屏与事后照片，缺少连续画面、反馈和真实六轴目标。画面上方白筐为物理左筐。</p>
+<div class="numbers" id="numbers"></div>
+<div class="card media">
+<div class="bar"><h3>同步回看</h3><div class="inline"><span class="tiny">相机时钟</span><b id="wall" class="mono"></b><span class="label" id="relative"></span></div></div>
+<div class="mediaPair">
+<div><div class="screen"><video id="cam" preload="metadata" muted playsinline aria-label="主相机"></video><span class="onVideo">CAM-001 · 前视图</span><div id="camEmpty" class="darkText">正在读取</div></div></div>
+<div><div class="screen"><video id="phone" preload="metadata" muted playsinline aria-label="手机按键录屏"></video><span class="onVideo">手机录屏 · 约 ±1 秒</span><div id="phoneEmpty" class="darkText"></div></div></div>
+</div>
+<div class="playrow"><button class="primary" id="play">播放</button><input aria-label="示教时间" type="range" id="seek" min="0" step=".001" value="0"><select id="rate" aria-label="回放速度"><option value=".5">0.5 倍</option><option value="1" selected>1 倍</option><option value="2">2 倍</option><option value="4">4 倍</option></select></div>
+<div class="inline wrap jumps"><button data-seek="start">起始</button><button data-seek="observed">重叠片段</button><button data-seek="cut">停录处</button><button data-seek="grip">#105 合爪键</button><button data-seek="release">#128 张爪键</button><a data-link="basket" target="_blank">事后照片 ↗</a></div>
+<div class="splitInfo"><div id="keyText"></div><div id="stateText"></div></div>
+<div id="qValues" class="six"></div>
+<div class="bar gap"><h3>实测六轴反馈 <small>原始线值 · rad</small></h3><select id="historyAxis" aria-label="反馈关节"></select></div>
+<div class="chart" id="historyPlot"></div>
+<div class="footnote">每个点对应一条独立反馈。光标处只列出最近一条先前反馈与时间差，不插值。J6 线值随闭合增大。合爪和张爪键只说明操作意图，实际离桌、放开时刻未知。</div>
+</div>
+<div class="card"><div class="bar"><h3>信号覆盖与漏录区间</h3><a data-link="coverage" target="_blank">打开原图 ↗</a></div>
+<img id="coverage" class="full" alt="各路原始记录和缺口时间轴">
+<div class="inline wrap"><a data-link="rrd">Rerun 主记录</a><a data-link="rrd_proof">独立回读</a><a id="videoFile">完整 MP4</a><a data-link="clip">旧版特写剪辑</a><a data-link="audit">审计 JSON</a><a data-link="coverage_json">时间与缺口</a></div></div>
+</section>
+
+<section class="page" id="trace" hidden>
+<div class="bar"><div><div class="kicker">OFFLINE_PREDICTION　·　每个样本重置策略</div><h2>从文字到六轴预测</h2></div><span id="mode" class="tag"></span></div>
+<p class="intro">选择实拍记录，逐步查看真正传入策略的文本、图像与关节状态。阶段名只供人工复核，无法由这些输出确认模型识别了什么。</p>
+<div class="card"><div class="form">
+<label>自然语言指令<input id="instruction" maxlength="300" autocomplete="off"></label>
+<label>本地权重<select id="version"></select></label><label>观测帧<select id="sample"></select></label>
+<button id="infer" class="primary" disabled>重新推理</button></div>
+<div class="hint" role="status" id="traceHint"></div>
+<div class="steps" id="steps"></div>
+<div class="bar gap"><div><strong id="stageTitle"></strong><span id="stageTime" class="label"></span></div><div class="inline"><button id="previous">上一步</button><button id="next">下一步</button><button id="auto">自动回放</button></div></div>
+<div id="traceBody" aria-live="polite"></div>
+<div class="footnote" id="traceFoot"></div>
+</div>
+<div class="card"><div class="bar"><h3>同次预测的未来目标 <small id="axisUnits"></small></h3><select id="traceAxis" aria-label="模型关节"></select></div>
+<div id="traceChart" class="chart"></div>
+<div class="playrow"><b id="kLabel" class="mono"></b><input type="range" id="horizon" min="0" max="49" step="1" value="0" aria-label="块内索引"><span id="future"></span></div>
+<div id="actionTable" class="scroll"></div><div id="traceBudget" class="note"></div>
+<div class="footnote"><a id="traceRaw" target="_blank">完整输入输出 JSON ↗</a>　<a data-link="trace_summary" target="_blank">五组预检统计 ↗</a></div>
+</div></section>
+
+<section class="page" id="compare" hidden>
+<div class="bar"><div><div class="kicker">M3S.COMPARE.V1　/　只显示真实有效步</div><h2>同一观测，不同训练版本</h2></div><a data-link="original" target="_blank">原版配套查看器 ↗</a></div>
+<p class="intro">训练步数切换权重版本，块内索引 k 切换同一条预测的未来时刻。实测反馈与示教目标分开绘制。</p>
+<div class="card">
+<div class="bar"><div class="inline wrap"><label for="import" class="button primary">从本机导入 JSON</label><input type="file" id="import" accept=".json,application/json" class="visuallyHidden"><button id="example">浏览合成示例</button><button id="resetCompare" hidden>清除示例</button></div><span class="tag" id="source">等待真实训练结果</span></div>
+<div id="compareStatus" class="hint" role="status">当前没有完整验证观测及两版已训练权重。下方示例采用公式生成，只验证交互功能。</div>
+<div id="emptyCompare" class="empty"><div class="emptyGlyph">∿</div><h3>暂无可比较的实测结果</h3>训练尚未开始。不会把历史关节反馈改写成动作标签。</div>
+<div id="plotArea" hidden>
+<div class="inline wrap" id="phases"></div>
+<div class="bar gap"><h3 id="cmpTitle"></h3><div class="inline"><select id="cmpJoint" aria-label="比较关节"></select><select id="cmpVersion" aria-label="训练版本"></select></div></div>
+<div id="compareChart" class="chart"></div><div id="legend" class="legend"></div>
+<div class="playrow gap"><b id="cmpK"></b><input type="range" min="0" max="49" value="0" id="cmpFuture" aria-label="对照块内索引"><span id="cmpTime"></span></div>
+<div class="six" id="cmpValues"></div>
+<div class="scroll" id="errors"></div><div class="footnote" id="events"></div>
+<a id="exampleFile" download>保存此条合成 JSON</a></div></div>
+<div class="card"><h3>比较方式</h3><p>从独立验证回合选取接近、闭合前、抬升、入筐前和释放前的观测。比较时固定图像、文字、关节状态与噪声，分别使用检查点自带的反归一化处理器。</p>
+<p class="footnote">每次调用 predict_action_chunk 前执行 reset。按原始决策时差绘图并剔除末端填充。J6 的 0.50 rad 交叉只用作事件代理。版本选择按三种子与五个阶段的平均验证 MAE，平局取更早版本。未验证 TCP，不显示毫米轨迹。</p></div>
+</section>
+
+<section class="page" id="train" hidden>
+<div class="bar"><div><div class="kicker">OFFLINE_PREP　/　TRAIN_LOCAL 尚未授权</div><h2>训练条件与验收记录</h2></div><a data-link="report">完整验收报告 ↗</a></div>
+<div class="numbers" id="trainingStats"></div>
+<div class="card"><div class="bar"><h3>训练指标</h3><span class="tag" id="monitorStatus">待训练</span></div>
+<div id="metricPlot"></div><p id="metricNote" class="footnote"></p>
+<div class="inline wrap"><a data-link="monitor">TensorBoard 合成回读</a><a data-link="verification">LeRobot 合成回读</a><a data-link="proof">零更新检查点</a><a data-link="ready">资源评估</a></div></div>
+<div class="two"><div class="card"><h3>4 GiB 显存预算</h3><div id="memory"></div><p class="footnote">FP32 权重、梯度和 AdamW 状态估算。激活、算子工作区、显示与分配器另计。本机 PyTorch 为 CPU 构建，实时显存不可读。</p></div>
+<div class="card"><h3>离线准备时的缺项</h3><ul><li>完整手动红球回合、独立验证与测试拆分</li><li>同周期发送的六轴绝对目标及可信对时</li><li>默认基座权重及四份处理器文件，合计 906,716,332 字节</li><li>现场安全复验、真实通道验收及各模式独立授权</li></ul></div></div>
+<div class="card"><h3>下一次示教前</h3><p>先完成现场安全复验，核实能够只读记录每个周期的真实下发目标。现有手机按键不能直接生成标签。等 CAPTURE 单次授权和 REC 全通道就绪后再开始，放球入筐、夹爪离开后继续留约一秒。</p><div class="inline wrap">
+<a data-link="instructions">中文操作卡</a><a data-link="capture_ui" target="_blank">记录页合成预览</a><a data-link="md">开发指令原件</a></div></div>
+</section>
+<footer><span>M3S-SMOL-TRAIN-001　·　只读复核</span><span>本页无实机控制接口　/　自主成功率未测试</span></footer>
+</main>
+<script id="payload" type="application/json">{{PAYLOAD}}</script>
+<script>{{SCRIPT}}</script>
+</body></html>

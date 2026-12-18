@@ -1,0 +1,11 @@
+moveit_task_constructor_msgs/Solution solution
+moveit_task_constructor_msgs/TaskDescription stages
+string target
+string obstacle
+string evidence_key
+bool same_only
+bool reset
+bool mock_obstacle_course
+---
+bool allowed
+string status

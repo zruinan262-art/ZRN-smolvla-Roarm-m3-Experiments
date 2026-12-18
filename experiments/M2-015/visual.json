@@ -1,0 +1,68 @@
+{
+ "old": {
+  "shape": [
+   3,
+   512,
+   512
+  ],
+  "lo": -1.0,
+  "hi": 1.0,
+  "sha": "fb6d92422ef7e7c5ac5d7519f2fe858c606b2374b6ec288377956d52761dab01"
+ },
+ "current": {
+  "shape": [
+   3,
+   512,
+   512
+  ],
+  "lo": -1.0,
+  "hi": 1.0,
+  "sha": "905d3a47bdec7ea62e89e5f3d1e5cf9652cb18f4ffb46a6bf3c3cb75c2fe9c3b"
+ },
+ "simulation": {
+  "shape": [
+   3,
+   512,
+   512
+  ],
+  "lo": -1.0,
+  "hi": 1.0,
+  "sha": "fda8f52759e58c91e37e1314255f877abba44dcb6d3545c63c46d4b74bf8c734"
+ },
+ "train": {
+  "shape": [
+   3,
+   512,
+   512
+  ],
+  "lo": -1.0,
+  "hi": 1.0,
+  "sha": "2ac67c91424fdc7faa1b0f70712f54567436bc932e5c72d6ff02f36a086847f4",
+  "ep": "EP-000015",
+  "slot": 77
+ },
+ "validation": {
+  "shape": [
+   3,
+   512,
+   512
+  ],
+  "lo": -1.0,
+  "hi": 1.0,
+  "sha": "6f0c96d84ce6c25cee3176e23f48bede3a160671e0188672f3c7b1df23e621f0",
+  "ep": "EP-000034",
+  "slot": 233
+ },
+ "test": {
+  "shape": [
+   3,
+   512,
+   512
+  ],
+  "lo": -1.0,
+  "hi": 1.0,
+  "sha": "08c3afc510c1d35f618fef66e9c5d2a12b92b615d593eb79785ebc3c3eb6f659",
+  "ep": "EP-000039",
+  "slot": 260
+ }
+}

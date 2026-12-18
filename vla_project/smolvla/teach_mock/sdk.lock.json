@@ -1,0 +1,17 @@
+{
+  "repo": "waveshareteam/waveshare_roarm_sdk",
+  "branch": "main",
+  "commit": "d9893632aa7f5a9cb283136ab024faf3143ea7db",
+  "files": {
+    "README.md": "205400a1cc8fd3bda9de8886a9e0a8710bd86aa5",
+    "doc/README.md": "74ac14acda16f99aa9411512dac8117bce9a30b4",
+    "roarm_sdk/roarm.py": "f17f851ba36f74f2be85c1fa0485d2114a14c249",
+    "roarm_sdk/generate.py": "34f009ecf3a3d4b16447d6521ac0145348cefe0a",
+    "roarm_sdk/common.py": "94fa6bc862349e0f8bde68b708bb677644d38b67",
+    "roarm_sdk/utils.py": "19615b70db504e3783b89e45fe48db66e853e00e",
+    "roarm_sdk/__init__.py": "dfd86553b8e6f613a73dc6326db8b8bcc98771ee",
+    "roarm_sdk/logger.py": "f1de119467f89ee3b7e282b196fbbc57296d56e8",
+    "setup.py": "15c93cb35ea51be8570c36f4d9e8b84779e34ad8",
+    "LICENSE": "0ad25db4bd1d86c452db3f9602ccdbe172438f52"
+  }
+}

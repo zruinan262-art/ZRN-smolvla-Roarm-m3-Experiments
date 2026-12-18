@@ -1,0 +1,35 @@
+header .inner{padding:6px 0;gap:10px;flex-wrap:wrap}
+header .brand{font-size:15px}
+header .inner svg{width:25px;height:25px}
+header .inner .id{font-size:12px;padding-left:9px}
+header button,#session button,#taskbar button,#armPanel button{padding:6px 11px;font-size:13px;line-height:1.4;border-radius:7px;white-space:nowrap}
+#session{position:sticky;top:0;z-index:9;gap:8px;margin-top:5px;padding:6px 10px;background:#e6f4f0;color:#155e54;border-radius:8px}
+#session[data-state=fault],#session[data-state=locked],#session[data-state=connecting]{background:#fff2de;color:#863510}
+#session #tip{flex:1 1 210px;line-height:1.45}
+#session .grow{display:none}
+#session #gate{font-size:14px}
+#session #stop:enabled{background:#b62923;color:white}
+#taskbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:5px 2px;font-size:13px;color:#324f60}
+#taskbar details summary{cursor:pointer;font-weight:600;color:#116c67}
+#taskbar details[open]{flex-basis:100%}
+#taskbar details button{margin:5px 4px 1px 0}
+#taskbar input,#taskbar select{border:1px solid #b5c9d3;background:white;border-radius:6px;padding:5px 8px;font:inherit}
+#taskbar #ballInfo{flex:1;color:#4d6471}
+#taskbar #markMsg:empty{display:none}
+#taskbar [data-result="成功"]:enabled{color:#fff;background:#087765}
+#armPanel{padding:7px 10px;font-size:13px;line-height:1.45;margin-bottom:6px}
+#armPanel #release{background:#a22d18;color:white}
+.lead,#restore,#init{display:none!important}
+.stack,.grid,.log,.livegrid{gap:8px}
+.card{border-radius:9px}
+.stats{padding:6px 0}.stats .stat{padding:0 12px}.stats .stat b{font-size:17px;margin-top:2px}
+.stats small,.cap .muted{font-size:12px}
+.cap{min-height:34px;padding:6px 10px}.cap h2{font-size:14px}
+.foot{padding:5px 10px;min-height:30px}
+.numbers{margin:0 10px;grid-template-rows:23px repeat(6,1fr)}
+.axis:not(.h){min-height:29px}.axis canvas{height:30px}.axis b{font-size:14px}
+.unitline{padding:4px 10px}.scene{min-height:205px}
+.log .box{padding:4px 12px}.log .line{min-height:30px;padding:5px 0;font-size:13px}
+.hint,.safety{font-size:12px;padding:5px 10px}
+@media(min-width:1000px){.livegrid{display:grid;grid-template-columns:1.35fr 1fr 1fr}.log{display:grid;grid-template-columns:1.35fr 1fr 1fr}}
+@media(max-width:760px){header .id,header .tag{display:none}#session #tip{order:3;flex-basis:100%}#taskbar #ballInfo{flex-basis:100%}}

@@ -1,0 +1,56 @@
+{
+  "mode": "REAL",
+  "arm_order": [
+    "left",
+    "right"
+  ],
+  "arms": {
+    "left": {
+      "port": null,
+      "baudrate": null,
+      "role": null,
+      "speed": null,
+      "acceleration": null
+    },
+    "right": {
+      "port": null,
+      "baudrate": null,
+      "role": null,
+      "speed": null,
+      "acceleration": null
+    }
+  },
+  "leader_ports": {
+    "left": null,
+    "right": null
+  },
+  "control_period_seconds": null,
+  "action_max_age_seconds": null,
+  "cameras": null,
+  "camera_mapping": null,
+  "calibration": {
+    "lower": null,
+    "upper": null,
+    "max_delta": null,
+    "signs": null,
+    "zero": null,
+    "gripper_verified": null
+  },
+  "calibration_required": [
+    "lower",
+    "upper",
+    "max_delta",
+    "signs",
+    "zero",
+    "gripper_verified"
+  ],
+  "action_unit": null,
+  "action_semantics": null,
+  "auto_unlock": false,
+  "camera_schema": {
+    "index": null,
+    "width": null,
+    "height": null,
+    "fps": null
+  }
+}

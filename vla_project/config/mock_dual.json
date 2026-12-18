@@ -1,0 +1,13 @@
+{
+  "mode": "MOCK",
+  "arm_order": [
+    "left",
+    "right"
+  ],
+  "cameras": [
+    "synthetic"
+  ],
+  "camera_mapping": {
+    "observation.images.synthetic": "synthetic"
+  }
+}

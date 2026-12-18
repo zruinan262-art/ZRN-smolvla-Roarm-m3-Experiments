@@ -1,0 +1,106 @@
+{
+  "system": {
+    "os": "ubuntu",
+    "release": "22.04",
+    "python": "3.10.12",
+    "architecture": "x86_64",
+    "cuda_wheel": "12.6",
+    "torch": "2.7.1+cu126",
+    "gpu_min_compute": [
+      8,
+      0
+    ],
+    "gpu_min_free_gib": 16,
+    "ram_plan_gib": 32,
+    "cpu_plan": 4,
+    "fresh_disk_plan_gib": 40,
+    "ffmpeg": "libsvtav1",
+    "backup": "rebuild"
+  },
+  "python": {
+    "lock": "requirements-cu126.txt",
+    "sha256": "c9679b30d20e6f5e635f70b52b88b0dd2362456365ca0e103f955975a36ad8fd",
+    "path": "environments/pi0-cu126",
+    "backup": "retain lock and resolution provenance",
+    "build_lock": "build-constraints.txt",
+    "build_sha256": "35784fd8cde11b53dd07e12a3ccb57c0edcbb30cc2ef796cca1b46641e2e87f8",
+    "build_lock_origin": "New build-only pin, GPU rebuild pending"
+  },
+  "code": {
+    "url": "https://github.com/waveshareteam/lerobot.git",
+    "revision": "39be85cdae8652aff83336e45f18e65693721f92",
+    "path": "lerobot_waveshare",
+    "project_path": "project",
+    "workspace_baseline": "b792457",
+    "backup": "retain project and study records"
+  },
+  "models": {
+    "path": "models/pi0_old_8f50aac",
+    "repo": "lerobot/pi0_old",
+    "revision": "8f50aacbe079a026391616cf22453de528f2a873",
+    "files": {
+      "model.safetensors": {
+        "bytes": 14005620648,
+        "sha256": "229db1ecbab7025e02a6bc7e251dce6ca2a8102351b78ada462d2a5a46440b72"
+      },
+      "config.json": {
+        "bytes": 1028,
+        "sha256": "88699a427debc8a23494b4e1ec787acaba9612fde1962e48aeb33fb5e5c517ff"
+      }
+    },
+    "backup": "public, redownload"
+  },
+  "tokenizer": {
+    "path": "cache/huggingface/hub",
+    "repo": "google/paligemma-3b-pt-224",
+    "revision": "35e4f46485b4d07967e7e9935bc3786aad50687c",
+    "files": {
+      "tokenizer.json": {
+        "bytes": 17549604,
+        "sha256": "ef6773c135b77b834de1d13c75a4c98ab7a3684ffd602d1831e1f1bf5467c563"
+      },
+      "tokenizer_config.json": {
+        "bytes": 39968,
+        "sha256": "3259402b1d1802e02417d7bff75a889ec61d359d15be6050a957b307c48edbbe"
+      }
+    },
+    "archive": "D-tokenizer.tgz",
+    "archive_sha256": "f2ce9f58300f0c5b2ee5f97d6dd103b7a3dd1e7fe16efd4329ec538fdea1a8e9",
+    "backup": "retain approved local cache; gated download requires separate approval"
+  },
+  "research": {
+    "retain": [
+      "real training data",
+      "trained models",
+      "checkpoints",
+      "experiment outputs",
+      "calibration and dataset metadata"
+    ],
+    "evidence_archive": "outputs/VLA-DEV-004.2/fast-003b/results-004.2-fast-003b.tgz",
+    "evidence_sha256": "19e2510ffbc49976015cbc9b9fb76d109f47806cebf29db11f85a0b12d33038e",
+    "historical_acceptance": {
+      "gpu": "RTX 4090, 49140 MiB reported",
+      "download_seconds": 202.442278,
+      "strict_load_seconds": 71.772884,
+      "missing": 0,
+      "extra": 0,
+      "shape": [
+        1,
+        50,
+        32
+      ],
+      "dtype": "float32",
+      "denoise_steps": 10,
+      "fixture": "SYNTHETIC_TEST",
+      "sample_seconds": [
+        0.52052,
+        0.289,
+        0.26745,
+        0.273993,
+        0.270568
+      ],
+      "gpu_peak_sample_mib": 14100,
+      "process_peak_rss_kib": 26071404
+    }
+  }
+}

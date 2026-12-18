@@ -1,0 +1,5 @@
+name	release	bytes	sha256	license	source
+nvtop	3.4.0	1374712	61a0c11d9b0f7e78193acc9991d00b0dcc5ae1facd58a984414ae0cfbcd5ae6d	GPL-3.0-or-later (upstream COPYING; additional notices)	https://github.com/Syllo/nvtop/releases/tag/3.4.0
+PlotJuggler	3.17.2	100841976	6d427ca15f2d937699587eec668d1583e2468bc27bab8aaaee81276ad85941df	MPL-2.0	https://github.com/PlotJuggler/PlotJuggler/releases/tag/3.17.2
+PlotJuggler ROS2 bridge	1.0.0-humble	20994552	6c21c69dc34ed10b0a27fa547ee697f34adbc3b8570429e8ff3bcdc13f3d96a7	AGPL-3.0	https://github.com/PlotJuggler/plotjuggler_bridge/releases/tag/1.0.0
+usbipd-win reference only	v5.3.0-x64	4501504	1c984914aec944de19b64eff232421439629699f8138e3ddc29301175bc6d938	GPL-3.0	https://github.com/dorssel/usbipd-win/releases/tag/v5.3.0

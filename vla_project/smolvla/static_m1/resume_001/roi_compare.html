@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<title>CAM-001 · 左边界对比</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f5;font:15px/1.5 "Microsoft YaHei UI",sans-serif;color:#17364a}
+header{background:#0f2c40;color:white;padding:13px max(2%,(100% - 1310px)/2);display:flex;gap:14px;align-items:center}header span{color:#99e9da;font-size:13px}
+main{width:min(96%,1310px);margin:auto;padding:12px 0 20px}h1{font-size:20px;display:inline;margin:0}p{margin:0}small{color:#466477}
+section{display:grid;grid-template-columns:1fr 1fr;gap:12px}article{border:1px solid #cfdce4;background:white;border-radius:11px;overflow:hidden}article:nth-child(3){outline:3px solid #0a8e7c;outline-offset:-2px}
+.cap,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 13px}
+.show{background:#dfe8ed;display:flex;align-items:center;justify-content:center}.show canvas{display:block;max-width:100%;height:auto;max-height:39vh}
+.tag{background:#e0f5ef;color:#067565;padding:3px 8px;border-radius:5px;font-size:12px}label{font-size:13px}
+input[type=range]{flex:1;min-width:180px;accent-color:#087e70}button{font:inherit;color:#16455e;border:1px solid #a4c0ce;border-radius:7px;padding:5px 12px;cursor:pointer;background:white}
+#detail{margin-top:15px}canvas{background:#183343}#detail canvas{max-height:76vh}
+@media(max-width:730px){section{grid-template-columns:1fr}.show canvas{max-height:55vh}header{flex-wrap:wrap}.row{padding:5px}}
+</style><header><b>CAM-001　/　示教视野</b><span>同一实拍帧　·　只读比较　·　不写入配置</span></header>
+<main><div class="row"><h1>把机械臂底座纳入左侧画面</h1><small>上边界 4　·　高度 1055　·　右边界 1888（不含）　·　下方可精调</small></div><section id="cards"></section>
+<article id="detail"><div class="row"><b>微调左边界</b><input aria-label="左侧多保留像素数" type="range" min="0" max="320" step="8" value="160" id="size">
+<label><input type="checkbox" id="shift">等宽左移</label><button id="restore">恢复对比初值</button><b id="value"></b></div>
+<div class="show"><canvas id="canvas"></canvas></div></article>
+<div class="row"><small>同一张 1920 × 1080 原图，第 51 帧。下方勾选等宽左移会同时裁去右侧同样宽度。预览不会更改已采集样本。</small></div></main>
+<script>
+const get=id=>document.getElementById(id), im=new Image();
+function show(el,extra,shift){
+ const x=800-extra,w=1088+(shift?0:extra);el.width=w;el.height=1055;
+ el.getContext('2d').drawImage(im,x,4,w,1055,0,0,w,1055);
+ return "("+x+", 4, "+w+", 1055)";
+}
+function redraw(){get('value').textContent=show(get('canvas'),+get('size').value,get('shift').checked)}
+im.onload=()=>{
+ for(const [i,delta] of [0,80,160,240].entries()){
+  const article=document.createElement('article'),c=document.createElement('canvas'),t=show(c,delta,false);
+  const name=["采集时的正式 ROI","左扩 80 px","左扩 160 px","左扩 240 px"][i];
+  article.innerHTML='<div class="cap"><b>'+name+'</b>'+(i===2?'<span class="tag">建议 · 保留底座</span>':'')+'<small>'+t+'</small></div><div class="show"></div>';
+  article.lastChild.append(c);get("cards").append(article);
+ }
+ get('size').oninput=get('shift').onchange=redraw;
+ get('restore').onclick=()=>{get('size').value=160;get('shift').checked=false;redraw()};redraw();
+};
+im.src="./sample.jpg";
+</script></html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>静态观测 · RoArm M3-S</title><link rel="icon" href="data:,">
+<style>__STYLE__
+.m1{grid-template-columns:minmax(0,1.66fr) minmax(320px,1fr)}
+.frame{position:relative;aspect-ratio:16/9;background:#142f46;color:#ccdfe9;display:grid;place-items:center;flex:1}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.frame .placard{display:grid;gap:7px;text-align:center;max-width:85%}.placard b{font-size:20px;color:#fff}
+.m1 .numbers{grid-template-rows:28px repeat(6,minmax(34px,1fr))}.m1 .axis{min-height:34px}
+.m1 .axis span:nth-child(2){text-align:center;color:var(--soft);font-size:12px}
+.note{border-left:4px solid var(--gold);padding:10px 15px;background:#fffaef;color:#77421b;font-size:14px;border-radius:6px}
+.note a{color:#834b13;text-decoration:underline}
+.status{font-size:13px;font-weight:500}.stat b{overflow-wrap:anywhere}
+.stat b.missing{color:var(--gold);font-size:16px}
+.result{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.result h2{font-size:15px;margin-bottom:7px}.measure{display:grid;grid-template-columns:1fr auto;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.measure:last-child{border:0}.measure span{color:var(--soft)}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.dotline{display:flex;gap:2px;height:18px;align-items:end;margin:8px 0}
+.dotline i{flex:1;height:10px;background:#9acdc7;border-radius:2px}.dotline .lost{background:#d89250;height:7px}.dotline .here{background:#007869;height:18px}
+details summary{cursor:pointer;font-weight:600}details img{width:100%;max-width:780px;display:block;margin:10px auto}
+#seek{width:100%;accent-color:var(--teal)}.m1 .series{white-space:nowrap}.trial{font-size:13px}
+@media(max-width:850px){.m1,.result{grid-template-columns:minmax(0,1fr)}.transport{flex-wrap:wrap}.cap.row,.foot.row,.safety{flex-wrap:wrap}.m1 .frame{min-height:0}.frame .placard b{font-size:17px}.stage{font-size:11px;bottom:6px;left:6px}.lead .tools{width:auto}.lead{gap:8px}.stat b.missing{font-size:14px}.dotline{gap:1px}}
+</style><body><header><div class="inner">__ICON__
+<span class="brand">RoArm · M3-S</span><span class="id">M3S-SMOL-TRAIN-002.7-M1</span><span class="grow"></span>
+<span class="tag"><i class="dot"></i>只读观测</span><a href="../../../reports/mock-20261217T113539Z/index.html">合成示例 ↗</a></div></header>
+<main><div class="row lead"><div><div class="group"><h1>单臂示教台</h1><span class="tag">静态验收</span></div>
+<div id="context" class="muted"></div></div><div class="tools" id="rates"></div></div>
+<div class="stack"><div class="note" id="risk">串口未打开。原理图存在复位路径，固件启动可能回位。本页不提供控制、卸力或重放功能。</div>
+<section class="card stats" aria-label="验收结果">
+<div class="stat"><small>Windows · CP210x</small><b id="port"></b></div>
+<div class="stat"><small>CAM-001 回读帧数</small><b class="num" id="count">—</b></div>
+<div class="stat"><small>图像采样率</small><b id="fps" class="num">—</b></div>
+<div class="stat"><small>六轴反馈</small><b id="state" class="missing">未采集</b></div>
+<div class="stat"><small>图像与六轴时差</small><b id="pair" class="missing">无法计算</b></div>
+</section>
+<div class="grid m1">
+<section class="card cell"><div class="cap row"><h2><span class="index">01</span>前视画面</h2><span class="muted" id="format">CAM-001 · 05A3:9230</span></div>
+<div class="frame"><div class="placard"><b id="placeholder">等待 CAM-001 采集</b><span id="reason">没有新图像，未载入历史帧</span></div><img hidden id="still" alt="当前 CAM-001 实拍帧"><div hidden id="stage" class="stage"></div></div>
+<div class="foot row"><span class="num" id="stamp">无当前时间戳</span><span id="wait">—</span></div></section>
+<section class="card cell"><div class="cap row"><h2><span class="index">02</span>六轴反馈 <small>rad</small></h2><span class="tag warn" id="fresh">新鲜度未验证</span></div>
+<div class="numbers" id="axes"><div class="axis h"><span>关节</span><span>本次状态</span><span>反馈</span></div></div>
+<div class="foot row"><span>缺失保持为空，不补帧</span><strong class="series">无动作标签</strong></div></section>
+</div>
+<section class="card timeline" id="timeline" hidden>__TRANSPORT__
+<div class="dotline" id="slots"></div><input type="range" value="0" min="0" step="1" id="seek" aria-label="按帧定位">
+<div class="row muted"><span>绿条为实拍样本，橙条为缺少样本的时段</span><span id="clock">Windows 读帧时刻</span></div></section>
+<div class="result"><section class="card pad"><h2>采样质量</h2><div id="measurement"></div></section>
+<section class="card pad"><h2>设备与供电</h2><div id="device"></div></section></div>
+<details class="card pad"><summary>查看复位电路与历史异常</summary>
+<p>通用驱动板上 CP2102N 将 DTR、RTS 接入自动下载电路。打开串口时控制线可能短暂变化。实物板型和当前固件未独立确认。</p>
+<img src="../checks/circuit.png" alt="微雪通用驱动板 CP2102N 到 EN 和 IO0 的电路局部">
+<p id="history"></p><p class="muted">历史异常不能证明当前状态。本次没有读取旧位置来填充仪表。</p>
+</details><div class="safety row"><span class="locked">Action Adapter · LOCKED　|　发送 0 条　|　无训练样本</span>
+<nav><a id="audit" href="status.json">本次证据</a><a href="../checks/preflight.json">串口风险核查</a></nav></div></div></main>
+<script id="input" type="application/json">__DATA__</script>
+<script>__JS__</script></body></html>

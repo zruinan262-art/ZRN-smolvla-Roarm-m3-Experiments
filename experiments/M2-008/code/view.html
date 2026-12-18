@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data:;script-src 'unsafe-inline';style-src 'unsafe-inline'">
+<title>M2-008 · 空载示教微调实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f7;color:#183549;font:15px/1.65 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1270px;margin:auto;padding:22px}header,.card,.bar{border-radius:16px;padding:20px 24px;margin:0 0 16px;background:white;border:1px solid #e1e9ec}header{background:#112f44;color:#f4fafb;padding:28px}h1,h2,h3,p{margin:4px 0 10px}h1{font-size:clamp(25px,3vw,35px)}h2{font-size:20px}h3{font-size:15px}small,.note{font-size:13px;color:#577180}header small{color:#8fe4d7;letter-spacing:.12em}header p{color:#d8e9f0}a{color:#11756d;text-underline-offset:4px}header a{color:#a4ebdf}.row,.bar,.legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.bar{position:sticky;top:4px;z-index:4;box-shadow:0 3px 12px #1741600a;padding:12px 18px}
+select,button{font:inherit;background:#f4f8fa;color:#183549;border:1px solid #cfdde4;border-radius:8px;padding:6px 12px;cursor:pointer}button.primary{background:#007568;color:white;border-color:#007568}button:hover{border-color:#138d82}.split,.trio,.numbers,.axes,.flow{display:grid;gap:14px}.split{grid-template-columns:1fr 1fr}.trio,.axes{grid-template-columns:repeat(3,1fr)}.numbers{grid-template-columns:repeat(4,1fr);margin:14px 0 16px}.numbers div{background:#fff;border-radius:12px;padding:14px 18px;border:1px solid #e1e9ec}.numbers b{display:block;font-size:24px;color:#124460}.flow{grid-template-columns:120px 1.3fr 1fr 1fr;align-items:center}.flow img{width:118px;height:118px;border-radius:10px}.flow>div{padding:0 14px;border-left:2px solid #e1edef}.flow b{color:#007568}section,.card,.split>div,.axes>div,.trio>div{min-width:0}.legend{font-weight:bold;font-size:13px}.blue{color:#2564ab}.red{color:#b34925}.teal{color:#007765}.legend span:before{content:"";display:inline-block;vertical-align:middle;width:20px;height:3px;margin-right:6px;background:currentColor}
+svg{display:block;width:100%;overflow:visible}svg text{font-size:11px;fill:#526d7d}canvas{width:100%;height:260px;background:linear-gradient(#f1f6fa,#fcfdfd);border-radius:12px;display:block;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}input{accent-color:#047667;flex:1;min-width:110px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}th,td{padding:8px 12px;border-bottom:1px solid #e4edef;text-align:right}th:first-child,td:first-child{text-align:left}th{color:#48657a;background:#f5f9fa}td{font-family:Consolas,monospace}td:first-child{font-family:inherit}#result{font-weight:600}#trace{margin-left:auto}.axes>div{background:#fbfcfd;border:1px solid #e1eaed;padding:12px;border-radius:12px}.compare{padding:18px 0}.range{font-size:13px}.box{padding:12px;background:#edf7f5;border-radius:9px;margin:10px 0}summary{cursor:pointer}#end{padding:0 6px 30px}
+@media(max-width:960px){.axes,.numbers,.flow{grid-template-columns:1fr 1fr}.trio{grid-template-columns:1fr}.bar{position:static}.split{grid-template-columns:1fr}canvas{height:295px}}@media(max-width:580px){main{padding:9px}.card,header{padding:14px}.flow,.axes{grid-template-columns:1fr}.numbers div{padding:9px}.numbers b{font-size:19px}.bar{gap:6px}select{max-width:100%}#trace{margin-left:0}}
+</style>
+<main><header><small>SMOLVLA　 /　 M2-008　 /　 DERIVED_ACTION</small>
+<h1>空载人工拖动 · 微调前后对比</h1>
+<p id="lead"></p><div>5 Hz　·　10 步动作块　·　批量 1　·　仅更新动作专家　·　CPU　 /　 <a href="loss.html">实时训练监控</a></div></header>
+<div class="bar"><label>样本　<select id="which"><option value="held">同轨迹留出窗口</option><option value="fit">训练窗口</option></select></label>
+<label>检查点　<select id="step"></select></label><label>角度　<select id="unit"><option value="1">弧度 rad</option><option value="57.29577951308232">角度 °</option></select></label><span class="note" id="trace"></span></div>
+<div class="numbers" id="numbers"></div>
+<section class="card"><h2>固定输入怎样变成预测动作</h2>
+<div class="flow"><img id="img" alt="真实示教的前视图像"><div><b>01　前视图与指令</b><p>空载，缓慢手动引导机械臂经过示教姿态。</p><small id="language"></small></div>
+<div><b>02　六轴实测状态</b><p id="state"></p><small>图像 256 × 256，状态 1 × 6<br>归一化仅使用训练片段统计量</small></div>
+<div><b>03　未来 2 秒</b><p>冻结的视觉语言模型结合动作专家，输出 10 × 6 个绝对关节位置。</p><small>固定噪声种子 7008，输出已反归一化</small></div></div></section>
+<section class="card"><div class="row"><h2>三维轨迹回放</h2><small>拖动任一视图同步旋转　·　仅在本页绘制</small></div>
+<div class="trio"><div><h3 class="blue">后续实测姿态</h3><canvas id="real"></canvas></div><div><h3 class="red">微调前</h3><canvas id="before"></canvas></div><div><h3 class="teal" id="afterTitle">所选检查点</h3><canvas id="after"></canvas></div></div>
+<div class="row compare"><button class="primary" id="play">播放</button><button id="reset">复位视角</button><input type="range" aria-label="动作步" id="seek" min="0" max="9" value="0"><b id="position"></b></div>
+<p class="note">末端路径由项目 URDF 正向运动学计算，虚线显示未来路径。每帧对应一个 5 Hz 样本，时间按名义步长显示。图示不连接设备，也不表示碰撞或可执行性验证。</p></section>
+<section class="card"><h2>六轴位置曲线</h2><div class="legend"><span class="blue">实测推导标签</span><span class="red">训练前预测</span><span class="teal">所选预测</span></div>
+<p class="note">每轴独立纵轴。竖线与回放同步，横轴为相对观测时刻的秒数。</p>
+<div class="axes" id="axes"></div><br><h3 id="tabletitle"></h3><div class="scroll"><table id="joint"></table></div></section>
+<section class="card"><h2>训练期间的变化</h2>
+<div class="split"><div><h3>训练 Loss　<span class="note">单步与最近 5 步均值</span></h3><div id="loss"></div></div><div><h3>固定窗口 MAE　<span class="note">绿色为训练样本，蓝色为留出样本</span></h3><div id="progress"></div></div></div>
+<p class="note">横轴为优化步数。单步 Loss 受训练样本和噪声影响。固定窗口曲线只在保存检查点时评估，连线仅作引导。</p>
+<div class="scroll"><table id="checkpoints"></table></div>
+<details><summary>每步耗时、学习率、梯度、内存</summary><div class="scroll"><table id="logs"></table></div></details></section>
+<section class="card"><h2>同一轨迹的留出片段</h2><div id="summary"></div><div class="scroll"><table id="aggregate"></table></div>
+<h3>4096 MiB 显存环境与实验边界</h3><p id="limits"></p>
+<p>407 行中隔离 45 个超出 URDF 参考范围的目标和另 4 个固件会限幅的目标。358 行保留原值，形成 213 个完整 10 步窗口。额外排除起点越限及任一轴单步变化超过 0.20 rad 的连接后，剩 77 个窗口。</p>
+<p>训练窗口 66 个，覆盖原槽 19–262 的部分片段。留出窗口 11 个，覆盖原槽 291–423 的部分片段。两组不共享槽位或连续片段，组内窗口存在重叠。两组均来自同一次空载拖动，结论只适用于本次拟合实验。没有抓取任务、独立实验或实机控制验证。</p></section>
+<p id="end" class="note">M2-006-R2 → M2-007 → M2-008　 ·　 所有动作标签均由后续实测位置推导，未记录下发控制目标。Action Adapter 保持锁定。</p></main>
+<script>
+const D=/*DATA*/, $=id=>document.getElementById(id),put=(id,x)=>$(id).textContent=x,fmt=(x,d=4)=>Number(x).toFixed(d);
+const names=['底座','肩部','肘部','腕俯仰','腕旋转','夹爪开度'],cols=['#2564ab','#c7552f','#00816d'];
+/*CHART*/
+const ck=D.results,base=ck[0],last=ck.at(-1),ms=D.metrics,xx=Array.from({length:10},(_,i)=>(i+1)/5);
+let yaw=-.53,elev=.45,frame=0,timer=null,drag=null,paths,unit=1;
+const rad=()=>unit===1?'rad':'°',num=x=>fmt(x*unit,unit===1?4:2),bounds=a=>a.map(num).join(' ～ '),pct=(x,y)=>fmt(100*(y/x-1),1)+'%';
+const table=(id,head,rows)=>$(id).innerHTML='<thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody>';
+$('step').innerHTML=ck.map((c,i)=>'<option value="'+i+'">Step '+c.step+'</option>').join('');
+$('step').value=ck.length-1;
+$('axes').innerHTML=names.map((n,i)=>'<div><b>J'+(i+1)+'　'+n+'</b><div id="q'+i+'"></div></div>').join('');
+put('language',D.plan.task);
+function draw(){
+ const pts=paths.flat(2),sn=Math.sin(yaw),cs=Math.cos(yaw),ce=Math.cos(elev),se=Math.sin(elev);
+ const project=([x,y,z])=>[cs*x-sn*y,-(sn*x+cs*y)*se-z*ce];
+ const grid=[[-220,-230,0],[440,-230,0],[440,230,0],[-220,230,0]];
+ const box=pts.concat(grid,[[0,0,400]]).map(project);
+ const lo=[0,1].map(j=>Math.min(...box.map(p=>p[j]))),hi=[0,1].map(j=>Math.max(...box.map(p=>p[j])));
+ ['real','before','after'].forEach((id,m)=>{
+ const el=$(id),w=el.clientWidth,h=el.clientHeight,dpr=Math.min(2,devicePixelRatio||1);
+ el.width=w*dpr;el.height=h*dpr;const c=el.getContext('2d');c.scale(dpr,dpr);c.lineCap='round';c.lineJoin='round';
+ const scale=Math.min((w-34)/(hi[0]-lo[0]),(h-40)/(hi[1]-lo[1]));
+ function xy(p){const t=project(p);return [w/2+(t[0]-(lo[0]+hi[0])/2)*scale,h/2+(t[1]-(lo[1]+hi[1])/2)*scale-4]}
+ function line(v,color,size,dash=[]){c.beginPath();c.strokeStyle=color;c.lineWidth=size;c.setLineDash(dash);v.map(xy).forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();c.setLineDash([])}
+ function dot(p,r,color){c.beginPath();c.fillStyle=color;c.arc(...xy(p),r,0,Math.PI*2);c.fill()}
+ for(let i=-200;i<=400;i+=50)line([[i,-230,0],[i,230,0]],'#d2dfe5',.85);
+ for(let i=-200;i<=200;i+=50)line([[-220,i,0],[440,i,0]],'#d2dfe5',.85);
+ [[100,0,0],[0,100,0],[0,0,100]].forEach((p,i)=>line([[0,0,0],p],['#c15d43','#189c80','#3074bf'][i],2));
+ const path=paths[m],tcp=path.map(p=>p.at(-1)),a=path[frame],color=cols[m];
+ line(tcp,color,2,[3,4]);line(tcp.slice(0,frame+1),color,3.4);
+ const arm=[...a.slice(0,7),a.at(-1)]; dot(arm[0],12,'#163449');
+ const depth=([x,y,z])=>(sn*x+cs*y)*ce-z*se;
+ const links=arm.slice(1).map((p,i)=>({p,q:arm[i],i,depth:depth(p)+depth(arm[i])})).sort((a,b)=>b.depth-a.depth);
+ links.forEach(({p,q,i})=>{const r=i===0?8:i<5?5:3;line([q,p],'#27465c',2*r+2);line([q,p],i<5?'#6d889d':color,r+1);dot(p,r+1,'#1b384b');dot(p,r*.56,'#fff')});
+ dot(tcp[frame],5,color);c.fillStyle='#38566c';c.font='12px sans-serif';c.fillText('TCP  '+tcp[frame].map(x=>fmt(x,0)).join(' / ')+' mm',12,h-10);
+ });
+ $('seek').value=frame;put('position',(frame+1)+' / 10　+'+fmt(xx[frame],1)+' s');
+ for(let j=0;j<6;j++){const l=$('q'+j+'Marker');if(l){let x=+l.dataset.l+xx[frame]*(+l.dataset.factor);l.setAttribute('x1',x);l.setAttribute('x2',x)}}
+}
+function update(){
+ const key=$('which').value,c=ck[+$('step').value],a=base.probes[key],b=c.probes[key],held=D.reload;
+ unit=+$('unit').value;paths=[b.real3,a.pred3,b.pred3];
+ put('lead',held?'第 '+last.step+' 步已重载核验。留出片段平均绝对误差从 '+fmt(held.before.held.mae)+' 变为 '+fmt(held.after.held.mae)+' rad。':'已保存至第 '+last.step+' 步，等待独立重载验证。');
+ put('trace','原槽 '+b.slot+'　·　固定窗口 / '+rad());put('afterTitle','Step '+c.step+' 预测');
+ $('img').src=D.images[key];put('state',b.state.map(num).join(' / ')+' '+rad());
+ $('numbers').innerHTML=[['基线 MAE',num(a.mean_mae)],['所选 MAE',num(b.mean_mae)],['MAE 相对变化',pct(a.mean_mae,b.mean_mae)],['所选 RMSE',num(b.overall_rmse)]].map(([n,x])=>'<div><small>'+n+'</small><b>'+x+'</b></div>').join('');
+ draw();
+ for(let j=0;j<6;j++){
+ const lines=[b.target,a.prediction,b.prediction].map((q,k)=>({x:xx,y:q.map(v=>v[j]*unit),color:cols[k]}));
+ plot('q'+j,lines,2,xx[frame]);}
+ put('tabletitle','当前窗口 · 误差与动作范围（'+rad()+'）');
+ table('joint',['关节','基线 MAE','所选 MAE','基线 RMSE','所选 RMSE','实测范围','基线范围','所选范围'],names.map((n,j)=>{const z=b.target.map(t=>t[j]);return [n,num(a.mae[j]),num(b.mae[j]),num(a.rmse[j]),num(b.rmse[j]),bounds([Math.min(...z),Math.max(...z)]),bounds(a.ranges[j]),bounds(b.ranges[j])] }));
+ const x=ms.map(v=>v.step),y=ms.map(v=>v.loss);
+ plot('loss',[{x,y,color:'#9db6c8',thin:true},{x,y:y.map((_,i)=>y.slice(Math.max(0,i-4),i+1).reduce((a,b)=>a+b)/Math.min(5,i+1)),color:cols[2]}],x.at(-1),null,false,null,'');
+ plot('progress',['fit','held'].map((key,i)=>({x:ck.map(v=>v.step),y:ck.map(v=>v.probes[key].mean_mae*unit),color:cols[2-2*i]})),last.step,c.step,false,null,'');
+ table('checkpoints',['Step','训练窗口 MAE','训练窗口 RMSE','留出窗口 MAE','留出窗口 RMSE'],ck.map(v=>[v.step,...['fit','held'].flatMap(key=>[num(v.probes[key].mean_mae),num(v.probes[key].overall_rmse)])]));
+ table('logs',['Step','Loss','学习率','梯度范数','优化耗时 (s)','进程内存峰值 (MiB)'],ms.map(r=>[r.step,fmt(r.loss,5),r.lr.toExponential(3),fmt(r.grad_norm,3),fmt(r.seconds,2),fmt(r.peak_rss_mib,1)]));
+ if(held){const u=held.before.held,v=held.after.held;
+ $('summary').innerHTML='<div class="box">11 个留出窗口等权汇总，单位 '+rad()+'。MAE '+num(u.mae)+' → '+num(v.mae)+'（'+pct(u.mae,v.mae)+'），RMSE '+num(u.rmse)+' → '+num(v.rmse)+'。窗口含重叠，共 '+held.unique+' 个不同目标。若始终预测当前姿态，MAE 为 '+num(held.persistence)+'。此表固定比较基线和最终检查点。</div>';
+ table('aggregate',['关节','基线 MAE','最终 MAE','基线 RMSE','最终 RMSE','基线预测范围','最终预测范围'],names.map((n,j)=>[n,num(u.joint_mae[j]),num(v.joint_mae[j]),num(u.joint_rmse[j]),num(v.joint_rmse[j]),bounds(u.ranges[j]),bounds(v.ranges[j])]))}
+ put('limits','本地安装为 CPU 版 PyTorch。无 GPU 显存峰值数据。训练进程峰值驻留内存 '+fmt(Math.max(...ms.map(v=>v.peak_rss_mib))/1024,2)+' GiB。仅训练 98,245,840 个动作专家参数。检查点包含专家权重，需配合原始冻结基座和本次配置加载。');
+}
+function pause(){clearInterval(timer);timer=null;put('play','播放')}
+$('play').onclick=()=>{if(timer){pause();return}if(frame===9)frame=0;draw();put('play','暂停');timer=setInterval(()=>{if(frame===9){pause();return}frame++;draw()},200)};
+$('seek').oninput=e=>{pause();frame=+e.target.value;draw()};
+$('reset').onclick=()=>{yaw=-.53;elev=.45;draw()};
+for(const id of ['real','before','after']){
+ const el=$(id);el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,elev]};
+ el.onpointermove=e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*.013;elev=Math.max(.02,Math.min(1.55,drag[3]-(e.clientY-drag[1])*.01));draw()};
+ el.onpointerup=el.onpointercancel=el.onlostpointercapture=()=>drag=null;
+}
+for(const id of ['step','which','unit'])$(id).onchange=()=>{pause();update()};
+window.onresize=update;update()
+</script></html>

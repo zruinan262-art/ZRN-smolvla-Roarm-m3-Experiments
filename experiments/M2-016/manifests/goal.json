@@ -1,0 +1,22 @@
+{
+ "id": "M2-016-GOAL-001",
+ "start": 1797603570,
+ "stop": 1797610160,
+ "deadline": 1797610770,
+ "max_per_task": 5,
+ "starts": [
+  "open",
+  "neutral",
+  "standard",
+  "open"
+ ],
+ "seeds": [
+  8000,
+  8100,
+  8200,
+  8300
+ ],
+ "first": "matched limited initial, execute 5 in Bullet, 2 in extra kinematic red reference. Neutral and open near median D legal starts. Fixed identical scene and seeds for all tasks.",
+ "stop_rules": "378 executed actions max. After first trial stop on >0.5mm penetration or two complete obstructed blocks. Time budget. Stop a task after its first valid success.",
+ "training_cap": 800
+}

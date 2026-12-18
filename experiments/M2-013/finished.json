@@ -1,0 +1,6 @@
+{
+ "step": 1000,
+ "seconds": 2348.710725069046,
+ "frozen_unchanged": true,
+ "probe": "model.vlm_with_expert.lm_expert.layers.0.mlp.gate_proj.weight"
+}

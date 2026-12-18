@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,"><title>CAM-001 · 单臂拖动示教台 · 只读</title>
+<style>__STYLE__
+.inner{padding:10px 0}.lead{padding:13px 0}.lead h1{font-size:22px}.muted{font-size:12px}
+.cap{min-height:40px;padding:9px 14px}.foot{min-height:35px;padding:7px 14px;flex-wrap:wrap}
+.stats{padding:8px 0}.stat b{font-size:16px}.stat small{font-size:12px}.stat:nth-child(3) b{color:#8b541a}
+.stack{gap:11px}.livegrid{display:grid;gap:12px;grid-template-columns:1.55fr 1fr 1fr;align-items:stretch}
+.screen{position:relative;background:#102638;display:grid;place-items:center;min-width:0;flex:1;overflow:hidden}
+.screen canvas{position:absolute;width:100%;height:100%;object-fit:contain}.screen.wide{aspect-ratio:16/9}.screen.crop{aspect-ratio:1328/1055}
+.screen span{position:relative;color:white}.axis{min-height:33px;grid-template-columns:82px minmax(26px,1fr) 70px}.axis canvas{height:30px;cursor:default}
+.axis b{font-size:13px}.numbers{grid-template-rows:22px repeat(6,1fr)}.axis.h{min-height:22px}
+.log{display:grid;grid-template-columns:1fr 1.15fr 1.08fr;gap:12px}.scene{min-height:180px}
+.empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--soft);pointer-events:none}
+.empty b{font-size:15px;color:#234056}.empty small{font-size:12px;margin-top:5px}.tools button{padding:7px 12px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:6px 0;border-bottom:1px solid #edf2f5;color:var(--soft);font-size:13px}
+.line:last-child{border:0}.line strong{font-size:13px;text-align:right;color:var(--ink);overflow-wrap:anywhere}
+.box{padding:4px 14px}.statusText{color:var(--gold);font-weight:600}.hint{font-size:12px;color:#79501a;background:#fff6e8;padding:9px 14px;border-radius:8px}
+#meter{height:4px;background:#e0e9ed}#bar{width:0;height:100%;background:#02897c;transition:width .2s}
+#exit{background:transparent;border-color:#638092;color:white;font-size:12px}
+#exit:hover{background:#234a60}.foot span{white-space:normal}.safety{margin-top:2px}
+@media(max-width:1180px){.livegrid{grid-template-columns:1.38fr 1fr 1.05fr}.axis{grid-template-columns:74px minmax(22px,1fr) 64px}.numbers{margin:0 10px}}
+@media(max-width:960px){.livegrid{grid-template-columns:1.55fr 1fr}.livegrid .cell:last-child,.log .cell:last-child{grid-column:1/-1}.log{grid-template-columns:1fr 1fr}.stat small{font-size:11px}.stat b{font-size:13px}.group{gap:6px}}
+@media(max-width:680px){.livegrid,.log{grid-template-columns:minmax(0,1fr)}.lead{gap:10px}.stats{grid-template-columns:1fr 1fr}.screen.wide{min-height:170px}.inner{gap:7px}.inner .brand{font-size:14px}.inner .tag{display:none}.scene{min-height:210px}.tools{gap:5px}.tools button{font-size:12px;padding:6px 8px}}
+</style></head>
+<body><header><div class="inner">__ICON__<span class="brand">RoArm · M3-S</span><span class="id">M3S-SMOL-TRAIN-002.7-M1</span><span class="grow"></span>
+<span class="tag"><i class="dot"></i>本机只读</span><button id="exit">关闭相机预览</button></div></header>
+<main>
+<div class="row lead"><div><div class="group"><h1>单臂拖动示教台</h1><span id="mode" class="tag warn" role="status">连接相机中</span></div>
+<div class="muted">静态观测 · 仅相机短测保存图像，预览不持续录像</div></div>
+<div class="tools"><button class="primary" disabled>开始示教</button><button class="stop" disabled>停止示教</button><button disabled>卸力</button><button disabled>运动</button><button disabled>轨迹重放</button></div></div>
+<div class="stack"><div class="card stats">
+<div class="stat"><small>相机读帧率</small><b class="num ok" id="native">—</b></div>
+<div class="stat"><small id="counterName">短测采集 · 10 Hz × 10 秒</small><b class="num" id="count">0 / 100 帧</b></div>
+<div class="stat"><small>串口接收率</small><b id="rxrate">未开口</b></div>
+<div class="stat"><small>图像与六轴同步误差</small><b class="num" id="sync">未知</b></div>
+<div class="stat"><small>F 盘剩余空间</small><b id="free" class="num">—</b></div>
+</div>
+<div class="livegrid">
+<section class="card cell"><div class="cap row"><h2><span class="index">01</span>原始画面</h2><span class="muted">CAM-001　1920 × 1080 · MJPG</span></div>
+<div class="screen wide"><canvas id="raw" width="1920" height="1080" aria-label="带正式 ROI 的原始画面"></canvas><span id="waiting">等待新帧</span></div>
+<div class="foot row"><strong id="seq">CAM-001</strong><span id="stamp" class="num">—</span></div><div id="meter"><div id="bar"></div></div></section>
+<section class="card cell"><div class="cap row"><h2><span class="index">02</span>正式 ROI</h2><span class="muted" id="dimensions">等待读取</span></div>
+<div class="screen crop"><canvas id="crop" aria-label="正式 ROI 同帧裁剪"></canvas></div>
+<div class="foot row"><span id="origin">—</span><strong id="light">亮度 —</strong></div></section>
+<section class="card cell"><div class="cap row"><h2><span class="index">03</span>六轴反馈</h2><span class="tag warn" id="proof">等待数据</span></div>
+<div class="numbers" id="axes"><div class="axis h"><span>关节</span><span>角度变化</span><span>角度 °</span></div></div>
+<div class="foot row"><span>J6 为开度角</span><span>缺失不补帧</span></div></section></div>
+<div class="log">
+<section class="card cell"><div class="cap row"><h2><span class="index">04</span>三维姿态</h2><div class="tools"><button class="slim" id="top" disabled>俯视</button><button class="slim" id="reset" disabled>默认视角</button></div></div>
+<div class="scene"><canvas id="scene" tabindex="0" aria-label="由关节反馈投影的三维姿态"></canvas>
+<div class="empty" id="empty"><b>暂无六轴姿态</b><small>收到有效反馈后显示模型估计</small></div></div>
+<div class="foot row"><span>模型末端 · mm</span><strong id="tcp">未知</strong></div></section>
+<section class="card cell"><div class="cap row"><h2><span class="index">05</span>设备状态</h2><span class="muted">静态观察</span></div><div class="box">
+<div class="line">相机标识<strong>05A3:9230</strong></div><div class="line">串口枚举<strong id="identity">核验中</strong></div>
+<div class="line">控制板末端 · mm<strong id="reported">未知</strong></div>
+<div class="line">夹爪<strong id="gripper">未知</strong></div><div class="line">主电源 / 板端电压<strong id="voltage">未知 / 未知</strong></div>
+<div class="line">扭矩开关 J1–J6<strong id="torque">未知</strong></div></div></section>
+<section class="card cell"><div class="cap row"><h2><span class="index">06</span>安全与数据</h2><span class="tag warn">未放行</span></div><div class="box">
+<div class="line">机械安全<strong>未知</strong></div><div class="line">过温 / 过流<strong>未知 / 未知</strong></div>
+<div class="line">舵机通信<strong id="comm">未知</strong></div><div class="line">每轴新鲜度<strong>未验证</strong></div>
+<div class="line">真实配对 / 动作标签<strong>0 / 0</strong></div><div class="line">示教帧数<strong>0</strong></div></div></section></div>
+<div class="hint" id="risk">串口未打开。历史 J5、J6 反馈曾异常。打开串口存在复位风险。关闭相机没有机械制动作用。</div>
+<div class="safety row"><span class="locked">Action Adapter · LOCKED　|　机械臂指令 0 条　|　训练禁用</span><span>退出预览按 Q 或 Esc　·　时间取自 Windows 读帧返回</span></div>
+</div></main><script>__LIVE__</script></body></html>

@@ -1,0 +1,15 @@
+wire_key,model_joint,physical_axis,measurement_id,reference_pose,wire_feedback_rad,sdk_feedback_rad,model_reference_rad,physical_reference_deg,positive_motion_observed,gripper_width_mm,evidence
+b,base_link_to_link1,base,M3S-002.1-STATIC-001,V1 同姿态静止,-0.033747577,-0.033747577,,,,,/mnt/f/VLA_Resources/SmolVLA/outputs/SMOL-M3S-PREP-001/v1-observation.vsn9fee3/workspace-001.5-static.json
+s,link1_to_link2,shoulder,M3S-002.1-STATIC-001,V1 同姿态静止,0.003067962,0.003067962,,,,,/mnt/f/VLA_Resources/SmolVLA/outputs/SMOL-M3S-PREP-001/v1-observation.vsn9fee3/workspace-001.5-static.json
+e,link2_to_link3,elbow,M3S-002.1-STATIC-001,V1 同姿态静止,1.618349731,1.618349731,,,,,/mnt/f/VLA_Resources/SmolVLA/outputs/SMOL-M3S-PREP-001/v1-observation.vsn9fee3/workspace-001.5-static.json
+t,link3_to_link4,wrist_pitch,M3S-002.1-STATIC-001,V1 同姿态静止,-0.003067962,-0.003067962,,,,,/mnt/f/VLA_Resources/SmolVLA/outputs/SMOL-M3S-PREP-001/v1-observation.vsn9fee3/workspace-001.5-static.json
+r,link4_to_link5,wrist_roll,M3S-002.1-STATIC-001,V1 同姿态静止,-0.007669904,-0.007669904,,,,,/mnt/f/VLA_Resources/SmolVLA/outputs/SMOL-M3S-PREP-001/v1-observation.vsn9fee3/workspace-001.5-static.json
+g,link5_to_gripper_link,gripper,M3S-002.1-STATIC-001,V1 同姿态静止,3.141592654,-4.1020697949534224e-10,,,,,/mnt/f/VLA_Resources/SmolVLA/outputs/SMOL-M3S-PREP-001/v1-observation.vsn9fee3/workspace-001.5-static.json
+b,base_link_to_link1,base,M3S-002.1-J1-001,空载正向稳态,0.104310694,0.104310694,0.104310694,,正向向左,,/mnt/f/VLA_Resources/RoArm-M3-S/Offline/M3S-002.1-J1-001/out-result.json
+b,base_link_to_link1,base,M3S-002.1-J1-001,空载回程稳态,0.013805827,0.013805827,0.013805827,,正向向左,,/mnt/f/VLA_Resources/RoArm-M3-S/Offline/M3S-002.1-J1-001/back-result.json
+t,link3_to_link4,wrist_pitch,M3S-002.1-J4-001,空载正向稳态,0.07823302,0.07823302,0.07823302,,正向腕部向下,,/mnt/f/VLA_Resources/RoArm-M3-S/Offline/M3S-002.1-J4-001/out-result.json
+t,link3_to_link4,wrist_pitch,M3S-002.1-J4-001,空载回程稳态,0.015339808,0.015339808,0.015339808,,正向腕部向下,,/mnt/f/VLA_Resources/RoArm-M3-S/Offline/M3S-002.1-J4-001/back-result.json
+s,link1_to_link2,shoulder,M3S-002.1-J2-001,空载正向稳态,0.130388367,0.130388367,0.130388367,,正向前倾,,/mnt/f/VLA_Resources/RoArm-M3-S/Offline/M3S-002.1-J2-001/out-result.json
+s,link1_to_link2,shoulder,M3S-002.1-J2-001,空载回程稳态,0.085902924,0.085902924,0.085902924,,正向前倾,,/mnt/f/VLA_Resources/RoArm-M3-S/Offline/M3S-002.1-J2-001/recovery-result.json
+e,link2_to_link3,elbow,M3S-002.1-J3-001,空载正向稳态,1.708854598,1.708854598,1.708854598,,正向向下,,/mnt/f/VLA_Resources/RoArm-M3-S/Offline/M3S-002.1-J3-001/out-result.json
+e,link2_to_link3,elbow,M3S-002.1-J3-001,空载回程稳态,1.670505078,1.670505078,1.670505078,,正向向下,,/mnt/f/VLA_Resources/RoArm-M3-S/Offline/M3S-002.1-J3-001/recovery-result.json

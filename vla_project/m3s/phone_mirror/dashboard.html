@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RoArm-M3-S · 手机按键看板</title>
+<style>
+:root{--text:#153539;--muted:#536e73;--line:#d7e3e2;--teal:#006e65}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:#eef4f3;font:15px/1.55 "Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+main{width:min(1370px,94vw);margin:24px auto 32px}header,.spread,.section,.statbar,.state{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1,h2,p{margin:0}h1{font-size:27px;letter-spacing:.025em;font-weight:700}h2{font-size:17px}small,.mute{font-size:13px;color:var(--muted)}
+.track{font:12px/1.6 Consolas,monospace;color:#506a70;letter-spacing:1.2px}.pill{font-size:14px;color:#355b60;padding:6px 14px;background:#dce9e8;border-radius:80px;display:inline-flex;align-items:center;gap:8px}.dot{width:9px;height:9px;border-radius:50%;background:#739396}.on{background:#caf3e6;color:#006452}.on .dot{background:#00886c}
+button{background:#fff;border:1px solid #b5ccca;color:#244348;border-radius:8px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+button:hover{background:#e0eeeb}button:focus-visible{outline:3px solid #088375}
+.warning{margin:15px 0;background:#fff4db;color:#774412;border-left:4px solid #d99533;padding:10px 15px;font-size:14px;border-radius:4px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,28%);gap:16px;align-items:start}
+.col{display:grid;gap:15px;min-width:0}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:19px 20px;min-width:0}
+.hero{background:#123a3e;color:white;padding:22px 25px;border-radius:15px;min-height:132px}
+.hero .mute{color:#b7d9d6}.hero strong{display:block;font-size:25px;line-height:1.6}.hero p{color:#c3e1dc;font-size:13px}
+.statbar{gap:30px;text-align:center}.statbar b{display:block;font-size:29px;line-height:1.3;font-variant-numeric:tabular-nums}.statbar span{color:#c4e0dd;font-size:13px}
+.keys{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:14px 0 9px}.key,.reset{background:#f3f7f7;border:1px solid #dce7e6;border-radius:9px;text-align:center;padding:10px 3px}
+.key b,.reset b,.mono{font:600 16px/1.5 Consolas,monospace}.key span,.key small{display:block;font-size:12px;color:#587175}.key span{color:#23494e;font-size:13px}.hit{border-color:#008879;background:#d6f3ed}.reset{font-size:13px;padding:6px}
+.legend{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:12px}
+.side{font-size:14px}.side h2,.side p{margin-bottom:10px}.side p:last-child{margin-bottom:0}.block{margin:12px 0;background:#edf6f4;border-radius:9px;padding:12px;color:var(--teal);font-weight:600}
+.side hr{height:1px;border:0;background:var(--line);margin:15px 0}.statusline{display:flex;justify-content:space-between;align-items:center;margin-top:9px}
+.empty{color:#647d80;padding:20px 0 8px;text-align:center;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}td{text-align:left;border-top:1px solid #e4eceb;padding:8px 3px}td:last-child{text-align:right}.c{color:#966017}#hist{max-height:214px;overflow:auto;margin-top:9px}
+[hidden]{display:none!important}#addr{overflow-wrap:anywhere;font-size:15px}#pair{text-align:center}#pin{font:600 24px/1.6 Consolas,monospace;letter-spacing:3px}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}.keys{grid-template-columns:repeat(6,1fr)}.statbar{gap:16px}}
+@media(max-width:620px){header,.hero{align-items:flex-start;flex-direction:column}.keys{grid-template-columns:repeat(3,1fr)}.section{flex-wrap:wrap}.statbar{width:100%}}
+</style></head>
+<body><main>
+<header><div><div class="track">ROARM-M3-S &nbsp; / &nbsp; M3S-PHONE-003</div><h1>手机按键看板</h1></div><div class="state"><span class="pill" id="badge"><i class="dot"></i><span id="badgeText">正在读取</span></span><button id="stop">关闭看板</button></div></header>
+<div class="warning"><b>暂停实机操作</b>　手腕和夹爪反馈异常尚未排除。请勿按键、复位或切换扭矩。</div>
+<div class="grid"><div class="col">
+<div class="hero spread"><div><div class="mute">最近一次触摸</div><strong id="last">等待手机连接</strong><p id="detail">尚未收到手机按键记录</p></div><div class="statbar">
+<div><b id="total">0</b><span>完成</span></div><div><b id="short">0</b><span>短按</span></div><div><b id="long">0</b><span>长按</span></div><div><b id="cancel">0</b><span>取消</span></div>
+</div></div>
+<section class="card"><div class="section"><h2>关节按键</h2><small>仅显示触摸次数 · 不能操控机械臂</small></div>
+<div id="keys" class="keys"></div><div class="reset" id="init"><b>INIT</b>　复位　<span id="resetCount">0 次</span></div>
+<div class="legend"><span>短按小于 500 毫秒，长按从 500 毫秒起</span><span>取消单列，不计入完成次数</span></div></section>
+<section class="card"><div class="section"><h2>操作记录</h2><small>最新 30 条 · 手机触摸时间</small></div><div id="hist"><div class="empty">本次会话还没有记录</div></div></section>
+</div><div class="col">
+<section class="card side"><h2>电脑接收端</h2><div class="statusline"><span>看板</span><b id="local" style="color:#00766a">正在启动</b></div><div class="statusline"><span>手机</span><b id="phone">尚未配对</b></div>
+<div class="block" id="message">正在读取接收端状态</div><div id="pair" hidden><img id="qr" hidden style="width:min(212px,100%);image-rendering:pixelated" alt="手机相机扫码配对"><div class="mono" id="addr"></div><div id="pin"></div><small>只在本机显示的临时配对码</small></div>
+<p class="mute" id="guide"></p></section>
+<section class="card side"><h2>数据来源</h2><p>只接收手机原厂网页的按键名称、时间和按压时长。</p><p class="mute">触摸记录不能证明关节实际执行了动作。断开手机后，已收到的记录仍标明原会话。</p>
+<hr><div class="statusline"><span>运动指令转发</span><b>无</b></div><div class="statusline"><span>Action Adapter</span><b>已锁定</b></div></section>
+</div></div>
+</main>
+<script>
+const $=s=>document.getElementById(s), put=(id,v)=>{$(id).textContent=v};
+const names=['B L','S D','E D','W+ DG','R+ DG','G+ DG','B R','S U','E U','W- UG','R- UG','G- UG'];
+const zh=['底座左转','肩部下移','肘部下移','手腕俯仰 +','手腕旋转 +','夹爪 +','底座右转','肩部上移','肘部上移','手腕俯仰 −','手腕旋转 −','夹爪 −'];
+const tiles=names.map((key,i)=>{const el=document.createElement('div');el.className='key';for(const [tag,v] of [['b',key],['span',zh[i]],['small','0 次']]){const n=document.createElement(tag);n.textContent=v;el.appendChild(n)}$('keys').appendChild(el);return el});
+let stopped=false,lastRender=null;
+function update(d){
+ const busy=d.connected,active=d.receiver,history=d.history||[],last=history[0];
+ put('local','已打开');put('badgeText',busy?'手机已连接':active?'接收端已就绪':'仅本机显示');$('badge').classList.toggle('on',!!busy);
+ put('phone',busy?'已连接':d.watching?'已断开':d.paired?'已配对':'尚未配对');put('stop',d.address?'关闭接收端':'关闭看板');
+ put('message',busy?'已连接手机的只读记录器':active?(d.watching?'未收到手机心跳':d.paired?'已配对 · 未开始记录':'等待手机配对'):'手机接收端未启动');
+ $('pair').hidden=!(active&&d.pin);$('qr').hidden=!d.qr;if(d.qr&&$('qr').src!==d.qr)$('qr').src=d.qr;
+ put('pin',d.pin||'');put('addr',d.address||'');
+ put('guide',busy?'关闭手机原网页后将停止传送。':active?(d.pin?(d.paired?'已完成手机配对。请勿试动机械臂。':'手机连电脑所在的 Wi-Fi，用相机扫描上方二维码。无需操作机械臂。'):'配对信息在 Windows 接收窗口显示。'):'电脑看板已打开。若以后需要连接手机，可从 F 盘的 M3S-PHONE-003 目录启动「启动手机接收.cmd」。');
+ put('last',last?last.name+' · '+last.kind:busy?'等待记录':d.paired?'手机已配对':'等待手机连接');
+ put('detail',last?last.time+'　'+last.duration+' 毫秒':'尚未收到手机按键记录');
+ for(const id of ['total','short','long','cancel'])put(id,d[id]||0);
+ const counts=d.counts||{};tiles.forEach((el,i)=>{el.lastChild.textContent=(counts[names[i]]||0)+' 次';el.classList.toggle('hit',!!last&&last.name===names[i])});
+ put('resetCount',(counts.INIT||0)+' 次');$('init').classList.toggle('hit',!!last&&last.name==='INIT');
+ const ref=JSON.stringify(history);if(lastRender!==ref){lastRender=ref;$('hist').replaceChildren();if(!last){const empty=document.createElement('div');empty.className='empty';empty.textContent='本次会话还没有记录';$('hist').appendChild(empty)}else{
+ const table=document.createElement('table');history.forEach(row=>{const tr=table.insertRow();for(const v of [row.time,row.name,row.kind,row.duration+' 毫秒'])tr.insertCell().textContent=v});$('hist').appendChild(table)}}
+}
+function offline(){put('local','已关闭');put('badgeText','看板已断开');put('phone','未连接');$('badge').classList.remove('on');$('pair').hidden=true;put('message','接收已停止');put('guide','可关闭此窗口。保留的数字属于之前的会话。');if(!$('total').textContent||$('total').textContent==='0')put('last','已停止接收')}
+async function poll(){if(stopped)return;try{const r=await fetch('/state',{cache:'no-store',signal:AbortSignal.timeout(2500)});if(!r.ok)throw Error();const d=await r.json();if(!stopped)update(d)}catch{offline()}if(!stopped)setTimeout(poll,650)}
+$('stop').onclick=async()=>{stopped=true;try{const res=await fetch('/stop',{method:'POST',headers:{'X-M3S-View':'close'}});if(!res.ok)throw Error();offline();$('stop').hidden=true;window.close()}catch{stopped=false;poll()}};
+poll();
+</script></body></html>

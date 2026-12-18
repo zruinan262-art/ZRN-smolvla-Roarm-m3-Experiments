@@ -1,0 +1,5 @@
+<library path="task_panel">
+  <class name="roarm_task_control/TaskControl" type="roarm_ui::Panel" base_class_type="rviz_common::Panel">
+    <description>RoArm Task Control for the local Mock environment</description>
+  </class>
+</library>

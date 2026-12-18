@@ -1,0 +1,39 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: Estimated geometry and rays
+      Topic:
+        Value: /roarm_vision/localization_markers
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+      Value: true
+  Enabled: true
+  Global Options:
+    Background Color: 35; 39; 44
+    Fixed Frame: world
+    Frame Rate: 30
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Orbit
+      Distance: 1.23
+      Focal Point:
+        X: 0.35
+        Y: 0.05
+        Z: 0.19
+      Pitch: 0.64
+      Yaw: 1.37
+      Target Frame: <Fixed Frame>
+Window Geometry:
+  Width: 980
+  Height: 700
+  X: 720
+  Y: 45

@@ -1,0 +1,88 @@
+{
+  "mock_steps": 3,
+  "max_error_rad": 0.002203489280244747,
+  "chunks": [
+    [
+      "normal:0",
+      0
+    ],
+    [
+      "normal:0",
+      1
+    ],
+    [
+      "normal:2",
+      0
+    ]
+  ],
+  "cancellation": [
+    {
+      "stage": "tcp_disconnect",
+      "record": {
+        "reason": "回环请求失败：[Errno 111] Connection refused",
+        "controllers": [
+          {
+            "ack": true,
+            "status": 5
+          },
+          {
+            "ack": true,
+            "status": 5
+          }
+        ],
+        "triggered": true,
+        "position_at_stop": [
+          0.06263366673337423,
+          0.06217040690808684,
+          2.69529702382637,
+          -1.0232918859018783,
+          -0.009524843850472031,
+          0.10562454550988942
+        ]
+      },
+      "stopped": true,
+      "queue": 0
+    },
+    {
+      "stage": "explicit_stop",
+      "record": {
+        "reason": "用户停止请求",
+        "controllers": [
+          {
+            "ack": true,
+            "status": 5
+          },
+          {
+            "ack": true,
+            "status": 5
+          }
+        ],
+        "triggered": true,
+        "position_at_stop": [
+          0.07386037371450449,
+          0.05626275155431948,
+          2.686883246811712,
+          -1.0240668025815276,
+          -0.006066227902843835,
+          0.12682469693399856
+        ]
+      },
+      "stopped": true,
+      "queue": 0
+    }
+  ],
+  "post_cancel_holds": [
+    {
+      "stage": "cancel_hold",
+      "case": "tcp_disconnect",
+      "drift_rad": 1.0166762365315662e-07,
+      "submitted": 1
+    },
+    {
+      "stage": "cancel_hold",
+      "case": "explicit_stop",
+      "drift_rad": 0.002225354036116123,
+      "submitted": 1
+    }
+  ]
+}

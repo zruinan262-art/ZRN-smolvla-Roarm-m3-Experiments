@@ -1,0 +1,221 @@
+#include "validate.hpp"
+
+#include <joint_trajectory_controller/trajectory.hpp>
+#include <moveit/planning_scene/planning_scene.h>
+#include <algorithm>
+#include <cmath>
+#include <iomanip>
+#include <limits>
+#include <stdexcept>
+
+namespace official009 {
+namespace {
+// 2 mm 是本次 mock 预筛阈值。碰撞最多 2 ms，距离最多 10 ms，均为离散采样。
+constexpr double clearance_limit = 0.002;
+constexpr double height_tolerance = 0.001;
+constexpr double speed_limit = 1.0;
+constexpr int64_t step_ns = 2000000;
+using Point = trajectory_msgs::msg::JointTrajectoryPoint;
+
+Eigen::Isometry3d attachedPose(const moveit::core::RobotState& state) {
+  const auto* object = state.getAttachedBody("object");
+  if (!object || object->getGlobalCollisionBodyTransforms().size() != 1)
+    throw std::runtime_error("missing attached cylinder");
+  return object->getGlobalCollisionBodyTransforms().front();
+}
+
+void require(bool condition, const std::string& message) {
+  if (!condition) throw std::runtime_error(message);
+}
+}
+
+Review validate(const moveit::core::RobotModelConstPtr& model,
+                const moveit_task_constructor_msgs::msg::Solution& solution,
+                const moveit_task_constructor_msgs::msg::TaskDescription& description,
+                std::ostream& log) {
+  Review review;
+  review.clearance = std::numeric_limits<double>::infinity();
+  std::string stage, minimum_stage, pair;
+  std::vector<double> at_minimum;
+  std::size_t checked = 0, distances = 0;
+  bool measured_lift = false, measured_retreat = false, attached = false, detached = false;
+  try {
+    planning_scene::PlanningScene scene(model);
+    require(scene.setPlanningSceneMsg(solution.start_scene), "invalid start scene");
+    auto state = scene.getCurrentState();
+    require(scene.getPlanningFrame() == "world" && scene.getWorld()->hasObject("table"),
+            "missing table or unexpected planning frame");
+    joint_trajectory_controller::Trajectory interpolator;
+    auto check = [&](bool transition = false, bool sample_distance = true) {
+      state.update();
+      require(state.satisfiesBounds(1e-5), "joint position limits");
+      collision_detection::CollisionRequest req;
+      req.contacts = true;
+      req.max_contacts = 1000;
+      req.max_contacts_per_pair = 8;
+      collision_detection::CollisionResult collisions;
+      const auto& acm = scene.getAllowedCollisionMatrix();
+      scene.checkCollision(req, collisions, state, acm);
+      for (const auto& contact : collisions.contacts) {
+        log << "CONTACT " << stage << ' ' << contact.first.first << ' ' << contact.first.second
+            << " depth=" << contact.second.front().depth << '\n';
+      }
+      const bool support_boundary = transition && state.hasAttachedBody("object") &&
+          (stage == "attach object" || stage == "allow collision (object,support)");
+      const bool tangency_only = support_boundary && collisions.contacts.size() == 1 &&
+          std::all_of(collisions.contacts.begin(), collisions.contacts.end(), [](const auto& item) {
+            return ((item.first.first == "object" && item.first.second == "table") ||
+                    (item.first.first == "table" && item.first.second == "object")) &&
+                std::all_of(item.second.begin(), item.second.end(),
+                            [](const auto& contact) { return std::abs(contact.depth) <= 1e-8; });
+          });
+      require(!collisions.collision || tangency_only, "unallowed collision");
+      if (collisions.collision && tangency_only)
+        log << "SUPPORT_TANGENCY " << stage << '\n';
+      if (state.hasAttachedBody("object")) {
+        const auto pose = attachedPose(state);
+        const double half_extent = 0.025 * std::abs(pose.linear()(2,2))
+            + 0.010 * std::hypot(pose.linear()(2,0), pose.linear()(2,1));
+        const double gap = pose.translation().z() - half_extent - 0.150;
+        require(gap >= -1e-5, "attached cylinder penetrates table");
+        if (transition) log << "SUPPORT_GAP " << stage << ' ' << gap << '\n';
+      }
+      ++checked;
+      if (!sample_distance) return;
+      // 距离排除预期的夹持与台面接触。上方碰撞检查仍使用原阶段 ACM。
+      auto distance_acm = acm;
+      distance_acm.setEntry("object", "table", true);
+      distance_acm.setEntry("object", "gripper_link", true);
+      collision_detection::DistanceRequest distance_request;
+      distance_request.acm = &distance_acm;
+      distance_request.distance_threshold = 0.012;
+      collision_detection::DistanceResult obstacle, self;
+      scene.getCollisionEnv()->distanceRobot(distance_request, obstacle, state);
+      scene.getCollisionEnvUnpadded()->distanceSelf(distance_request, self, state);
+      const auto& closest = obstacle.minimum_distance.distance < self.minimum_distance.distance
+          ? obstacle.minimum_distance : self.minimum_distance;
+      const double clearance = closest.link_names[0].empty() ? distance_request.distance_threshold : closest.distance;
+      require(std::isfinite(clearance) && clearance >= 0.0, "clearance unavailable");
+      ++distances;
+      if (clearance < review.clearance) {
+        review.clearance = clearance;
+        minimum_stage = stage;
+        pair = closest.link_names[0].empty() ? "none_within_query_radius" : closest.link_names[0] + "/" + closest.link_names[1];
+        at_minimum.assign(state.getVariablePositions(), state.getVariablePositions() + model->getVariableCount());
+      }
+    };
+    for (const auto& part : solution.sub_trajectory) {
+      auto definition = std::find_if(description.stages.begin(), description.stages.end(),
+          [&](const auto& item) { return item.id == part.info.stage_id; });
+      stage = definition == description.stages.end() ? "unknown" : definition->name;
+      require(stage != "unknown", "stage identity missing");
+      const auto& trajectory = part.trajectory.joint_trajectory;
+      require(part.trajectory.multi_dof_joint_trajectory.points.empty(), "unsupported multi-DOF trajectory");
+      check(true);
+      Eigen::Isometry3d before = Eigen::Isometry3d::Identity();
+      if (stage == "lift object") before = attachedPose(state);
+      if (stage == "retreat after place") before = state.getGlobalLinkTransform("hand_tcp");
+      double previous_height = before.translation().z();
+      Point last;
+      for (const auto& name : trajectory.joint_names) last.positions.push_back(state.getVariablePosition(name));
+      std::vector<double> prior_velocity;
+      int64_t last_ns = 0;
+      for (const auto& point : trajectory.points) {
+        const int64_t end_ns = rclcpp::Duration(point.time_from_start).nanoseconds();
+        require(end_ns >= last_ns && point.positions.size() == last.positions.size(), "invalid timing or joint count");
+        for (const auto* values : {&point.positions, &point.velocities, &point.accelerations, &point.effort})
+          require((values->empty() || values->size() == point.positions.size()) &&
+                  std::all_of(values->begin(), values->end(), [](double v) { return std::isfinite(v); }),
+                  "non-finite or malformed joint data");
+        if (end_ns == last_ns) {
+          for (std::size_t j = 0; j < last.positions.size(); ++j)
+            require(std::abs(last.positions[j]-point.positions[j]) < 1e-4, "joint discontinuity");
+        }
+        const auto samples = std::max<int64_t>(1, (end_ns-last_ns+step_ns-1)/step_ns);
+        for (int64_t i = 1; i <= samples; ++i) {
+          Point sample = point;
+          if (end_ns > last_ns) {
+            const auto stamp = last_ns + (end_ns-last_ns)*i/samples;
+            interpolator.interpolate_between_points(rclcpp::Time(last_ns), last, rclcpp::Time(end_ns),
+                                                    point, rclcpp::Time(stamp), sample);
+          }
+          for (std::size_t j = 0; j < sample.positions.size(); ++j) {
+            const auto& name = trajectory.joint_names[j];
+            const double value = sample.positions[j];
+            require(std::isfinite(value), "non-finite interpolated position");
+            review.length += std::abs(value-state.getVariablePosition(name));
+            state.setVariablePosition(name, value);
+            if (!sample.velocities.empty()) {
+              const auto& bounds = model->getVariableBounds(name);
+              const double limit = bounds.velocity_bounded_ ? bounds.max_velocity_ : speed_limit;
+              require(std::isfinite(sample.velocities[j]) && std::abs(sample.velocities[j]) <= limit+0.01,
+                      "joint velocity limit " + name + " " + std::to_string(sample.velocities[j]));
+              if (prior_velocity.size() == sample.velocities.size())
+                review.variation += std::abs(sample.velocities[j]-prior_velocity[j]);
+            }
+          }
+          prior_velocity = sample.velocities;
+          check(false, i % 5 == 0 || i == samples);
+          if (stage == "lift object" || stage == "retreat after place") {
+            const auto pose = stage == "lift object" ? attachedPose(state) : state.getGlobalLinkTransform("hand_tcp");
+            const auto delta = pose.translation()-before.translation();
+            require(pose.translation().z() >= previous_height-0.00005 &&
+                    delta.z() >= -0.0001 && delta.head<2>().norm() <= height_tolerance,
+                    "nonvertical or downward sample");
+            previous_height = pose.translation().z();
+          }
+        }
+        last = point;
+        last_ns = end_ns;
+      }
+      if (stage == "lift object" || stage == "retreat after place") {
+        require(!trajectory.points.empty(), "empty lift or retreat");
+        const bool lift = stage == "lift object";
+        require(lift || (detached && !state.hasAttachedBody("object")), "retreat before release");
+        const auto after = lift ? attachedPose(state) : state.getGlobalLinkTransform("hand_tcp");
+        const auto delta = after.translation()-before.translation();
+        const double rotation = Eigen::AngleAxisd(before.linear().transpose()*after.linear()).angle();
+        log << "FK " << stage << " from=" << before.translation().transpose()
+            << " to=" << after.translation().transpose() << " delta=" << delta.transpose()
+            << " rotation_rad=" << rotation << '\n';
+        require(std::abs(delta.z()-0.030) <= height_tolerance &&
+                delta.head<2>().norm() <= height_tolerance && rotation <= 0.01,
+                "vertical movement outside tolerance");
+        if (lift) measured_lift = true;
+        else measured_retreat = true;
+      }
+      if (stage == "move home") require(measured_retreat, "home before retreat");
+      auto diff = part.scene_diff;
+      diff.robot_state.joint_state = sensor_msgs::msg::JointState();
+      diff.robot_state.multi_dof_joint_state = sensor_msgs::msg::MultiDOFJointState();
+      diff.robot_state.is_diff = true;
+      scene.setCurrentState(state);
+      require(scene.setPlanningSceneDiffMsg(diff), "invalid scene diff");
+      state = scene.getCurrentState();
+      if (stage == "attach object") {
+        require(state.hasAttachedBody("object"), "attach failed");
+        attached = true;
+      }
+      if (stage == "detach object") {
+        require(attached && !state.hasAttachedBody("object") && scene.getWorld()->hasObject("object"),
+                "detach failed");
+        detached = true;
+        const auto object = scene.getWorld()->getObject("object");
+        log << "PLACED " << object->global_shape_poses_.front().translation().transpose() << '\n';
+      }
+      check(true);
+    }
+    require(attached && detached && measured_lift && measured_retreat, "required stages missing");
+    require(review.clearance >= clearance_limit, "clearance below 2 mm");
+    review.passed = true;
+  } catch (const std::exception& e) {
+    log << "REJECT " << stage << ' ' << e.what() << '\n';
+  }
+  log << "REVIEW " << (review.passed ? "PASS" : "REJECT") << " samples=" << checked
+      << " distance_samples=" << distances << " min_m=" << review.clearance << " pair=" << pair << " stage=" << minimum_stage
+      << " length_rad=" << review.length << " variation=" << review.variation << " q=";
+  for (auto value : at_minimum) log << value << ' ';
+  log << std::endl;
+  return review;
+}
+}

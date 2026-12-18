@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>roarm_task_control</name>
+  <version>0.0.0</version>
+  <description>roarm demo tasks illustrating various capabilities of MTC.</description>
+  <maintainer email="effectsmachine@outlook.com">roarm</maintainer>
+  <license>BSD</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>rosidl_default_generators</buildtool_depend>
+  <exec_depend>rosidl_default_runtime</exec_depend>
+  <member_of_group>rosidl_interface_packages</member_of_group>
+  <depend>generate_parameter_library</depend>
+  <depend>joint_trajectory_controller</depend>
+  <depend>moveit_core</depend>
+  <depend>moveit_ros_planning_interface</depend>
+  <depend>moveit_task_constructor_core</depend>
+  <exec_depend>moveit_configs_utils</exec_depend>
+  <exec_depend>moveit_task_constructor_capabilities</exec_depend>
+  <exec_depend>py_binding_tools</exec_depend>
+  <depend>rviz_common</depend>
+  <depend>pluginlib</depend>
+  <depend>rclcpp_action</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>controller_manager_msgs</depend>
+  <depend>control_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>visualization_msgs</depend>
+  <depend>moveit_task_constructor_msgs</depend>
+  <depend>roarm_vision_interfaces</depend>
+
+  <export>
+        <build_type>ament_cmake</build_type>
+  </export>
+</package>

@@ -1,0 +1,26 @@
+<!doctype html><meta charset=utf-8><title>M2-016 · 两轮训练监控</title><link rel=stylesheet href="theme.css"><style>h2{margin:0 0 10px}b{color:#057569}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:18px}progress{width:100%;accent-color:#00c7ab}</style>
+<main><header><small>CPU　/　M2-016　/　HUMAN_ASSISTED　·　DERIVED_ACTION</small><h1>第二轮 · 动作专家微调</h1><div id=topline>等待 LeRobot 回读、前向与初始验证</div><progress id=p max=2000 value=0></progress></header>
+<section class=card><div id=now></div><div id=tasks></div><div id=pick></div></section>
+<section class=card><h2>Training Loss · 滚动 30 步均值</h2><b>第二轮</b>　<span style="color:#ad5722">第一轮</span>　横轴均为本轮优化步数，动作时域不同。<div id=loss></div></section>
+<section class=card><div class=pair><div><b>固定 D 验证 Loss · 各自验证组</b><div id=valid></div></div><div><b>梯度范数 · 裁剪前</b><div id=grad></div></div><div><b>学习率 × 10⁶</b><div id=lr></div></div><div><b>每步训练耗时 · 秒</b><div id=dt></div></div></div></section>
+<section class=card><h2>第二轮检查点 · 固定 D 集 18 窗</h2><div id=rank></div><small>按整体、运动、J6、抓取、闭合、搬运、释放误差加权 10%、10%、25%、15%、10%、10%、20%。语言列为同一输入换指令的角度标准差，无法单独证明理解。Step 0 为第一轮权重在 5 步配置下的起点。</small></section></main>
+<script src=chart.js></script><script src=previous.js></script><script>
+const $=k=>document.getElementById(k),put=(k,v)=>$(k).textContent=v,fmt=(n,p)=>n.toFixed(p),green='#028174',brown='#b36226'
+function series(rows,key,color,sm=false){return {color,x:rows.map(v=>v.step),y:rows.map((v,i)=>sm?rows.slice(Math.max(0,i-29),i+1).reduce((s,r)=>s+r[key],0)/Math.min(i+1,30):v[key]*(key=='lr'?1e6:1))}}
+let done=false
+function update(d){
+ done=d.done;let r=d.rows,s=r.at(-1),sel=d.selection
+ if(!s)return
+ $('p').value=s.step
+ put('topline',(done?'已结束':'运行中')+'　'+s.step+' / 2000　'+(s.step/20).toFixed(1)+'%　'+(done?'':('预计剩余 '+Math.max(0,Math.ceil((1797607170-s.wall_time)/60))+' 分钟')))
+ put('now','Loss '+s.loss.toFixed(5)+'　验证 Loss '+s.validation_loss.toFixed(4)+'　梯度 '+s.grad_norm.toFixed(3)+'　LR '+s.lr.toExponential(3)+'　'+s.seconds.toFixed(2)+' 秒/步　CPU '+s.cpu_percent.toFixed(1)+'%　峰值内存 '+(s.peak_rss_mib/1024).toFixed(2)+' GiB')
+ put('tasks',Array.from({length:6},(_,i)=>'任务 0'+(1+i)+' · '+r.filter(x=>+x.task===i+1).length).join('　'))
+ put('pick',sel.best?'当前最佳新增检查点 Step '+sel.best+'，含起点最佳 Step '+sel.including_initial:'等待第一次权重更新后的验证')
+ function curve(k,v){plot(k,v,2000,null,false,null,'')}
+ curve('loss',[series(previous,'loss',brown,true),series(r,'loss',green,true)])
+ curve('valid',[series(previous,'validation_loss',brown),series(r,'validation_loss',green)])
+ for(let [k,key] of [['grad','grad_norm'],['lr','lr'],['dt','seconds']])curve(k,[series(r,key,green)])
+ $('rank').innerHTML='<table><tr><th>步数</th><th>整体</th><th>运动</th><th>J6</th><th>抓取</th><th>闭合</th><th>搬运</th><th>释放</th><th>语言</th><th>综合</th></tr>'+(sel.history||[]).map(x=>'<tr><td>'+x.step+'</td>'+['mae','moving','j6','grasp','closing','carry','release','lang_spread_deg','score'].map(k=>'<td>'+(x[k]?.toFixed(3)??'—')+'</td>').join('')+'</tr>').join('')+'</table>'
+}
+function tick(){let s=document.createElement('script');s.src='live.js?'+Date.now();s.onload=s.onerror=()=>{s.remove();if(!done)setTimeout(tick,5000)};document.body.append(s)}tick()
+</script>

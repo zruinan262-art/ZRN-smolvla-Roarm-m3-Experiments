@@ -1,0 +1,7 @@
+{
+ "step": 1200,
+ "elapsed": 3167.0164766311646,
+ "early_stop": true,
+ "probe": "model.vlm_with_expert.lm_expert.layers.0.mlp.gate_proj.weight",
+ "frozen_unchanged": true
+}

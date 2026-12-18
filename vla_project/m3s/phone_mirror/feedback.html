@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>CAM-001 · 手机示教观察</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font:17px/1.6 system-ui,"Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#183639;background:#f1f5f4;max-width:1100px;margin:3vh auto;padding:0 2vw}header,main,article{display:flex;justify-content:space-between;align-items:center;gap:20px}header{flex-wrap:wrap}h1{font-size:24px}strong{background:#103a3d;color:#fff;padding:5px 12px;border-radius:9px}#image{width:51%;border-radius:16px}section{flex:1}article{background:white;border-radius:10px;margin:7px 0;padding:11px 14px;font-size:17px}b{font-size:24px;font-variant-numeric:tabular-nums;color:#006659}small,p{color:#51696c;font-size:15px}
+@media(max-width:730px){main{display:block}#image{width:100%}article{padding:5px 10px}}</style>
+<header><h1>手机示教观察　/　CAM-001</h1><strong id="info">等待读数</strong></header>
+<main><img id="image" alt="工作台画面"><section><div id="list"></div><p id="time"></p>
+<small>J6 是张开参考角。画面与反馈分别取最新样本。这里看得到实际姿态，手机按键需要另行配对。</small></section></main>
+<p>仅在电脑本地显示。页面没有控制功能。请勿根据这个画面判断夹爪净空或是否可以断电。</p>
+<script>
+let snapshot,prev;
+const $=s=>document.getElementById(s),names=['J1　底座','J2　肩','J3　肘','J4　腕俯仰','J5　腕旋转','J6　夹爪'];
+const clock=n=>new Date(n).toLocaleTimeString('zh-CN',{hour12:false,timeZone:'Asia/Seoul'});
+function show(x){
+ snapshot=x;
+ if(prev!==x.sample){$('image').src=x.pic;prev=x.sample}
+ $('list').innerHTML=x.q.map((q,i)=>'<article>'+names[i]+'<b>'+Number(q).toFixed(2)+'°</b></article>').join('');
+ $('time').textContent='韩国时间　画面 '+clock(x.frame)+'　关节 '+clock(x.state);
+ check();
+}
+function check(){
+ const x=snapshot;
+ const online=x && !x.alarm && !x.ended && Math.abs(Date.now()-x.frame)<2600 && Math.abs(Date.now()-x.state)<3300;
+ $('info').textContent=online?'正在接收关节与画面':x?.alarm?'设备告警 · 历史读数':x?.ended?'记录结束 · 最后一帧':x?'数据过期 · 上次读数':'等待读数';
+ $('info').style.background=online?'#076655':'#8b5013';
+}
+function refresh(){
+ check();if(snapshot?.ended||snapshot?.alarm)return;
+ const el=document.createElement('script');el.src='received.js?v='+Date.now();el.onload=el.onerror=()=>{el.remove();setTimeout(refresh,400)};document.head.appendChild(el);
+}
+refresh()
+</script></html>

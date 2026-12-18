@@ -1,0 +1,26 @@
+{
+  "status": "OFFLINE_ESTIMATE_NOT_MOTION_APPROVED",
+  "frame": "world",
+  "axes": "provisional: origin below base rotational center at tabletop, x toward rear, y toward left, z up",
+  "candidate_envelope": {
+    "tcp_link": "hand_tcp",
+    "tcp_min_m": [0.100, -0.250, 0.000],
+    "tcp_max_m": [0.450, 0.250, 0.450],
+    "max_robot_mesh_z_m": 0.450,
+    "offline_screen_speed_rad_s": 0.1
+  },
+  "base_support": {
+    "surface": "table",
+    "mesh_support_plane_z_in_base_m": -0.0711,
+    "evidence": "User confirmed direct tabletop support with original edge clamp. The official base STL support face is at nominal base_link Z=-71.1 mm."
+  },
+  "source_mm": {"D1": 45, "D2": 380, "D3": 420, "D4": 520, "D5": 590, "D6": 260, "D7": 28, "D8_static_clearance": 220},
+  "assumptions": "Table thickness is the measured D7; walls and shelf use 20 mm thickness placeholders. D6 stepped outline, clamp, boxes, cables and operator boundary require survey. D8 is a physical static observation.",
+  "boxes": [
+    {"id": "table", "center_m": [0.2375, -0.020, -0.014], "size_m": [0.565, 0.800, 0.028]},
+    {"id": "back", "center_m": [0.530, -0.020, 0.295], "size_m": [0.020, 0.840, 0.590]},
+    {"id": "left", "center_m": [0.2375, 0.390, 0.295], "size_m": [0.565, 0.020, 0.590]},
+    {"id": "right", "center_m": [0.2375, -0.430, 0.295], "size_m": [0.565, 0.020, 0.590]},
+    {"id": "shelf", "center_m": [0.2375, -0.020, 0.600], "size_m": [0.565, 0.800, 0.020]}
+  ]
+}

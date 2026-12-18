@@ -1,0 +1,7 @@
+string operation
+string text
+uint64 scene_version
+uint64 authorization
+---
+bool accepted
+string status

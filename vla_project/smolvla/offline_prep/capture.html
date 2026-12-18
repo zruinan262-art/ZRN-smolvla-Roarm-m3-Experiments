@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>示教记录台 · 只读接收</title>
+<style>
+:root{--ink:#19363c;--g:#067460;--border:#d7e2df;--muted:#557175;--paper:#f1f5f3}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:15px/1.6 "Microsoft YaHei",system-ui,sans-serif;color:var(--ink)}main{max-width:1190px;margin:auto;padding:24px}header,.bar,.tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1{margin:3px 0;font-size:27px}h2{font-size:17px;margin:0 0 10px}.label{font-size:12px;font-weight:650;letter-spacing:.08em;color:var(--muted)}
+.panel{background:white;border:1px solid var(--border);border-radius:14px;padding:18px}
+.columns{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin:14px 0}
+#frame{display:block;width:100%;aspect-ratio:16/9;background:#15343d;border-radius:8px;object-fit:contain}#frame:not([src]){visibility:hidden}
+#stage{background:#16343b;position:relative;border-radius:8px;color:#c7d6d5}
+#wait{position:absolute;top:45%;width:100%;text-align:center}#flag{background:#e5f4ee;padding:6px 15px;border-radius:20px;font-weight:bold}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse}td,th{text-align:right;padding:11px 2px;border-bottom:1px solid var(--border)}td:first-child,th:first-child{text-align:left}th{font-size:13px;color:var(--muted)}
+.bar{padding:10px 0;color:var(--muted)}#notice{padding:12px 16px;border-radius:10px;background:#fff0dc;color:#8b4511;margin:14px 0}
+#notice.good{background:#d6f4e8;color:var(--g)}button,select,input{font:inherit;border-radius:8px;border:1px solid #bccdca;background:white;color:var(--ink);padding:9px 14px}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button:not(:disabled):hover{box-shadow:0 0 0 2px #91c3b7}
+button.primary{background:var(--g);color:white;border-color:var(--g)}button.warn{color:#943213;background:#fff7ed}
+.tools{justify-content:flex-start;margin:10px 0}#activity{color:var(--muted);font-size:13px;overflow-wrap:anywhere}input[type=number]{max-width:115px}a{color:var(--g);font-weight:bold}#result{margin-top:14px}
+@media(max-width:810px){.columns{grid-template-columns:1fr}main{padding:14px}.panel{padding:13px}button{padding:8px}h1{font-size:22px}}
+</style></head>
+<body><main>
+<header><div><div class="label">M3S-SMOL-TRAIN-001　/　<span id="kind">离线</span></div><h1>示教记录台</h1></div><div id="flag">正在读取</div></header>
+<div id="notice" role="status">等待数据。记录台无法使机械臂停止，现场停机与防坠措施须另行确认。</div>
+<section class="columns">
+<div class="panel"><div class="bar"><b>CAM-001 · 原始前视图</b><span id="time"></span></div><div id="stage"><div id="wait">等待原始图像</div><img id="frame" alt="单摄图像"></div>
+<div class="bar"><span>红球 → 物理左筐</span><span id="space"></span></div></div>
+<div class="panel"><h2>数据通道</h2><table><thead><tr><th>来源</th><th>有效 Hz</th><th>距今 ms</th><th>缺口</th><th>累计</th></tr></thead><tbody id="rates"></tbody></table><h3 id="target"></h3><div id="events"></div><span id="current"></span><p id="activity"></p></div>
+</section>
+<section class="panel"><h2>单回合记录　·　不发送动作</h2>
+<div class="tools"><button data-event="begin" class="primary" disabled>开始</button><button data-event="pause" disabled>暂停记录</button><button data-event="continue" disabled>继续留档</button>
+<button data-event="lift" class="primary" disabled>标记抓起</button><button data-event="release" class="primary" disabled>标记释放</button>
+<button data-event="freeze" disabled>停录并逐帧复核</button></div>
+<div id="scrub" hidden><label>决策索引　<b id="displayIndex"></b>　<input id="inspect" type="range" min="0" max="0" value="0" style="width:min(85%,720px);vertical-align:middle"></label>
+<p>只查看本条决策前的已存原图。用方向键或滑条定位画面，选择阶段并登记。修改保留原始标记。时间只表明记录位置，不能补出缺失的目标。</p></div>
+<div id="needed"></div>
+<details><summary>其余阶段与补标　·　按实际观察填写</summary><div class="tools">
+<select id="phase"><option value="approach">接近</option><option value="close">合爪</option><option value="lift">抓起离桌</option><option value="carry">搬运</option><option value="over_basket">左筐上方</option><option value="release">释放</option><option value="retained">球留筐内</option><option value="clear">夹爪离开</option><option value="wait_begin">等待开始</option><option value="wait_end">等待结束</option></select>
+<input id="idx" type="number" min="0" placeholder="决策索引" aria-label="已有决策索引，留空取当前"><button data-event="phase" disabled>登记已有观测</button></div>
+<p>补标只能引用已有决策索引，保留原始标记。暂停会造成时间断点，本回合只留作复查。</p></details>
+<p><label><input id="checked" type="checkbox"> 已回看确认目标可见、红球离桌并留在左筐、夹爪已离开，结尾已留约 1 秒。</label></p>
+<div class="tools"><button data-event="success" class="primary" disabled>成功结束</button><select id="reason" aria-label="失败类型"><option value="miss">未抓住</option><option value="drop">球掉落</option><option value="wrong">错误目标</option><option value="intervention">人工干预</option><option value="other">其他</option></select>
+<button data-event="failed" class="warn" disabled>失败结束</button><button data-event="discard" class="warn" disabled>废弃标记</button></div>
+<div id="message" role="alert"></div><div id="result"></div><a id="review" href="/review/index.html" hidden>打开本回合复核页</a>
+</section><p class="label">本界面只记录一条。结束、暂停与故障封存只作用于日志。Action Adapter · LOCKED</p>
+</main><script>
+const $=id=>document.getElementById(id), put=(id,v)=>$(id).textContent=v;
+let imgSeq=-1,lastFresh=0,recording=false,complete=false,frozen=false;
+function inspect(){
+ const k=Number($('inspect').value);$('idx').value=k;put('displayIndex',k);
+ $('frame').onerror=()=>{put('message','本索引无可用原图，不能补标。')};
+ $('frame').src='/observation/'+k;
+}
+$('inspect').oninput=inspect;
+function stale(){
+ $('notice').className='';
+ put('notice','界面更新超时。请勿开始或依据旧画面操作。按现场方案处置，记录端不能制动。');
+ for(const b of document.querySelectorAll('[data-event]'))b.disabled=!['failed','discard'].includes(b.dataset.event)||!recording;
+}
+setInterval(()=>{if(lastFresh && performance.now()-lastFresh>1000)stale()},200);
+const labels={frames:"前视图",states:"六轴反馈",targets:"六轴目标",intent:"按键"};
+async function update(){
+ try{
+ const start=performance.now();
+ const s=await (await fetch('/status',{cache:'no-store',signal:AbortSignal.timeout(3000)})).json();
+ const slow=performance.now()-start>500;
+ if(!slow)lastFresh=performance.now();
+ put('flag',s.status);put('kind',s.kind==='SYNTHETIC_TEST'?'SYNTHETIC_TEST / 软件演示':'CAPTURE / 单向记录');
+ put('space','F 盘余量 '+s.free_gib.toFixed(1)+' GiB');put('time',s.seconds.toFixed(1)+' 秒');
+ const rec=s.status==='REC',paused=s.status==='暂停',review=s.status==='已停录待补标';
+ recording=rec||paused||review;
+ $('notice').className=s.can_demonstrate?'good':'';
+ put('notice',s.warning?'记录异常 · '+s.warning+'。请按现场停机方案处置。':
+  s.result?'封存结束。请复核数据，禁止自动重试。':
+  s.status==='保存中'?'正在校验所有原始记录，请保持窗口开启。':
+  s.can_demonstrate?(s.kind==='SYNTHETIC_TEST'?'合成数据正在回放，未连接设备。':'REC · 核心通道已就绪。仅在已授权且现场安全时开始人工示教。'):
+  review?'已停录，机械臂状态不受影响。复核阶段后请选择成功或失败并封存。':
+  paused?'已暂停，存在断点。后续记录仅供分析。':'等待各路数据正常。此时请勿开始人工示教。');
+ $('rates').replaceChildren(...Object.entries(s.streams).map(([k,v])=>{const r=document.createElement('tr');
+ for(const x of [labels[k],v.hz,v.age_ms??'—',v.gaps,v.n]){let cell=document.createElement('td');cell.textContent=x;r.append(cell)}return r}));
+ const n=s.streams.frames.n;if(n&&n!==imgSeq&&!review){$('frame').src='/frame?n='+n;imgSeq=n;$('wait').hidden=true}
+ put('target',s.kind==='SYNTHETIC_TEST'?'合成目标 · 未发送设备指令':s.target_status);put('events','旁观未启用 · 跳过 '+s.shadow_skipped+' 帧，原始记录独立写入');
+ put('current',s.streams.targets.n?'最近决策索引 '+(s.streams.targets.n-1)+'，从 0 起计':'尚无决策');
+ $('scrub').hidden=!review;
+ const choices=[...$('phase').options];put('needed',recording?(s.missing.length?'尚缺阶段　'+s.missing.map(x=>choices.find(o=>o.value===x)?.text||x).join('、'):'必需阶段均已标记，顺序与实测仍须通过质检。'):'');
+ if(review&&!frozen){frozen=true;$('wait').hidden=true;$('inspect').max=s.streams.targets.n-1;$('idx').readOnly=true;document.querySelector('details').open=true;inspect()}
+ put('activity',s.marks.map(e=>e.event+' @'+e.k+(e.supplement?' 补标':'')).join('　'));
+ for(const b of document.querySelectorAll('[data-event]')){const x=b.dataset.event;
+ b.disabled=x==='begin'?!(s.ready&&s.status==='待开始'):x==='continue'?!paused:x==='failed'||x==='discard'?!recording:x==='phase'||x==='success'?!(review||rec):!rec}
+ if(!s.result&&slow){stale();return}
+ if(s.result){complete=true;lastFresh=0;put('result',s.result.passed?(s.kind==='SYNTHETIC_TEST'?'合成文件回读通过。阶段取自测试文件，不计入训练。':'已通过数据质检。请复核回放。'):'拒收，保留原件 · '+(s.result.detail||s.result.reason)+' ('+s.result.reason+')');$('review').hidden=!s.result.review}
+ }catch(e){stale()}
+ finally{if(!complete)setTimeout(update,300)}
+}
+document.querySelectorAll('[data-event]').forEach(b=>b.onclick=async()=>{let event=b.dataset.event;
+ let body={event,checked:$('checked').checked,reason:$('reason').value};
+ if(event==='phase'){body.event=$('phase').value;if($('idx').value!=='')body.index=Number($('idx').value)}
+ try{const r=await fetch('/mark',{method:'POST',headers:{'Content-Type':'application/json','X-Recorder':'local'},body:JSON.stringify(body)});
+ const d=await r.json();put('message',d.error==='VISUAL_REVIEW'?'请先核实并勾选成功条件。':d.error||'')}catch(e){put('message','操作结果未确认，请核实日志状态。')}});update()
+</script></body></html>

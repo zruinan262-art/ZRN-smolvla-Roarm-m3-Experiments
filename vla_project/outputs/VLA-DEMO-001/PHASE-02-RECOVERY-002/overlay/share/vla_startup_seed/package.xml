@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>vla_startup_seed</name>
+  <version>0.0.1</version>
+  <description>Local simulation diagnostic position handover.</description>
+  <maintainer email="local@example.invalid">VLA Demo</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>joint_trajectory_controller</depend>
+  <depend>controller_interface</depend>
+  <depend>pluginlib</depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

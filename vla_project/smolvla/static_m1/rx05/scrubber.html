@@ -1,0 +1,25 @@
+<style>
+.offline-tag{border:1px solid #8ea5b3;border-radius:5px;padding:3px 10px;color:#e2f2fa;font-size:12px}
+.timeline{padding:12px 16px 8px;display:grid;gap:6px}
+.track-head,.track-nav,.times{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.track-head strong{font-size:14px}.times{margin-left:auto;color:#536e80;font-size:12px}
+.times b{color:#17354c;font:600 13px var(--mono)}#lag{color:#00685c}
+#ticks{display:grid;grid-template-columns:repeat(100,1fr);height:44px;align-items:end;gap:2px;background:repeating-linear-gradient(to top,#ebf1f3 0 1px,transparent 1px 21px);border-bottom:1px solid var(--line);cursor:pointer}
+#ticks span{background:#2f988d;border-radius:2px 2px 0 0;max-height:42px;position:relative}
+#ticks .off{background:#c2d0d8}#ticks .late{background:#d48b34}
+#ticks span.here{background:#103d63;box-shadow:0 1px 0 1px #103d63}
+#ticks span.here:before{content:"";position:absolute;bottom:0;left:48%;height:45px;width:2px;background:#103d63}
+.track-nav{gap:8px}.track-nav button{padding:5px 10px;font-size:12px}
+#seek{flex:1;min-width:80px;accent-color:#00786d}#position{font:600 13px var(--mono);min-width:82px}
+#legend{font-size:12px;color:var(--soft)}.track-head .index{margin-right:6px}
+#mode{font-size:12px}.scene .empty[hidden]{display:none}
+@media(max-width:850px){.times{margin-left:0;gap:9px}.timeline{padding:10px}.track-head{gap:5px}#legend{width:100%}#ticks{gap:1px}}
+</style>
+<section class="card timeline" aria-label="到达时间差">
+<div class="track-head"><strong>主机到达差 · 100 个采样时段</strong>
+<div class="times"><span>图像 <b id="imgtime">—</b></span><span>六轴 <b id="qtime">—</b></span><span>相差 <b id="lag">—</b></span></div></div>
+<div id="ticks" aria-hidden="true"></div>
+<div class="track-nav"><button id="play" class="primary">播放</button><button id="back" aria-label="上一帧">←</button><button id="next" aria-label="下一帧">→</button>
+<input id="seek" type="range" min="0" max="99" step="1" aria-label="选择静态观测帧">
+<output id="position" for="seek">—</output><span id="legend">绿色为到达差　橙色为偏离网格　灰色为未匹配</span></div>
+</section>

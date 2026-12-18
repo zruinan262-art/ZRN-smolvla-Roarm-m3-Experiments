@@ -1,0 +1,65 @@
+{
+ "name": "bullet03",
+ "initial": 241.25730006165813,
+ "minimum": 135.67263911689443,
+ "at": 7.8,
+ "near50": null,
+ "near_j6": 0.7546232051651037,
+ "jaw_center_at_min": 128.22310344790927,
+ "tip_span_at_min": 6.50755579437602,
+ "closest_jaw_center": 128.22310344790927,
+ "nearest_color": "蓝",
+ "by_color": [
+  47.19464109099791,
+  135.67263911689443,
+  44.40777834586071
+ ],
+ "valid_min": 135.67263911689443,
+ "valid_at": 7.8,
+ "first_close": 2.4,
+ "near_close": null,
+ "first_narrow": null,
+ "table": [
+  null,
+  0
+ ],
+ "table_low": 44.77641630228296,
+ "sphere": [
+  null,
+  0
+ ],
+ "any_sphere": [
+  null,
+  0
+ ],
+ "solver_depth": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "first_ball_table_error": null,
+ "blocked": [
+  0,
+  0,
+  0
+ ],
+ "max_step_deg": 11.459155902616487,
+ "raw_difference_deg": 12.242140102272215,
+ "contact": [
+  null,
+  0
+ ],
+ "jaw_contact": [
+  null,
+  0
+ ],
+ "bilateral": [
+  null,
+  0
+ ],
+ "peak_ball_z": 22.0,
+ "grasp": null,
+ "lift": null,
+ "carry": null,
+ "placed": false
+}

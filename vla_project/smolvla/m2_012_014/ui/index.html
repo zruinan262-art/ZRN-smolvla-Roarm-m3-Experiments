@@ -1,0 +1,21 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>抓放实验室 · M2-014</title><link rel=stylesheet href="theme.css">
+<style>
+.stage{position:relative;aspect-ratio:1.19;cursor:grab;touch-action:none}.stage canvas{position:absolute;top:0;left:0;width:100%;height:100%}.stage canvas+canvas{background:transparent;pointer-events:none}.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.trio article{min-width:0}.stat{padding:9px;background:#f3f7f8;font-size:13px;line-height:1.85;border-radius:8px}button,select{margin:3px}#seek{width:100%;accent-color:#008778}#frame{width:144px;float:right;margin-left:12px;border-radius:8px}.movies video{max-width:100%;width:100%}.movies a{display:inline-block;padding:9px}.summary{padding:14px;background:#e3f5f1;border-radius:10px}#charts{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#count{margin-left:auto}#report{line-height:1.85}@media(max-width:800px){.trio,#charts{grid-template-columns:1fr}main{padding:8px}.card{padding:10px}}
+.trio.sim{grid-template-columns:1fr;max-width:680px;margin:auto}.sim article:nth-child(-n+2){display:none}</style>
+<main><header><small>VLA-M3S-V1　 /　 M2-012 → 014　 /　 本地 CPU</small>
+<h1>三色球抓放 · 人工示教与模型预测</h1><p id=summary>等待读取预测数据</p>
+<a href="../M2-012/index.html">36 条示教与关键帧</a>　<a href="../M2-013/loss.html">训练监控</a>　<a href="#report">评估结果</a>　<a href="#video">视频回放</a></header>
+<section class=card><img id=frame><b id=lang></b><p><select id=task></select> <select id=sample></select> <label>检查点 <select id=ck></select></label></p>
+<p id=info></p><small id=kind>OFFLINE_TEACHER_FORCED_PREDICTION　给定同一张实拍图与实测关节，独立预测未来 2 秒。轨迹为反归一化原值。拖动视角，滚轮缩放。</small></section>
+<section class=card><div class=trio id=arms></div><input type=range id=seek min=0 max=10 step=1 value=0>
+<div class=row><button class=primary id=play>播放</button><button id=pause>暂停</button><button id=reset>重新播放</button><select id=speed><option value=".25">0.25 ×</option><option selected value=".5">0.5 ×</option><option value="1">1 ×</option><option value="2">2 ×</option></select><b id=count></b></div>
+<p class=note id=target></p><p class=note>三个视图固定球与白框，便于比较末端距离。物体位置根据 ABC 示教估计，机械臂使用本地 RoArm M3 参考 URDF 及七件原始网格。TCP 与实机夹持中心存在偏差，画面交叠无法证明抓取。实际物体运动见实拍。</p></section>
+<details open class=card><summary>六轴角度　<span style="color:#08796d">人工</span>　<span style="color:#c36720">原始</span>　<span style="color:#335acc">微调</span></summary><div id=charts></div></details>
+<section class=card id=contrast><h2>模型能听懂换颜色、换框吗？</h2>
+<div class=row><select id=phase><option value=approach>接近</option><option value=carry>搬运</option></select>
+<select id=seed><option value=0>种子 7014</option><option value=1>种子 7015</option><option value=2>种子 7016</option></select><b>Step 1000 · 固定同一图像与六轴初态</b></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:18px"><img id=sceneImg width=200 alt="固定真实输入"><div id=langPlot style="flex:1;min-width:270px"></div></div>
+<div id=langValues></div><p class=note>横轴为秒，纵轴为相对初态的横向位移 ΔY（mm），正数向左。球色对应线色，实线左框、虚线右框。切换种子可观察同一句指令的随机波动。</p></section>
+<section class=card id=report>离线评价生成中</section><section class=card><h2>训练过程 · 36 条成功示教 / 8,473 组观测 / 4,949 个派生标签</h2><p>ABC 训练 1,345 窗　·　D 验证 497 窗　·　E 独立测试 352 窗。HUMAN_ASSISTED / DERIVED_ACTION。</p><iframe src="../M2-013/loss.html" style="width:100%;border:0;height:590px"></iframe></section>
+<section id=video class="card movies"></section></main>
+<script src="../M2-013/plots/chart.js"></script><script src="scene.js"></script><script src="arm.js"></script><script src="data.js"></script><script src="extra.js"></script><script src="contrast.js"></script><script src="desk.js"></script><script src="results.js"></script></html>

@@ -1,0 +1,13 @@
+uint32 detection_id
+string color
+string shape
+float64 center_u
+float64 center_v
+float64 estimated_x
+float64 estimated_y
+float64 estimated_z
+string localization_status
+string geometry_prior
+string localization_method
+string orientation_assumption
+float64 ray_lambda

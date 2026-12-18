@@ -1,0 +1,6 @@
+# OFFICIAL-013.8 · 暂停点
+
+OFFICIAL-013.1–.8 COMPLETED / DEVELOPMENT_VERIFIED。
+L01–L15 通过，定位监视器和 RViz2 收尾完成，域 100 已清空。
+项目停在 OFFICIAL-013.8，PAUSED_BY_USER / GPU_PAUSED_BY_USER，
+等待用户下一步指令。OFFICIAL-014 未启动。保留历史用户独立界面验收状态。

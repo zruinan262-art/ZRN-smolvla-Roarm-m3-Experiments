@@ -1,0 +1,15 @@
+{
+  "baseline_max_center_error_px": 5.0,
+  "known_case_frames": 8,
+  "performance_frames": 90,
+  "performance_min_fps": 12.0,
+  "performance_max_p95_ms": 50.0,
+  "image_expiry_seconds": 0.45,
+  "stale_test_max_seconds": 0.75,
+  "hsv_red": [[[0,105,55],[10,255,255]],[[170,105,55],[179,255,255]]],
+  "hsv_blue": [[[100,105,55],[132,255,255]]],
+  "contour_min_area_px2": 38,
+  "sphere": {"aspect": [1.0,1.16], "circularity_min": 0.82, "fill": [0.68,0.89], "minimum_polygon_corners": 7},
+  "cylinder": {"aspect": [1.65,2.95], "circularity": [0.48,0.81], "fill": [0.71,0.96]},
+  "solidity_min": 0.92
+}

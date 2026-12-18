@@ -1,0 +1,11 @@
+uint32 detection_id
+string color
+string shape
+int32[4] bounding_box
+float32 center_u
+float32 center_v
+float32 contour_area
+float32 perimeter
+float32 aspect_ratio
+float32 circularity
+string detection_status

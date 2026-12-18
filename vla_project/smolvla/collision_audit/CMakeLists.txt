@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(smol_collision_audit LANGUAGES CXX)
+find_package(moveit_core REQUIRED)
+find_package(urdf REQUIRED)
+find_package(srdfdom REQUIRED)
+add_executable(smol_collision_audit audit.cpp)
+target_compile_features(smol_collision_audit PRIVATE cxx_std_17)
+ament_target_dependencies(smol_collision_audit moveit_core urdf srdfdom)

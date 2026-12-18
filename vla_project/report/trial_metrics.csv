@@ -1,0 +1,1 @@
+experiment_id,date,source,device,model_revision,dataset_version,task,object,initial_pose,target_pose,grasp_success,placement_success,full_success,seconds,attempts,drops,safety_stops,failure_reason,video_path,notes

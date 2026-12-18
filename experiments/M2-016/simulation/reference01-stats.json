@@ -1,0 +1,65 @@
+{
+ "name": "reference01",
+ "initial": 174.92351964789196,
+ "minimum": 88.80812278545466,
+ "at": 42.2,
+ "near50": null,
+ "near_j6": 2.0865749801147055,
+ "jaw_center_at_min": 84.68610958906403,
+ "tip_span_at_min": 7.998665346230605,
+ "closest_jaw_center": 84.68610958906403,
+ "nearest_color": "红",
+ "by_color": [
+  88.80812278545466,
+  166.15463566635626,
+  94.71358327365694
+ ],
+ "valid_min": 88.80812278545466,
+ "valid_at": 42.2,
+ "first_close": 1.2,
+ "near_close": null,
+ "first_narrow": null,
+ "table": [
+  null,
+  0
+ ],
+ "table_low": 94.77370870647336,
+ "sphere": [
+  null,
+  0
+ ],
+ "any_sphere": [
+  null,
+  0
+ ],
+ "solver_depth": [
+  0,
+  0,
+  0
+ ],
+ "first_ball_table_error": null,
+ "blocked": [
+  0,
+  0,
+  0
+ ],
+ "max_step_deg": 25.727095961768605,
+ "raw_difference_deg": 0.0,
+ "contact": [
+  null,
+  0
+ ],
+ "jaw_contact": [
+  null,
+  0
+ ],
+ "bilateral": [
+  null,
+  0
+ ],
+ "peak_ball_z": 22.0,
+ "grasp": null,
+ "lift": null,
+ "carry": null,
+ "placed": false
+}

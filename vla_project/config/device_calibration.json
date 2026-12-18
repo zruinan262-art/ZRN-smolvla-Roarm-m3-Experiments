@@ -1,0 +1,23 @@
+{
+  "motion": "locked",
+  "acceptance": "UNVERIFIED",
+  "sdk_version": "0.1.0",
+  "calibrated_on": null,
+  "arms": {
+    "arm_a": {"role": null, "device_id": null, "serial_by_id": null, "usb_path": null, "label": null, "firmware": null},
+    "arm_b": {"role": null, "device_id": null, "serial_by_id": null, "usb_path": null, "label": null, "firmware": null}
+  },
+  "cameras": {
+    "camera_a": {"device_id": null, "label": null, "path": null, "feature": null, "width": null, "height": null, "fps": null},
+    "camera_b": {"device_id": null, "label": null, "path": null, "feature": null, "width": null, "height": null, "fps": null}
+  },
+  "units": null,
+  "zero": null,
+  "directions": null,
+  "joint_min": null,
+  "joint_max": null,
+  "max_delta": null,
+  "gripper_opening": null,
+  "gripper_direction": null,
+  "workspace_limits": null
+}

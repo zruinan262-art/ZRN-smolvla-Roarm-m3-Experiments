@@ -1,0 +1,3 @@
+<library path="vla_startup_seed">
+  <class name="vla_startup_seed/SeededJTC" type="vla_demo::SeededJTC" base_class_type="controller_interface::ControllerInterface"/>
+</library>

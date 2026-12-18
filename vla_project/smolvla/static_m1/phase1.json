@@ -1,0 +1,16 @@
+{
+  "project": "M3S-SMOL-TRAIN-002.7-M1",
+  "decision": "FAST-DEV-002",
+  "target_hz": 10,
+  "period_ms": 100,
+  "deferred_hz": [20],
+  "max_clock_uncertainty_ms": 5,
+  "grid_tolerance_ms": 15,
+  "max_state_age_ms": 80,
+  "max_pair_skew_ms": 50,
+  "per_axis_read_success_and_freshness_required": true,
+  "fill_missing_samples": false,
+  "action_adapter": "LOCKED",
+  "hardware_next_phase": false,
+  "training_eligible": false
+}
