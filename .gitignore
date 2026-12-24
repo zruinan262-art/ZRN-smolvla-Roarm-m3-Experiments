@@ -27,3 +27,8 @@ dependency-cache/
 *.jpeg
 **/checkpoints/
 **/HUMAN_ASSISTED/
+
+# Original videos approved for the public research archive
+!/docs/demos/Demo_V1.mp4
+!/docs/demos/Demo_V2.mp4
+!/docs/demos/Demo_V3.mp4
