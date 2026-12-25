@@ -1,0 +1,80 @@
+{
+  "seed": 8036,
+  "task": "Pick up the red ball and put it into the basket.",
+  "precision": "fp32",
+  "epochs": 3,
+  "chunk": 5,
+  "batch": 4,
+  "updates_per_epoch": 379,
+  "N": 1515,
+  "optimizer": "AdamW",
+  "lr": 2e-05,
+  "eta": 2e-06,
+  "schedule": "cosine over three epochs",
+  "clip": 1.0,
+  "weight_decay": 0.01,
+  "checkpoints": [
+    5,
+    190,
+    379,
+    569,
+    758,
+    1137
+  ],
+  "source_repo": "polrolnik2/smolvla_roarm_m3_candy_pick_place",
+  "source_revision": "e5c7ba30120e9607d23d64481b8ee7eee8fcf43a",
+  "source_weight_sha256": "ae2d7b480e9ee6b2b174c9ac7f9fc8dd91f32e55221e0be97a01a56fa812f3d6",
+  "vlm": "SmolVLM2-500M-Video-Instruct",
+  "vlm_revision": "4cde9d208e19519c36917aa170fffc7e381aa0ad",
+  "optimizer_scope": "lm_expert",
+  "pretrained_hz": 20,
+  "training_hz": 5,
+  "order": [
+    "front",
+    "wrist"
+  ],
+  "frame_shape": [
+    2,
+    256,
+    256,
+    3
+  ],
+  "chart_note": "A and B share ordered window starts. C shares the matched first epoch and uses replacement afterward.",
+  "control_state": "radians, J1-J6, positive opening of J6",
+  "validation_score_weights": [
+    0.5,
+    0.15,
+    0.25,
+    0.1
+  ],
+  "selection_steps": [
+    5,
+    190,
+    379,
+    569,
+    758,
+    1137
+  ],
+  "extra_weight": {
+    "align": 3,
+    "close": 5,
+    "lift": 3,
+    "release": 5
+  },
+  "libraries": {
+    "Python": "3.12.16",
+    "torch": "2.9.1+cpu",
+    "lerobot": "0.6.2",
+    "transformers": "5.5.4",
+    "numpy": "2.2.6"
+  },
+  "equivalence": {
+    "infer_absdiff": 0.0,
+    "grad_relative_l2": 9.507549210490355e-07,
+    "grad_absdiff": 5.364418029785156e-07,
+    "full_loss": 3.2008965015411377,
+    "kv_loss": 3.200897216796875
+  },
+  "cpu_threads": 5,
+  "device": "cpu"
+}

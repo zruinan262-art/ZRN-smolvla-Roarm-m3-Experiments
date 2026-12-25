@@ -1,0 +1,16 @@
+trial,substitute,old_original,old_after,new_physical
+skin1,POLICY,True,False,True
+skin1,HOLD,True,False,True
+skin1,renamed,True,False,True
+V16hybrid,POLICY,True,False,True
+V16hybrid,HOLD,True,False,True
+V16hybrid,renamed,True,False,True
+V18hybrid,POLICY,True,False,True
+V18hybrid,HOLD,True,False,True
+V18hybrid,renamed,True,False,True
+V16pure,POLICY,False,False,False
+V16pure,HOLD,False,False,False
+V16pure,renamed,False,False,False
+V18pure,POLICY,False,False,False
+V18pure,HOLD,False,False,False
+V18pure,renamed,False,False,False

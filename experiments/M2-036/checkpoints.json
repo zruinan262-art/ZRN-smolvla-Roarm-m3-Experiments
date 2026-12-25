@@ -1,0 +1,148 @@
+{
+  "selected": "C",
+  "groups": {
+    "R4C": {
+      "step": 300,
+      "kind": "absolute",
+      "sha": "3836ef81e60222850156ba9840903135628892038752bd6157a1eaac3b8473bc"
+    },
+    "R4F": {
+      "step": 300,
+      "kind": "absolute",
+      "sha": "5b38af067be98470703d49c0c1520317457cbd8207eaf986cd6918f0998b7bb1"
+    },
+    "A": {
+      "step": 1137,
+      "kind": "absolute",
+      "sha": "22405d53e1749feb4a06e9256236489feddf61b98fa38906afe1dd09bf9c561c",
+      "steps": 1137,
+      "inherited": 0,
+      "total": 450046176,
+      "trainable": 98245840,
+      "vision": false,
+      "epochs": 3.0,
+      "peak_mib": 4184.28,
+      "samples": 4545,
+      "fresh_samples": 4545,
+      "distinct": 1515,
+      "coverage": 1.0,
+      "compute_s": 5030.950000130892,
+      "clip_rate": 0.8390501319261213,
+      "projection": [],
+      "draws_sha256": "f8fb01901e8471ebd4b9c075f8eb2eedaec8083e0fb38d21ee24ecddbdec49d7",
+      "phase_counts": {
+        "carry": 927,
+        "approach": 2682,
+        "align": 216,
+        "lift": 327,
+        "close": 153,
+        "release": 132,
+        "withdraw": 60,
+        "prepare": 48
+      },
+      "scope": [
+        "model.vlm_with_expert.lm_expert"
+      ]
+    },
+    "B": {
+      "step": 1137,
+      "kind": "delta",
+      "sha": "cf498de6a32b4202e8644053be37e44fcdab407bd5933ee96c47a11622a49e85",
+      "steps": 1137,
+      "inherited": 0,
+      "total": 450046176,
+      "trainable": 98245840,
+      "vision": false,
+      "epochs": 3.0,
+      "peak_mib": 4184.28,
+      "samples": 4545,
+      "fresh_samples": 4545,
+      "distinct": 1515,
+      "coverage": 1.0,
+      "compute_s": 1053.5653996429319,
+      "clip_rate": 1.0,
+      "projection": [],
+      "draws_sha256": "f8fb01901e8471ebd4b9c075f8eb2eedaec8083e0fb38d21ee24ecddbdec49d7",
+      "phase_counts": {
+        "carry": 927,
+        "approach": 2682,
+        "align": 216,
+        "lift": 327,
+        "close": 153,
+        "release": 132,
+        "withdraw": 60,
+        "prepare": 48
+      },
+      "scope": [
+        "model.vlm_with_expert.lm_expert"
+      ]
+    },
+    "C": {
+      "step": 1137,
+      "kind": "delta",
+      "sha": "dfc49d5f5c0ec35f0d04a3f160f68e2d57f15fff209b7adc5e0d2378699986e9",
+      "steps": 1137,
+      "inherited": 379,
+      "total": 450046176,
+      "trainable": 98245840,
+      "vision": false,
+      "epochs": 3.0,
+      "peak_mib": 4184.28,
+      "samples": 4545,
+      "fresh_samples": 3030,
+      "distinct": 1515,
+      "coverage": 1.0,
+      "compute_s": 698.0158091408812,
+      "clip_rate": 1.0,
+      "projection": [],
+      "draws_sha256": "baa39dc4f91c9ebeb437936eda02720dd8e5aef67e020a19528dc5fb4b5887ea",
+      "phase_counts": {
+        "carry": 739,
+        "approach": 2108,
+        "align": 374,
+        "lift": 517,
+        "close": 383,
+        "release": 350,
+        "withdraw": 45,
+        "prepare": 29
+      },
+      "scope": [
+        "model.vlm_with_expert.lm_expert"
+      ],
+      "parent": "B"
+    },
+    "D": {
+      "step": 5,
+      "kind": "delta",
+      "sha": "8fef5bd79d006d90fdd627bb6526e78312a999f7ed5e2ef7ca1a564faaf89d5d",
+      "steps": 5,
+      "inherited": 0,
+      "total": 450046176,
+      "trainable": 110042320,
+      "vision": true,
+      "epochs": 0.013201320132013201,
+      "peak_mib": 4115.32,
+      "samples": 20,
+      "fresh_samples": 20,
+      "distinct": 20,
+      "coverage": 0.013201320132013201,
+      "compute_s": 72.15211877501861,
+      "clip_rate": 1.0,
+      "projection": [
+        "model.vlm_with_expert.vlm.model.connector.modality_projection.proj.weight"
+      ],
+      "draws_sha256": "0dae8a4606ad264f218a52980cf3944931ddb6f6baeb06a893d086dd18cc5775",
+      "phase_counts": {
+        "carry": 6,
+        "approach": 12,
+        "align": 1,
+        "lift": 1
+      },
+      "scope": [
+        "model.vlm_with_expert.lm_expert",
+        "model.vlm_with_expert.vlm.model.connector.modality_projection.proj.weight"
+      ],
+      "comparison_parent": "B"
+    }
+  }
+}

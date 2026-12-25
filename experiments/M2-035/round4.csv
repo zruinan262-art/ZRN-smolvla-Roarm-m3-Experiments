@@ -1,0 +1,5 @@
+group,views,steps,pool,samples,distinct,validation_loss_step300,n,touched,both,pick,placed
+A,front,300,2092,300,300,0.42625067558967406,6,2,0,0,0
+B,wrist,300,2092,300,300,0.42154797373546493,6,4,0,0,0
+C,dual,300,2092,300,300,0.451987215421266,6,0,0,0,0
+F,dual_weighted,300,2092,300,267,0.3921180913845698,,,,,

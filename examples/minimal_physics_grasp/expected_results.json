@@ -1,0 +1,6 @@
+{
+  "peak_mm": {"value": 74.51117, "tolerance": 1.0},
+  "hold_s": {"value": 6.85, "tolerance": 0.10},
+  "depth_mm": {"value": 0.20194, "tolerance": 0.10},
+  "release_s": {"value": 11.14167, "tolerance": 0.10}
+}

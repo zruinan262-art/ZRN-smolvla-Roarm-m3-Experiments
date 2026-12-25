@@ -1,0 +1,7 @@
+cell,success,fail,interrupt,ball_escaped_at_closure,no_effective_closure,lost_during_lift,lost_during_transfer,outside_after_release,unclear_lift
+A,4,7,0,5,2,0,0,0,0
+B,4,4,1,1,1,1,0,0,1
+C,4,2,1,0,2,0,0,0,0
+D,4,5,0,2,0,1,1,1,0
+E,4,1,1,0,0,1,0,0,0
+F,4,2,0,1,0,1,0,0,0
