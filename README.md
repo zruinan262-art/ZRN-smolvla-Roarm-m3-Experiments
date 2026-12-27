@@ -1,6 +1,6 @@
 # Investigating the Robustness of Vision-Language-Action Policies on a Low-Cost Robotic Arm
 
-**张瑞楠** · RoArm-M3-S · SmolVLA · ROS 2 and MoveIt 2
+**Ruinan Zhang（张瑞楠）** · RoArm-M3-S · SmolVLA · ROS 2 and MoveIt 2
 
 ## Project Overview
 
