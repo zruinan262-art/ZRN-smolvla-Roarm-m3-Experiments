@@ -1,10 +1,10 @@
 # Investigating the Robustness of Vision-Language-Action Policies on a Low-Cost Robotic Arm
 
-**ZHANG RUINAN** · RoArm-M3-S · SmolVLA · ROS 2 and MoveIt 2
+**张瑞楠** · RoArm-M3-S · SmolVLA · ROS 2 and MoveIt 2
 
 ## Project Overview
 
-Can a robot predict joint motion accurately yet miss the object it needs to grasp? I study the robustness of vision-language-action policies by fine-tuning SmolVLA on demonstrations collected with a low-cost RoArm-M3-S. I compare prediction errors on recorded movements with what happens when the policy controls a simulated arm using fresh camera views. The aim is to identify where reaching, finger alignment and grasp initiation break down.
+I study the robustness of vision-language-action policies by fine-tuning SmolVLA on demonstrations collected with a low-cost RoArm-M3-S. I compare prediction errors on recorded movements with what happens when the policy controls a simulated arm using fresh camera views. The aim is to identify where reaching, finger alignment and grasp initiation break down.
 
 [Research questions](docs/evidence/README.md#research-questions) · [Contributions and AI assistance](docs/evidence/README.md#contributions)
 
