@@ -4,9 +4,9 @@
 
 ## Project Overview
 
-I study the robustness of vision-language-action policies by fine-tuning SmolVLA on demonstrations collected with a low-cost RoArm-M3-S. I compare prediction errors on recorded movements with what happens when the policy controls a simulated arm using fresh camera views. The aim is to identify where reaching, finger alignment and grasp initiation break down.
+I study why a low-cost arm can reach a ball yet fail to grasp it. I built a dual-camera recording system, fine-tuned SmolVLA on human demonstrations and tested the policy in closed-loop simulation.
 
-[Research questions](docs/evidence/README.md#research-questions) · [Contributions and AI assistance](docs/evidence/README.md#contributions)
+[Research plan](docs/research-plan/) · [Experimental evidence](docs/evidence/) · [Contributions and AI assistance](docs/evidence/README.md#contributions)
 
 ## Video Demonstrations
 
@@ -33,42 +33,37 @@ I study the robustness of vision-language-action policies by fine-tuning SmolVLA
 | Observation | Fixed and wrist RGB cameras paired with joint feedback at 5 Hz |
 | Task | Pick up a 45 mm red ball and place it in a white basket |
 
+I use Bullet for closed-loop policy trials and a custom LIBERO task built with robosuite and MuJoCo for controller and reward checks.
+
 [Hardware photos and contact surfaces](docs/hardware/) · [Data collection and screening](experiments/M2-035/)
 
 ## Methodology
 
-![From real demonstrations to closed-loop evaluation in Bullet](docs/evidence/round-five.svg)
+![Dual-camera demonstrations, five-step action prediction and feedback from Bullet](docs/evidence/round-six.svg)
 
-I split demonstrations by episode and trained the action expert on 1,515 five-step windows from 23 episodes. At each decision, SmolVLA receives the current images, joint angles and instruction. Bullet simulates the resulting motion and contact, then supplies new observations for the next prediction.
+Of 36 successful phone demonstrations, 35 yielded usable episodes. I reserved nine for validation and three for historical testing. The remaining 23 supplied 6,621 windows. Each window pairs current images, joint angles and an instruction with five future joint displacements.
 
-[Training protocol](experiments/M2-036/) · [Simulation and scoring](experiments/M2-037/) · [Reproduce a geometric grasp](examples/minimal_physics_grasp/)
+Round six added wrist-image supervision for ball position and visibility and emphasized gripper movements during sampling. In Bullet, SmolVLA predicts five joint targets every second without receiving the ball coordinates.
+
+[Training and evaluation](experiments/M2-039/) · [Earlier 18-scene study](experiments/M2-037/)
 
 ## Experimental Results
 
-**36 successful phone-operated demonstrations** yielded 35 episodes with usable segments. In round five, predicting changes from the current pose reduced mean absolute joint error (MAE) from 1.653° to 0.890° across 604 validation windows.
+**Autonomous grasping with SmolVLA has not yet been achieved.**
 
-Each controller faced the same 18 simulated scenes. Reach means the tool center came within 50 mm of the ball center.
+Each policy reached within 50 mm of the ball in two of six matched trials.
 
-| Controller | MAE | Reach | Touch | Grasp |
+| SmolVLA policy | Effective opening | Touch | Two-finger contact | Grasp |
 |---|---:|---:|---:|---:|
-| Round 4 · Dual view | 3.557° | 0 | 0 | 0 |
-| Round 5 · Absolute | 1.653° | 7 | 1 | 0 |
-| Round 5 · Relative | 0.890° | 6 | 3 | 0 |
-| Round 5 · Relative, resampled | 0.900° | 6 | 4 | 0 |
-| Geometry with known object positions | — | 18 | 18 | 18 |
+| Round 5 | 1/6 | 1/6 | 0/6 | 0/6 |
+| Round 6 | 1/6 | 0/6 | 0/6 | 0/6 |
 
-[![Prediction error during motion and comparison with holding the current pose](experiments/M2-036/figures/motion.png)](experiments/M2-036/figures/motion.svg)
+Timing mattered. In one trial, the gripper opened to 48.92° during the run but reached only 3.53° before passing closest to the ball.
 
-[![Reaching, contact and grasping across matched Bullet scenes](experiments/M2-037/figures/paired.png)](experiments/M2-037/figures/paired.svg)
-
-**SmolVLA reached the ball more often but never grasped it independently.** Only the moving finger made contact. The geometric controller had access to object positions and completed nine accepted placements. All autonomous trials ran in simulation.
-
-[Failure analysis](experiments/M2-038/) · [Training history](docs/evidence/README.md#fine-tuning-and-prediction-error) · [Earlier handover study](experiments/M2-031/) · [Experiment archive](experiments/)
+In a [separate MuJoCo task](experiments/ROARM_LIBERO_001/), an inverse kinematics controller lifted a red cube 93.076 mm and released it into a box. Keeping the gripper open produced zero lift.
 
 ## Future Work
 
-- **Real-world SmolVLA deployment** — measure inference latency and validate observation timing.
-- **Robust grasp initiation and alignment** — test when the fingers should open and close.
-- **Multi-view visual robustness** — vary occlusion and wrist camera alignment.
+I will isolate closure and lift before adding approach and opening. Future work includes automated expert demonstrations and multi-objective reinforcement learning for success, precision and speed.
 
-[Limitations](docs/evidence/README.md#limitations-and-future-research) · [References and technical documentation](docs/evidence/README.md#references-and-acknowledgements)
+[Curriculum and research roadmap](docs/research-plan/) · [Experiment archive](experiments/)

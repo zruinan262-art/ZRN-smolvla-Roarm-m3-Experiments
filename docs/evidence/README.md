@@ -2,6 +2,10 @@
 
 [Overview](../../README.md) · [Hardware](../hardware/README.md) · [Evaluation protocol](../../experiments/M2-031/README.md)
 
+## December 27 update
+
+[Round six](../../experiments/M2-039/) covers the six paired ball trials, validation checkpoints and shoulder drift. The [custom LIBERO study](../../experiments/ROARM_LIBERO_001/) documents a separate cube task and the limits of wrist camera alignment. The [research plan](../research-plan/) separates these results from proposed experiments.
+
 ## ROS 2 and robot control
 
 [![RViz planning scene and object detections](planning.jpg)](../demos/Demo_V1.mp4)
@@ -193,7 +197,7 @@ A local replay integrates dynamics from commands. Generating new model predictio
 
 The handover study tested one prompt and a small region around a known waypoint. The newer grid study uses approximate object positions and uncalibrated camera and contact models. The simplified servo omits full coupling, backlash and structural flex. Human teleoperation documents the physical task. All policy acceptance rates come from simulation.
 
-The historical test episodes have been inspected repeatedly. The next collection reserves a new group for independent evaluation. I would log actual frame arrival times, measure the finger contact surfaces and compare current-frame supervision with six consecutive image pairs. This would test whether broader coverage helps the policy initiate opening, align both fingers and close on time.
+The historical test episodes have been inspected repeatedly. The next collection reserves a new group for independent evaluation. Round six used current-frame supervision with continuous joint targets. The additional windows did not yield an independent grasp. The next planned tests isolate closure and alignment at one position.
 
 ## References and acknowledgements
 
