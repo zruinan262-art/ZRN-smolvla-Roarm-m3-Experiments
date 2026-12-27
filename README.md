@@ -49,18 +49,12 @@ Round six added wrist-image supervision for ball position and visibility and emp
 
 ## Experimental Results
 
-**Autonomous grasping with SmolVLA has not yet been achieved.**
+I tested two pick-and-place tasks with SmolVLA in closed-loop simulation.
 
-Each policy reached within 50 mm of the ball in two of six matched trials.
-
-| SmolVLA policy | Effective opening | Touch | Two-finger contact | Grasp |
-|---|---:|---:|---:|---:|
-| Round 5 | 1/6 | 1/6 | 0/6 | 0/6 |
-| Round 6 | 1/6 | 0/6 | 0/6 | 0/6 |
-
-Timing mattered. In one trial, the gripper opened to 48.92° during the run but reached only 3.53° before passing closest to the ball.
-
-In a [separate MuJoCo task](experiments/ROARM_LIBERO_001/), an inverse kinematics controller lifted a red cube 93.076 mm and released it into a box. Keeping the gripper open produced zero lift.
+| Task | Goal | Outcome |
+|---|---|---|
+| [Three colors, two baskets](docs/evidence/README.md#fine-tuning-and-prediction-error) | Pick the ball of the requested color and place it in the left or right basket as instructed. | SmolVLA never completed a correct placement. |
+| [Six positions, one basket](experiments/M2-039/) | Pick up a red ball from any of six positions in a 2 × 3 grid and place it in one basket. | The gripper came close to the ball in some trials but never secured a grasp. |
 
 ## Future Work
 
