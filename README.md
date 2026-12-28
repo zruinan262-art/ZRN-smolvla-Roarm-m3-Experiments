@@ -58,9 +58,9 @@ Each window pairs fixed and wrist RGB images, six joint angles and a language in
 
 | Experiment | Finding |
 |---|---|
-| [Round six · Red ball, six positions](experiments/M2-039/scenes.csv) | In Bullet, SmolVLA came within 50 mm of the ball center in two of six trials. It made no finger contact in any of the six. |
+| [Round six · Red ball, six positions](experiments/M2-039/scenes.csv) | In Bullet, SmolVLA came within 50 mm of the ball center in two of six trials. |
 | [Three colors, two baskets](docs/evidence/README.md#fine-tuning-and-prediction-error) | In the earlier simulated language task, SmolVLA never placed the requested ball in the correct basket. |
-| [Prediction replay · EP-067](experiments/LELAB-005/) | In 19 of 383 windows, the modeled arm reached or crossed the nominal tabletop even though all five target positions of the tool center were above it. Physical clearance remains unmeasured. |
+| [Prediction replay · EP-067](experiments/LELAB-005/) | In 19 of 383 windows, the modeled arm reached or crossed the nominal tabletop even though all five target positions of the tool center were above it. |
 | [Controller check · LIBERO and MuJoCo](experiments/ROARM_LIBERO_001/) | A scripted controller with known poses placed a cube in a box. The open-gripper control failed. This separate task tested the simulator and its reward. |
 
 **Next experiment.** I plan to start with the fingers open and aligned around the ball in simulation. This isolates closure and lift before adding the approach. An autonomous grasp on the physical arm remains untested.
