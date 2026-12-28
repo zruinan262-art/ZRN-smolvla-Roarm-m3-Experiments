@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="443" viewBox="0 0 960 443" role="img" aria-labelledby="title desc">
+<title id="title">GPU latency per five-step prediction</title>
+<desc id="desc">Mean and 95th percentile of 30 calls on five validation windows per configuration. The fastest configuration still exceeded the 200 ms reference at the 95th percentile.</desc>
+<style>text{font-family:"Liberation Sans",Arial,sans-serif}</style>
+<rect width="960" height="443" fill="#ffffff"/>
+<text x="28" y="30" font-size="15" fill="#236699" font-weight="700" text-anchor="start">M2-041    /    OFFLINE INFERENCE</text>
+<text x="28" y="66" font-size="29" fill="#15344e" font-weight="700" text-anchor="start">GPU latency per five-step prediction</text>
+<text x="932" y="63" font-size="16" fill="#45627a" font-weight="400" text-anchor="end">30 calls per configuration</text>
+<rect x="18" y="326" width="924" height="51" rx="8" fill="#eaf6f4"/>
+<line x1="228.0" y1="113" x2="228.0" y2="383" stroke="#d5e1e9" stroke-width="1"/>
+<text x="228.0" y="405" font-size="15" fill="#45627a" font-weight="400" text-anchor="middle">0</text>
+<line x1="301.0" y1="113" x2="301.0" y2="383" stroke="#d5e1e9" stroke-width="1"/>
+<text x="301.0" y="405" font-size="15" fill="#45627a" font-weight="400" text-anchor="middle">100</text>
+<line x1="374.0" y1="113" x2="374.0" y2="383" stroke="#9b470b" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="374.0" y="405" font-size="15" fill="#9b470b" font-weight="700" text-anchor="middle">200</text>
+<line x1="447.0" y1="113" x2="447.0" y2="383" stroke="#d5e1e9" stroke-width="1"/>
+<text x="447.0" y="405" font-size="15" fill="#45627a" font-weight="400" text-anchor="middle">300</text>
+<line x1="520.0" y1="113" x2="520.0" y2="383" stroke="#d5e1e9" stroke-width="1"/>
+<text x="520.0" y="405" font-size="15" fill="#45627a" font-weight="400" text-anchor="middle">400</text>
+<line x1="593.0" y1="113" x2="593.0" y2="383" stroke="#d5e1e9" stroke-width="1"/>
+<text x="593.0" y="405" font-size="15" fill="#45627a" font-weight="400" text-anchor="middle">500</text>
+<line x1="666.0" y1="113" x2="666.0" y2="383" stroke="#d5e1e9" stroke-width="1"/>
+<text x="666.0" y="405" font-size="15" fill="#45627a" font-weight="400" text-anchor="middle">600</text>
+<line x1="739.0" y1="113" x2="739.0" y2="383" stroke="#d5e1e9" stroke-width="1"/>
+<text x="739.0" y="405" font-size="15" fill="#45627a" font-weight="400" text-anchor="middle">700</text>
+<text x="28" y="102" font-size="14" fill="#45627a" font-weight="700" text-anchor="start">EXECUTION</text>
+<text x="374.0" y="102" font-size="15" fill="#9b470b" font-weight="700" text-anchor="middle">5 Hz interval</text>
+<text x="828" y="102" font-size="14" fill="#45627a" font-weight="700" text-anchor="end">MEAN</text>
+<text x="928" y="102" font-size="14" fill="#45627a" font-weight="700" text-anchor="end">P95</text>
+<text x="28" y="142" font-size="18" fill="#15344e" font-weight="400" text-anchor="start">FP32</text>
+<rect x="228" y="128" width="417.74" height="16" rx="3" fill="#236699"/>
+<line x1="645.74" y1="136" x2="702.29" y2="136" stroke="#15344e" stroke-width="2"/>
+<circle cx="702.29" cy="136" r="5" fill="#15344e"/>
+<text x="828" y="142" font-size="18" fill="#236699" font-weight="700" text-anchor="end">572.24</text>
+<text x="928" y="142" font-size="18" fill="#15344e" font-weight="700" text-anchor="end">649.71</text>
+<text x="28" y="196" font-size="18" fill="#15344e" font-weight="400" text-anchor="start">Mixed FP16</text>
+<rect x="228" y="182" width="392.81" height="16" rx="3" fill="#236699"/>
+<line x1="620.81" y1="190" x2="678.48" y2="190" stroke="#15344e" stroke-width="2"/>
+<circle cx="678.48" cy="190" r="5" fill="#15344e"/>
+<text x="828" y="196" font-size="18" fill="#236699" font-weight="700" text-anchor="end">538.09</text>
+<text x="928" y="196" font-size="18" fill="#15344e" font-weight="700" text-anchor="end">617.09</text>
+<text x="28" y="250" font-size="18" fill="#15344e" font-weight="400" text-anchor="start">Mixed BF16</text>
+<rect x="228" y="236" width="382.04" height="16" rx="3" fill="#236699"/>
+<line x1="610.04" y1="244" x2="652.37" y2="244" stroke="#15344e" stroke-width="2"/>
+<circle cx="652.37" cy="244" r="5" fill="#15344e"/>
+<text x="828" y="250" font-size="18" fill="#236699" font-weight="700" text-anchor="end">523.34</text>
+<text x="928" y="250" font-size="18" fill="#15344e" font-weight="700" text-anchor="end">581.33</text>
+<text x="28" y="304" font-size="18" fill="#15344e" font-weight="400" text-anchor="start">FP32 + graph</text>
+<rect x="228" y="290" width="205.63" height="16" rx="3" fill="#236699"/>
+<line x1="433.63" y1="298" x2="447.37" y2="298" stroke="#15344e" stroke-width="2"/>
+<circle cx="447.37" cy="298" r="5" fill="#15344e"/>
+<text x="828" y="304" font-size="18" fill="#236699" font-weight="700" text-anchor="end">281.69</text>
+<text x="928" y="304" font-size="18" fill="#15344e" font-weight="700" text-anchor="end">300.51</text>
+<text x="28" y="358" font-size="18" fill="#087d79" font-weight="700" text-anchor="start">Mixed FP16 + graph</text>
+<rect x="228" y="344" width="149.41" height="16" rx="3" fill="#087d79"/>
+<line x1="377.41" y1="352" x2="400.7" y2="352" stroke="#15344e" stroke-width="2"/>
+<circle cx="400.7" cy="352" r="5" fill="#15344e"/>
+<text x="828" y="358" font-size="18" fill="#087d79" font-weight="700" text-anchor="end">204.67</text>
+<text x="928" y="358" font-size="18" fill="#15344e" font-weight="700" text-anchor="end">236.57</text>
+<text x="28" y="406" font-size="16" fill="#45627a" font-weight="700" text-anchor="start">Latency (ms)</text>
+<text x="932" y="432" font-size="15" fill="#45627a" font-weight="400" text-anchor="end">Bars show the mean. Dots mark the 95th percentile.</text>
+</svg>

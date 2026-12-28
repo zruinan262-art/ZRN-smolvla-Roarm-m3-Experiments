@@ -2,6 +2,16 @@
 
 [Overview](../../README.md) · [Hardware](../hardware/README.md) · [Evaluation protocol](../../experiments/M2-031/README.md)
 
+## December 28 update
+
+| Question | Evidence | Finding |
+|---|---|---|
+| Do two recent camera frames arrive with every reply? | [M2-040 · Static observations](../../experiments/M2-040/) | The wrist image was too old in 14 of 26 observations. |
+| Can the policy produce a new chunk every 200 ms? | [M2-041 · CPU and GPU comparison](../../experiments/M2-041/) | The fastest 30-call configuration had a 237 ms 95th percentile. |
+| What does a joint-limit check miss? | [LELAB-001 through 005 · RoArm Lab](../../experiments/LELAB-005/) | All 383 EP-067 predictions stayed within the nominal joint ranges. In 22 windows the sampled arm geometry reached or crossed the nominal plane. |
+
+The three checks use different inputs and denominators. No autonomous hardware grasp was attempted. The [offline audit](../../experiments/LELAB-005/verify.py) recomputes the comparison from public aggregates.
+
 ## December 27 update
 
 [Round six](../../experiments/M2-039/) covers the six paired ball trials, validation checkpoints and shoulder drift. The [custom LIBERO study](../../experiments/ROARM_LIBERO_001/) documents a separate cube task and the limits of wrist camera alignment. The [research plan](../research-plan/) separates these results from proposed experiments.
@@ -67,7 +77,7 @@ The images above are stills from the three archived demos and M2-030 videos 01, 
 |---|---|
 | Personal work | I assembled and positioned the hardware, collected and reviewed demonstrations, measured physical dimensions, identified the tissue contact layer and set the research questions and acceptance criteria. |
 | AI-assisted development | I used ChatGPT and Codex for software implementation, diagnostic design, execution of offline comparisons, regression tests, plots and documentation. The accompanying scripts and failure records make these results inspectable. |
-| Upstream work | Waveshare supplies the arm description and meshes. ROS 2 and MoveIt 2 provide the robotics stack. LeRobot and SmolVLA supply the data and policy framework. Bullet computes contacts. |
+| Upstream work | Waveshare supplies the arm description and meshes. ROS 2 and MoveIt 2 provide the robotics stack. LeRobot and SmolVLA supply the data and policy framework. Bullet computes contacts. Hugging Face [LeLab](https://github.com/huggingface/leLab) provides the interface on which I based the local RoArm Lab extension. |
 
 ## Controller inputs and evaluation paths
 

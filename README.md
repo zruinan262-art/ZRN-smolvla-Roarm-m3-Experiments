@@ -8,6 +8,10 @@ I study why a low-cost arm can reach a ball yet fail to grasp it. I built a dual
 
 [Research plan](docs/research-plan/) · [Experimental evidence](docs/evidence/) · [Contributions and AI assistance](docs/evidence/README.md#contributions)
 
+**December 28, 2026 · [From SmolVLA to RoArm Lab](experiments/LELAB-005/)**
+
+My local LeLab extension reproduced all 420 reference joint targets. But checking those targets alone can miss a problem. In 19 of 383 EP-067 prediction windows, all five target positions of the tool center were above the nominal table while part of the modeled arm reached or crossed it. The first autonomous hardware grasp is still pending.
+
 ## Video Demonstrations
 
 | Preview | What the video shows |
@@ -55,6 +59,10 @@ I tested two pick-and-place tasks with SmolVLA in closed-loop simulation.
 |---|---|---|
 | [Three colors, two baskets](docs/evidence/README.md#fine-tuning-and-prediction-error) | Pick the ball of the requested color and place it in the left or right basket as instructed. | SmolVLA never completed a correct placement. |
 | [Six positions, one basket](experiments/M2-039/) | Pick up a red ball from any of six positions in a 2 × 3 grid and place it in one basket. | The gripper came close to the ball in some trials but never secured a grasp. |
+
+## Preparing for a physical trial
+
+In the [GPU benchmark](experiments/M2-041/), a CUDA Graph cut mean offline latency to 205 ms per five-step prediction, compared with 3,269 ms on CPU. Only 13 of 30 calls finished in under 200 ms. In a separate [stationary camera and feedback check](experiments/M2-040/), 12 of 26 replies had two sufficiently recent images. Both timing measurements matter for a 5 Hz loop.
 
 ## Future Work
 
