@@ -1,67 +1,78 @@
-# Investigating the Robustness of Vision-Language-Action Policies on a Low-Cost Robotic Arm
+# SmolVLA on a Low-Cost Robotic Arm
 
-**Ruinan Zhang（张瑞楠）** · RoArm-M3-S · SmolVLA · ROS 2 and MoveIt 2
+**Ruinan Zhang（张瑞楠）** · RoArm-M3-S · Vision-Language-Action Learning
 
-## Project Overview
+I study why a robot arm can get close to a ball yet fail to grasp it. I recorded demonstrations with two RGB cameras, fine-tuned SmolVLA and built RoArm Lab to compare the model’s predictions with my movements.
 
-I study why a low-cost arm can reach a ball yet fail to grasp it. I built a dual-camera recording system, fine-tuned SmolVLA on human demonstrations and tested the policy in closed-loop simulation.
+[Watch Demo V3](https://youtu.be/Vr7XlM8OX38) · [Explore RoArm Lab](#roarm-lab) · [See the results](#experimental-results) · [Run the offline check](#reproduce-the-analysis)
 
-[Research plan](docs/research-plan/) · [Experimental evidence](docs/evidence/) · [Contributions and AI assistance](docs/evidence/README.md#contributions)
+| [V3 · Phone control](https://youtu.be/Vr7XlM8OX38) | [V2 · Teaching](https://youtu.be/gp4uGn0Yrf4) | [V1 · Planning](https://youtu.be/B2ZB2kDi4x4) |
+|---|---|---|
+| [![Two camera views during phone teleoperation](docs/demos/thumbnails/Demo_V3.png)](https://youtu.be/Vr7XlM8OX38) | [![Recording a demonstration with joint feedback](docs/demos/thumbnails/Demo_V2.png)](https://youtu.be/gp4uGn0Yrf4) | [![Simulated robot arm planning in RViz](docs/demos/thumbnails/Demo_V1.png)](https://youtu.be/B2ZB2kDi4x4) |
+| Real arm, then geometric control in simulation. | Hand-guided recording on the real arm. | ROS 2 and MoveIt 2 in simulation. |
 
-**December 28, 2026 · [From SmolVLA to RoArm Lab](experiments/LELAB-005/)**
+[Video archive and MP4 downloads](docs/demos/) · [Contributions and AI assistance](docs/evidence/README.md#contributions)
 
-My local LeLab extension reproduced all 420 reference joint targets. But checking those targets alone can miss a problem. In 19 of 383 EP-067 prediction windows, all five target positions of the tool center were above the nominal table while part of the modeled arm reached or crossed it. The first autonomous hardware grasp is still pending.
+## RoArm Lab
 
-## Video Demonstrations
+In [one simulated trial](experiments/M2-039/), the gripper was still **39.54 mm above the ball’s center** at closest approach. It opened widest **11 seconds later**. The fingers never touched the ball.
 
-| Preview | What the video shows |
-|---|---|
-| <a href="https://youtu.be/Vr7XlM8OX38"><img width="260" src="docs/demos/thumbnails/Demo_V3.png" alt="V3 dual-camera teleoperation"></a> | **V3 · Dual-camera teleoperation**<br>I operate the real arm by phone, then a geometric controller performs a separate simulated pick and place. [MP4](docs/demos/Demo_V3.mp4) |
-| <a href="https://youtu.be/gp4uGn0Yrf4"><img width="260" src="docs/demos/thumbnails/Demo_V2.png" alt="V2 recording interface"></a> | **V2 · Demonstration collection**<br>Hand-guided movements produce synchronized images and six joint readings for imitation learning. [MP4](docs/demos/Demo_V2.mp4) |
-| <a href="https://youtu.be/B2ZB2kDi4x4"><img width="260" src="docs/demos/thumbnails/Demo_V1.png" alt="V1 planning in RViz"></a> | **V1 · Motion planning**<br>ROS 2 and MoveIt 2 guide a simulated arm through sorting and obstacle avoidance. [MP4](docs/demos/Demo_V1.mp4) |
+To examine height and timing together, I extended [Hugging Face LeLab](https://github.com/huggingface/leLab) with a local workspace for replay, prediction and calibration. RoArm Lab shows the recorded camera views alongside a 3D preview of the next five predicted steps. Hardware motion stays disabled.
 
-[Video archive](docs/demos/) · [ROS 2 installation](ROS2_ROARM.md)
+<table>
+<tr>
+<td width="50%" valign="top"><strong>3D joint preview</strong><br><a href="docs/roarm-lab/joint-preview.png"><img alt="Virtual joint controls and marked fingertips in the Calibration Center" src="docs/roarm-lab/joint-preview.png"></a><br>Check joint direction and finger position on a virtual arm.</td>
+<td width="50%" valign="top"><strong>Grasp diagnostics</strong><br><a href="docs/roarm-lab/grasp-diagnostics.png"><img alt="Distance to the ball, gripper opening and lift at closest approach" src="docs/roarm-lab/grasp-diagnostics.png"></a><br>Compare the moment of closest approach with peak opening.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Model comparison</strong><br><a href="docs/roarm-lab/model-comparison.png"><img alt="Matched simulation trials and historical model comparisons" src="docs/roarm-lab/model-comparison.png"></a><br>Compare checkpoints at the same six ball positions.</td>
+<td width="50%" valign="top"><strong>Mechanical error analysis</strong><br><a href="docs/roarm-lab/kinematics.png"><img alt="Shoulder angle and estimated vertical motion during gripper activity" src="docs/roarm-lab/kinematics.png"></a><br>Estimate vertical motion from encoder readings and forward kinematics.</td>
+</tr>
+</table>
 
-## Experimental Platform
+[RoArm Lab methods and checks](experiments/LELAB-005/) · [GPU inference](experiments/M2-041/) · [Observation timing](experiments/M2-040/)
+
+## Hardware and training data
 
 <p align="center">
   <a href="docs/hardware/images/02-workspace.jpg"><img src="docs/hardware/images/02-workspace.jpg" width="19%" alt="Robot arm, bench and targets"></a>
-  <a href="docs/hardware/images/04-external-camera.jpg"><img src="docs/hardware/images/04-external-camera.jpg" width="35.6%" alt="Fixed camera board and mount"></a>
+  <a href="docs/hardware/images/04-external-camera.jpg"><img src="docs/hardware/images/04-external-camera.jpg" width="35.6%" alt="Fixed RGB camera and mount"></a>
   <a href="docs/hardware/images/10-wrist.jpg"><img src="docs/hardware/images/10-wrist.jpg" width="25.1%" alt="Wrist camera above the gripper"></a>
-  <a href="docs/hardware/images/06-paper-contact.webp"><img src="docs/hardware/images/06-paper-contact.webp" width="16%" alt="Thin paper on the inner finger surfaces"></a>
+  <a href="docs/hardware/images/06-paper-contact.webp"><img src="docs/hardware/images/06-paper-contact.webp" width="16%" alt="Contact material on the finger surfaces"></a>
 </p>
 
-| Component | Configuration |
+I recorded 36 successful demonstrations by operating the RoArm-M3-S from my phone. Of the 35 episodes that passed screening, **23 supplied 6,621 training windows**. I reserved nine episodes for validation and three for historical testing.
+
+Each window pairs fixed and wrist RGB images, six joint angles and a language instruction with five future joint displacements. Round six added supervision for the ball’s location and visibility in the wrist image. During evaluation, the policy had to infer the ball’s position from the images.
+
+<details>
+<summary>View the training and evaluation pipeline</summary>
+
+![Recorded demonstrations, five-step predictions and closed-loop evaluation in Bullet](docs/evidence/round-six.svg)
+
+</details>
+
+[Hardware and camera mounts](docs/hardware/) · [Demonstration screening](experiments/M2-035/) · [Training method](experiments/M2-039/) · [ROS 2 setup](ROS2_ROARM.md)
+
+## Experimental results
+
+| Experiment | Finding |
 |---|---|
-| RoArm-M3-S | Five arm joints and one actuated gripper |
-| Observation | Fixed and wrist RGB cameras paired with joint feedback at 5 Hz |
-| Task | Pick up a 45 mm red ball and place it in a white basket |
+| [Round six · Red ball, six positions](experiments/M2-039/scenes.csv) | In Bullet, SmolVLA came within 50 mm of the ball center in two of six trials. It made no finger contact in any of the six. |
+| [Three colors, two baskets](docs/evidence/README.md#fine-tuning-and-prediction-error) | In the earlier simulated language task, SmolVLA never placed the requested ball in the correct basket. |
+| [Prediction replay · EP-067](experiments/LELAB-005/) | In 19 of 383 windows, the modeled arm reached or crossed the nominal tabletop even though all five target positions of the tool center were above it. Physical clearance remains unmeasured. |
+| [Controller check · LIBERO and MuJoCo](experiments/ROARM_LIBERO_001/) | A scripted controller with known poses placed a cube in a box. The open-gripper control failed. This separate task tested the simulator and its reward. |
 
-I use Bullet for closed-loop policy trials and a custom LIBERO task built with robosuite and MuJoCo for controller and reward checks.
+**Next experiment.** I plan to start with the fingers open and aligned around the ball in simulation. This isolates closure and lift before adding the approach. An autonomous grasp on the physical arm remains untested.
 
-[Hardware photos and contact surfaces](docs/hardware/) · [Data collection and screening](experiments/M2-035/)
+## Reproduce the analysis
 
-## Methodology
+From the repository root, run this check with Python 3 and its standard library.
 
-![Dual-camera demonstrations, five-step action prediction and feedback from Bullet](docs/evidence/round-six.svg)
+```bash
+python3 experiments/LELAB-005/verify.py
+```
 
-Of 36 successful phone demonstrations, 35 yielded usable episodes. I reserved nine for validation and three for historical testing. The remaining 23 supplied 6,621 windows. Each window pairs current images, joint angles and an instruction with five future joint displacements.
+It reconstructs the summary of 1,907 overlapping windows, checks the six archived scenes and compares inference timings. The repository includes the [checker](experiments/LELAB-005/verify.py), [grouped clearance data](experiments/LELAB-005/clearance.csv) and [a separate CPU grasp example](examples/minimal_physics_grasp/). The local interface, private recordings and model weights are outside this release.
 
-Round six added wrist-image supervision for ball position and visibility and emphasized gripper movements during sampling. In Bullet, SmolVLA predicts five joint targets every second without receiving the ball coordinates.
-
-[Training and evaluation](experiments/M2-039/) · [Earlier 18-scene study](experiments/M2-037/)
-
-## Experimental Results
-
-I tested two pick-and-place tasks with SmolVLA in closed-loop simulation.
-
-| Task | Goal | Outcome |
-|---|---|---|
-| [Three colors, two baskets](docs/evidence/README.md#fine-tuning-and-prediction-error) | Pick the ball of the requested color and place it in the left or right basket as instructed. | SmolVLA never completed a correct placement. |
-| [Six positions, one basket](experiments/M2-039/) | Pick up a red ball from any of six positions in a 2 × 3 grid and place it in one basket. | The gripper came close to the ball in some trials but never secured a grasp. |
-
-## Future Work
-
-I will isolate closure and lift before adding approach and opening. Future work includes automated expert demonstrations and multi-objective reinforcement learning for success, precision and speed.
-
-[Curriculum and research roadmap](docs/research-plan/) · [Experiment archive](experiments/)
+[Research plan](docs/research-plan/) · [Experimental evidence](docs/evidence/) · [Experiment archive](experiments/)
