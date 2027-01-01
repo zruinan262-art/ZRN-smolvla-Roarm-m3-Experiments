@@ -143,7 +143,7 @@ After seven rounds of fine-tuning, SmolVLA has yet to grasp the red ball on its 
 
 During stationary tests on the physical arm, I found that the computer sometimes paired fresh joint readings with older camera frames. I’m checking the timing of both cameras against the joint feedback so the images and the arm pose describe the same moment.
 
-**I will enable motion only after calibration and safety checks are complete.** For the first supervised trial, I’ll place the ball at a fixed position and let R6 control the arm autonomously.
+**I will enable motion only after calibration and safety checks are complete.**
 
 <details>
 <summary>Explore the experiment records and data</summary>
