@@ -1,6 +1,6 @@
 # Experiment archive
 
-The gripper approached the red ball but could not hold it. I compared the timing of opening, the finger gap and the paths of the other five joints.
+In simulation, SmolVLA brought the gripper close to the red ball but failed to grasp it. I tested how opening the fingers wider or earlier changed the approach.
 
 ## Follow the failed grasp
 
