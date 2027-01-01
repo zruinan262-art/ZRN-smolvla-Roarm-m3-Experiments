@@ -1,6 +1,6 @@
 # RoArm-M3-S × SmolVLA documentation
 
-Start with the [physical demonstrations](demos/). Without a robot, you can still check the published results or run a CPU grasp simulation.
+Watch the [arm demonstrations](demos/), then follow the [quick start](quickstart/) to check the published results or run the red-ball simulation.
 
 **[Interactive project guide](explorer.html)** · Download the raw HTML file and open it in a browser, or open `docs/explorer.html` in a local checkout. Search 25 experiment folders, compare trajectories from 48 matched runs and browse the directory layout before and after the reorganization.
 
