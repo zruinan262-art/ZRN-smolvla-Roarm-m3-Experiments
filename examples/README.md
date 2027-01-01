@@ -1,6 +1,6 @@
 # Simulation examples
 
-The red-ball example uses a geometric controller that knows the ball position. It tests contact, lift, release and settling without running SmolVLA.
+In this Bullet simulation, a geometric controller uses the known ball position to pick up the red ball and place it in the tray. The example tests contact, lift, release and settling without running SmolVLA.
 
 ![Red-ball pickup in Bullet](../docs/quickstart/bullet.jpg)
 
