@@ -1,6 +1,6 @@
 # From demonstrations to model predictions
 
-I recorded pick-and-place demonstrations by guiding the arm by hand or controlling it with a phone. The fixed camera records the workbench. The wrist camera shows the space between the fingers. SmolVLA uses these images, the current joint angles and the task instruction to predict a sequence of actions.
+I recorded pick-and-place demonstrations by guiding the arm by hand or controlling it with a phone. The fixed camera records the workbench. The wrist camera shows the space between the fingers. Given both camera views, the six joint angles and a task instruction, the [round-six model](../experiments/M2-039/) predicts five successive changes in joint angles.
 
 ![Dual-camera replay](../docs/quickstart/opencv.png)
 
