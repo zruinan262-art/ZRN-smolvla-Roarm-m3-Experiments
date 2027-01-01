@@ -2,6 +2,16 @@
 
 [Overview](../../README.md) · [Hardware](../hardware/README.md) · [Evaluation protocol](../../experiments/M2-031/README.md)
 
+## January 1 update
+
+| Question | Evidence | Finding |
+|---|---|---|
+| Can the model tell when to open? | [M2-042](../../experiments/M2-042/) | Both rounds ranked 31/37 pairs correctly. Only 8 and 7 pairs respectively met both thresholds. |
+| What if the fingers open wider? | [M2-043](../../experiments/M2-043/) | Fourfold gain made opening more common. The same two positions reached the 50 mm region. |
+| Why does the arm path change? | [M2-044](../../experiments/M2-044/) | Restoring J6 beat restoring the wrist view in 47/48 comparisons at three seconds. |
+| How fresh are the observations? | [CAL-001](../../experiments/CAL-001/) | 177 of 300 replies had two recent images. |
+| What would the first step do? | [LELAB-006](../../experiments/LELAB-006/) | The example predicts 16.5 mm of downward travel. The arm remained stationary. |
+
 ## December 28 update
 
 | Question | Evidence | Finding |

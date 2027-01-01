@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 448" role="img">
+<title>Distance from the original trajectory three seconds after pre-opening</title>
+<rect width="980" height="448" rx="18" fill="#0e1927"/>
+<g font-family="Arial, sans-serif" fill="#edf5ff">
+<text x="36" y="44" text-anchor="start" font-size="28" fill="#ffffff">Pre-opening the gripper changed the arm path</text>
+<text x="36" y="74" text-anchor="start" font-size="17" fill="#b6c9da">Bullet simulation   /   2 checkpoints × 6 ball positions × 4 noise draws</text>
+<path d="M96 378.0 H376 M96.0 98 V378" stroke="#304357"/>
+<text x="96.0" y="400" text-anchor="middle" font-size="14" fill="#b6c9da">0</text>
+<text x="83" y="383.0" text-anchor="end" font-size="14" fill="#b6c9da">0</text>
+<path d="M96 308.0 H376 M166.0 98 V378" stroke="#304357"/>
+<text x="166.0" y="400" text-anchor="middle" font-size="14" fill="#b6c9da">20</text>
+<text x="83" y="313.0" text-anchor="end" font-size="14" fill="#b6c9da">20</text>
+<path d="M96 238.0 H376 M236.0 98 V378" stroke="#304357"/>
+<text x="236.0" y="400" text-anchor="middle" font-size="14" fill="#b6c9da">40</text>
+<text x="83" y="243.0" text-anchor="end" font-size="14" fill="#b6c9da">40</text>
+<path d="M96 168.0 H376 M306.0 98 V378" stroke="#304357"/>
+<text x="306.0" y="400" text-anchor="middle" font-size="14" fill="#b6c9da">60</text>
+<text x="83" y="173.0" text-anchor="end" font-size="14" fill="#b6c9da">60</text>
+<path d="M96 98.0 H376 M376.0 98 V378" stroke="#304357"/>
+<text x="376.0" y="400" text-anchor="middle" font-size="14" fill="#b6c9da">80</text>
+<text x="83" y="103.0" text-anchor="end" font-size="14" fill="#b6c9da">80</text>
+<path d="M96 378 L376 98" stroke="#9db1c8" stroke-dasharray="5 5"/>
+<text x="236" y="428" text-anchor="middle" font-size="16" fill="#b6c9da">Restore J6 state only (mm)</text>
+<text transform="translate(44 238) rotate(-90)" text-anchor="middle" fill="#b6c9da" font-size="16">Restore wrist view only (mm)</text>
+<circle cx="136.57" cy="163.38" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R6, A, draw 0: 11.59 vs 61.32 mm</title></circle>
+<circle cx="104.84" cy="198.14" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R6, B, draw 0: 2.52 vs 51.39 mm</title></circle>
+<circle cx="103.68" cy="310.97" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R6, C, draw 0: 2.19 vs 19.15 mm</title></circle>
+<circle cx="128.58" cy="331.32" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R6, D, draw 0: 9.31 vs 13.34 mm</title></circle>
+<circle cx="120.34" cy="218.00" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R6, E, draw 0: 6.95 vs 45.72 mm</title></circle>
+<circle cx="101.31" cy="296.42" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R6, F, draw 0: 1.52 vs 23.31 mm</title></circle>
+<circle cx="111.08" cy="156.31" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R6, A, draw 1: 4.31 vs 63.34 mm</title></circle>
+<circle cx="117.22" cy="245.45" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R6, B, draw 1: 6.06 vs 37.87 mm</title></circle>
+<circle cx="225.18" cy="161.74" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R6, C, draw 1: 36.91 vs 61.79 mm</title></circle>
+<circle cx="153.12" cy="247.10" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R6, D, draw 1: 16.32 vs 37.40 mm</title></circle>
+<circle cx="113.98" cy="283.28" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R6, E, draw 1: 5.14 vs 27.06 mm</title></circle>
+<circle cx="117.25" cy="303.26" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R6, F, draw 1: 6.07 vs 21.35 mm</title></circle>
+<circle cx="103.14" cy="190.51" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R6, A, draw 2: 2.04 vs 53.57 mm</title></circle>
+<circle cx="105.46" cy="236.08" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R6, B, draw 2: 2.70 vs 40.55 mm</title></circle>
+<circle cx="109.72" cy="254.39" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R6, C, draw 2: 3.92 vs 35.32 mm</title></circle>
+<circle cx="120.07" cy="339.76" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R6, D, draw 2: 6.88 vs 10.92 mm</title></circle>
+<circle cx="204.45" cy="338.98" r="5" fill="#ffbf66" fill-opacity=".8" stroke="#0e1927"><title>R6, E, draw 2: 30.98 vs 11.15 mm</title></circle>
+<circle cx="133.96" cy="240.62" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R6, F, draw 2: 10.85 vs 39.25 mm</title></circle>
+<circle cx="143.53" cy="172.71" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R6, A, draw 3: 13.58 vs 58.65 mm</title></circle>
+<circle cx="124.34" cy="147.24" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R6, B, draw 3: 8.10 vs 65.93 mm</title></circle>
+<circle cx="139.28" cy="242.31" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R6, C, draw 3: 12.37 vs 38.77 mm</title></circle>
+<circle cx="113.23" cy="123.46" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R6, D, draw 3: 4.92 vs 72.73 mm</title></circle>
+<circle cx="112.32" cy="135.28" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R6, E, draw 3: 4.66 vs 69.35 mm</title></circle>
+<circle cx="102.77" cy="368.58" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R6, F, draw 3: 1.93 vs 2.69 mm</title></circle>
+<circle cx="152.09" cy="115.96" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R7, A, draw 0: 16.02 vs 74.87 mm</title></circle>
+<circle cx="115.78" cy="208.38" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R7, B, draw 0: 5.65 vs 48.46 mm</title></circle>
+<circle cx="111.80" cy="322.50" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R7, C, draw 0: 4.51 vs 15.86 mm</title></circle>
+<circle cx="118.76" cy="346.58" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R7, D, draw 0: 6.50 vs 8.98 mm</title></circle>
+<circle cx="113.49" cy="180.49" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R7, E, draw 0: 5.00 vs 56.43 mm</title></circle>
+<circle cx="99.27" cy="311.33" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R7, F, draw 0: 0.93 vs 19.05 mm</title></circle>
+<circle cx="100.91" cy="142.25" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R7, A, draw 1: 1.40 vs 67.36 mm</title></circle>
+<circle cx="118.65" cy="221.13" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R7, B, draw 1: 6.47 vs 44.82 mm</title></circle>
+<circle cx="232.16" cy="168.85" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R7, C, draw 1: 38.90 vs 59.76 mm</title></circle>
+<circle cx="124.29" cy="172.54" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R7, D, draw 1: 8.08 vs 58.70 mm</title></circle>
+<circle cx="112.30" cy="284.53" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R7, E, draw 1: 4.66 vs 26.70 mm</title></circle>
+<circle cx="128.84" cy="316.00" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R7, F, draw 1: 9.38 vs 17.71 mm</title></circle>
+<circle cx="118.02" cy="158.08" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R7, A, draw 2: 6.29 vs 62.83 mm</title></circle>
+<circle cx="110.07" cy="202.16" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R7, B, draw 2: 4.02 vs 50.24 mm</title></circle>
+<circle cx="112.09" cy="244.35" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R7, C, draw 2: 4.60 vs 38.19 mm</title></circle>
+<circle cx="111.72" cy="297.96" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R7, D, draw 2: 4.49 vs 22.87 mm</title></circle>
+<circle cx="119.36" cy="230.96" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R7, E, draw 2: 6.67 vs 42.01 mm</title></circle>
+<circle cx="136.96" cy="258.84" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R7, F, draw 2: 11.70 vs 34.05 mm</title></circle>
+<circle cx="108.50" cy="147.04" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R7, A, draw 3: 3.57 vs 65.99 mm</title></circle>
+<circle cx="122.98" cy="137.20" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R7, B, draw 3: 7.71 vs 68.80 mm</title></circle>
+<circle cx="121.33" cy="238.65" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R7, C, draw 3: 7.24 vs 39.82 mm</title></circle>
+<circle cx="129.75" cy="139.42" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R7, D, draw 3: 9.64 vs 68.17 mm</title></circle>
+<circle cx="101.29" cy="121.30" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R7, E, draw 3: 1.51 vs 73.34 mm</title></circle>
+<circle cx="113.87" cy="352.16" r="5" fill="#68e1c3" fill-opacity=".8" stroke="#0e1927"><title>R7, F, draw 3: 5.11 vs 7.38 mm</title></circle>
+<text x="435" y="144" text-anchor="start" font-size="42" fill="#68e1c3">47 / 48</text>
+<text x="435" y="175" text-anchor="start" font-size="19" fill="#ffffff">matched runs stayed closer to the original path</text>
+<text x="435" y="200" text-anchor="start" font-size="19" fill="#ffffff">when the policy saw the original J6 angle.</text>
+<text x="435" y="245" text-anchor="start" font-size="17" fill="#b6c9da">Median tool displacement at 3 s</text>
+<text x="435" y="278" text-anchor="start" font-size="16" fill="#b6c9da">Pre-open</text>
+<rect x="604" y="266" width="211.81" height="12" rx="3" fill="#93b6e3"/>
+<text x="940" y="278" text-anchor="end" font-size="16" fill="#ffffff">52.95 mm</text>
+<text x="435" y="311" text-anchor="start" font-size="16" fill="#b6c9da">Restore wrist view</text>
+<rect x="604" y="299" width="165.12" height="12" rx="3" fill="#93b6e3"/>
+<text x="940" y="311" text-anchor="end" font-size="16" fill="#ffffff">41.28 mm</text>
+<text x="435" y="344" text-anchor="start" font-size="16" fill="#b6c9da">Restore J6 state</text>
+<rect x="604" y="332" width="24.27" height="12" rx="3" fill="#68e1c3"/>
+<text x="940" y="344" text-anchor="end" font-size="16" fill="#ffffff">6.07 mm</text>
+<text x="435" y="389" text-anchor="start" font-size="16" fill="#ffbf66">One exception   /   Round 6, position E, draw 2</text>
+<text x="435" y="416" text-anchor="start" font-size="16" fill="#b6c9da">Smaller distances mean less drift. No run achieved a grasp.</text>
+</g></svg>

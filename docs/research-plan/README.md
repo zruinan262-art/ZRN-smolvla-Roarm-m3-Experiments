@@ -4,7 +4,9 @@
 
 **Research goal.** Improve grasp success and alignment precision on low-cost arms, then measure how much of that capability transfers to other robots and policies.
 
-**Starting point, December 27, 2026.** The current SmolVLA policy learns by imitation. In six matched Bullet trials it reached the 50 mm region twice and made no contact. A conventional controller completed a separate cube task in MuJoCo. The curriculum and all seven steps below are planned. No reinforcement learning reproduction or round-seven training has started.
+**Starting point, December 27, 2026.** The current SmolVLA policy learns by imitation. In six matched Bullet trials it reached the 50 mm region twice and made no contact. A conventional controller completed a separate cube task in MuJoCo. The curriculum and all seven steps below are planned. At that point neither reinforcement learning reproduction nor round-seven training had started.
+
+**January 1 update.** [Round seven](../../experiments/M2-042/) is complete. I retained round six as a comparison after the [opening gain](../../experiments/M2-043/) and [trajectory](../../experiments/M2-044/) experiments. The curriculum remains a proposal. [Stationary calibration](../../experiments/CAL-001/) and [archived review](../../experiments/LELAB-006/) are separate hardware preparation steps.
 
 ## First milestone and curriculum
 
@@ -24,11 +26,11 @@ Each level specifies its initial conditions. A preset pose applies only at reset
 
 ## Planned execution order
 
-1. **Next after M2-039** — freeze the round-six checkpoint at step 1,821 and evaluate Levels 0 and 1 at E. Record the first failed stage in each trial.
+1. Use the frozen round-six checkpoint at step 1,821 to evaluate Levels 0 and 1 at E. Record the first failed stage in each trial.
 2. Move the target while holding the initial joint state and noise seeds fixed. Measure whether the predicted motion follows the visual displacement.
 3. Use the LIBERO controller to generate labeled simulation demonstrations. Validate contact and keep cube and ball tasks distinct.
 4. Calibrate CAM-002 intrinsics, lens distortion and the camera-to-hand transform with physical references.
-5. Design targeted round-seven imitation training using the observed failure stage.
+5. Use the observed failure stage and round-seven comparison to decide whether further imitation training is warranted.
 6. Progress through harder closed-loop tasks, keeping a separate score for each starting condition.
 7. Conduct supervised physical trials only after safety review and explicit authorization.
 

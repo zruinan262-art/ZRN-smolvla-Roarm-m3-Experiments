@@ -2,9 +2,21 @@
 
 **Ruinan Zhang（张瑞楠）** · RoArm-M3-S · Vision-Language-Action Learning
 
-I study why a robot arm can get close to a ball yet fail to grasp it. I recorded demonstrations with two RGB cameras, fine-tuned SmolVLA and built RoArm Lab to compare the model’s predictions with my movements.
+Why does a robot arm reach a ball and still miss the grasp? I recorded 36 successful phone-operated demonstrations on a RoArm-M3-S, fine-tuned SmolVLA and tested how the gripper changes the approach.
 
-[Watch Demo V3](https://youtu.be/Vr7XlM8OX38) · [Explore RoArm Lab](#roarm-lab) · [See the results](#experimental-results) · [Run the offline check](#reproduce-the-analysis)
+[Watch the physical demonstration](https://youtu.be/Vr7XlM8OX38) · [Explore RoArm Lab](#roarm-lab) · [Compare experiments](#experimental-results) · [Reproduce the figures](#reproduce-the-analysis)
+
+## Why opening earlier changed the approach
+
+In Bullet, opening the gripper early shifted the tool **52.95 mm** from its original path at three seconds. Feeding the policy the original gripper angle reduced that median shift to **6.07 mm**. Restoring only the wrist image left **41.28 mm** of drift.
+
+[![Paired shifts in 48 matched comparisons, including one exception](experiments/M2-044/paired.svg)](experiments/M2-044/)
+
+**Grasping remains unsolved.** None of the 336 simulated trials achieved a pick. The physical demonstrations below used human control. Autonomous grasping on the real arm remains untested.
+
+[Read the experiment](experiments/M2-044/) · [Inspect the 336 runs](experiments/M2-044/shifts.csv) · [Regenerate the chart](experiments/M2-044/plot.py)
+
+## Demonstrations
 
 | [V3 · Phone control](https://youtu.be/Vr7XlM8OX38) | [V2 · Teaching](https://youtu.be/gp4uGn0Yrf4) | [V1 · Planning](https://youtu.be/B2ZB2kDi4x4) |
 |---|---|---|
@@ -18,6 +30,17 @@ I study why a robot arm can get close to a ball yet fail to grasp it. I recorded
 In [one simulated trial](experiments/M2-039/), the gripper was still **39.54 mm above the ball’s center** at closest approach. It opened widest **11 seconds later**. The fingers never touched the ball.
 
 To examine height and timing together, I extended [Hugging Face LeLab](https://github.com/huggingface/leLab) with a local workspace for replay, prediction and calibration. RoArm Lab shows the recorded camera views alongside a 3D preview of the next five predicted steps. Hardware motion stays disabled.
+
+**Single-step review** · [Open the annotated example](experiments/LELAB-006/)
+
+In an archived frame, the largest predicted joint change was just 2.129°, yet the fixed finger was predicted to move down 16.5 mm. The review page shows both estimates before a user records a decision.
+
+<details>
+<summary>See the two camera views, joint changes and rounding warnings</summary>
+
+![Single-step review of a recorded frame with physical motion disabled](docs/roarm-lab/step-review.png)
+
+</details>
 
 <table>
 <tr>
@@ -58,21 +81,29 @@ Each window pairs fixed and wrist RGB images, six joint angles and a language in
 
 | Experiment | Finding |
 |---|---|
+| [Round seven · Open or hold?](experiments/M2-042/) | Round seven recognized 14 of 37 opening windows, compared with 15 for round six. Both opened incorrectly on seven holds. |
+| [Opening gain · Bullet](experiments/M2-043/) | At 4× gain, round six opened at all six positions. Only B and E came within 50 mm. |
+| [Gripper feedback · Bullet](experiments/M2-044/) | In 47 of 48 paired comparisons, restoring the gripper angle reduced drift more than restoring the wrist image. |
+| [Stationary hardware · CAL-001](experiments/CAL-001/) | All 300 joint queries received replies. Only 177 had both images within 50 ms on the host clock. |
 | [Round six · Red ball, six positions](experiments/M2-039/scenes.csv) | In Bullet, SmolVLA came within 50 mm of the ball center in two of six trials. |
 | [Three colors, two baskets](docs/evidence/README.md#fine-tuning-and-prediction-error) | In the earlier simulated language task, SmolVLA never placed the requested ball in the correct basket. |
 | [Prediction replay · EP-067](experiments/LELAB-005/) | In 19 of 383 windows, the modeled arm reached or crossed the nominal tabletop even though all five target positions of the tool center were above it. |
 | [Controller check · LIBERO and MuJoCo](experiments/ROARM_LIBERO_001/) | A scripted controller with known poses placed a cube in a box. The open-gripper control failed. This separate task tested the simulator and its reward. |
 
-**Next experiment.** I plan to start with the fingers open and aligned around the ball in simulation. This isolates closure and lift before adding the approach. An autonomous grasp on the physical arm remains untested.
+**Next experiment.** The next proposed simulation starts with the fingers open and aligned around the ball. This isolates closure and lift before adding the approach. An autonomous grasp on the physical arm remains untested.
 
 ## Reproduce the analysis
 
-From the repository root, run this check with Python 3 and its standard library.
+From the repository root, run these checks with Python 3.9 or later. They use only the standard library.
 
 ```bash
+python3 experiments/LELAB-006/verify.py
+python3 experiments/M2-044/plot.py
 python3 experiments/LELAB-005/verify.py
 ```
 
-It reconstructs the summary of 1,907 overlapping windows, checks the six archived scenes and compares inference timings. The repository includes the [checker](experiments/LELAB-005/verify.py), [grouped clearance data](experiments/LELAB-005/clearance.csv) and [a separate CPU grasp example](examples/minimal_physics_grasp/). The local interface, private recordings and model weights are outside this release.
+The [new checker](experiments/LELAB-006/verify.py) compares rounds six and seven, checks all 336 trajectory summaries and recomputes the camera pairing rate. The [figure script](experiments/M2-044/plot.py) rebuilds the plot above. The [earlier checker](experiments/LELAB-005/verify.py) covers 1,907 overlapping windows, six archived scenes and inference timings.
+
+For a runnable simulator example, see [the separate CPU grasp task](examples/minimal_physics_grasp/). The local control interface, private recordings and model weights are outside this release.
 
 [Research plan](docs/research-plan/) · [Experimental evidence](docs/evidence/) · [Experiment archive](experiments/)
