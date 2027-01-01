@@ -8,7 +8,7 @@ SYNTHETIC_RENDERED_RGB / MOCK_KINEMATIC_EXECUTION
 开发验收 DEVELOPMENT_VERIFIED。精确暂停点为
 PENDING_FINAL_UI_ACCEPTANCE_AND_VIDEO_RECORDING。
 
-[交付报告](../vla_project/outputs/VLA-DEMO-001/DEMO-V1-FINAL-REFINEMENT-001/REPORT.md)
+[交付报告](../../vla_project/outputs/VLA-DEMO-001/DEMO-V1-FINAL-REFINEMENT-001/REPORT.md)
 
 ## DEMO-V1-FINAL-REFINEMENT-001 / OPT-008–009 · 2026-12-07
 
@@ -20,7 +20,7 @@ OPT-008 将 RViz 左栏由 599 px 缩到 300 px，中央场景由 633 px 增到
 本地版本归档范围为当前版源码、脚本、配置和本轮专属档案。
 暂停点为 PENDING_USER_ACCEPTANCE，等待最终人工验收及视频录制。
 
-[交付报告](../vla_project/outputs/VLA-DEMO-001/DEMO-V1-FINAL-REFINEMENT-001/REPORT.md)
+[交付报告](../../vla_project/outputs/VLA-DEMO-001/DEMO-V1-FINAL-REFINEMENT-001/REPORT.md)
 
 ## DEMO-V1-FINAL-REFINEMENT-001 · 2026-12-07
 
@@ -28,13 +28,13 @@ SYNTHETIC_RENDERED_RGB / MOCK_KINEMATIC_EXECUTION。 DEVELOPMENT_VERIFIED，PEND
 
 新增独立交付目录，包含 DESIGN、USER-GUIDE、ACCEPTANCE、REPORT、ROS overlay、启动和构建脚本、evidence、run-* 与 SHA256 清单。
 
-[交付报告](../vla_project/outputs/VLA-DEMO-001/DEMO-V1-FINAL-REFINEMENT-001/REPORT.md)
+[交付报告](../../vla_project/outputs/VLA-DEMO-001/DEMO-V1-FINAL-REFINEMENT-001/REPORT.md)
 
 ## DEMO-V1-VISUAL-CONSISTENCY-001 · 2026-12-06
 
 新增独立 DEMO-V1-VISUAL-CONSISTENCY-001，含可编译源、启动入口、对照图、日志和 SHA256。
 
-[本轮报告、证据和暂停点](../vla_project/outputs/VLA-DEMO-001/DEMO-V1-VISUAL-CONSISTENCY-001/REPORT.md)
+[本轮报告、证据和暂停点](../../vla_project/outputs/VLA-DEMO-001/DEMO-V1-VISUAL-CONSISTENCY-001/REPORT.md)
 
 ---
 
@@ -42,7 +42,7 @@ SYNTHETIC_RENDERED_RGB / MOCK_KINEMATIC_EXECUTION。 DEVELOPMENT_VERIFIED，PEND
 
 扩展目录包含 start.bash、build.bash、control.launch.py、stability001.rviz、vision/、workspace/src/、verify.py、evidence/、run-*/、DESIGN.md、USER-GUIDE.md 与 REPORT.md。
 
-[本轮报告与暂停点](../vla_project/outputs/VLA-DEMO-001/DEMO-V1-EXTENSION-001/REPORT.md)
+[本轮报告与暂停点](../../vla_project/outputs/VLA-DEMO-001/DEMO-V1-EXTENSION-001/REPORT.md)
 
 ---
 
@@ -80,4 +80,4 @@ VLA 的 app 包含观测、策略、传输及安全控制。scripts 提供检查
 | --- | --- |
 | 机械臂抓取 初步仿真模拟.mp4 | `F:\Robot_Videos\Demo_V1\机械臂抓取 初步仿真模拟.mp4` |
 
-两个副本均已通过大小和 SHA256 校验。详见 [2026-12-05 归档记录](../vla_project/daily_logs/2026-12-05.md#archive-20261205-001--机械臂项目文件归档)。
+两个副本均已通过大小和 SHA256 校验。详见 [2026-12-05 归档记录](../../vla_project/daily_logs/2026-12-05.md#archive-20261205-001--%E6%9C%BA%E6%A2%B0%E8%87%82%E9%A1%B9%E7%9B%AE%E6%96%87%E4%BB%B6%E5%BD%92%E6%A1%A3)。

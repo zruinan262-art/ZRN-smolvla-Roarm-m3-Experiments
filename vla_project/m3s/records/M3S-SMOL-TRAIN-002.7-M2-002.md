@@ -1,11 +1,11 @@
 # M3S-SMOL-TRAIN-002.7-M2-002 · 2026-12-18 KST
 
-[整臂待机页](http://127.0.0.1:55907/) · [核对记录](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/runs/M2-002/checks/verification.json) · [单槽软件检查](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/runs/M2-002/checks/tmpp1esmerl/829baa18314d40eab5669e0967ba4e5f/summary.json)
+[整臂待机页](http://127.0.0.1:55907/) · 核对记录 *(local file)* · 单槽软件检查 *(local file)*
 
 采用整臂路线，撤销 J1 单独卸力方案。M2_002_BLOCKED_TORQUE_MOVEMENT_RISK。用户有断电下坠史。禁止在当前条件下试卸力、复位、恢复扭矩、拖动或直接运行 SDK 拖动例程。
 
 1. 接口核对。官方 [SDK](https://github.com/waveshareteam/waveshare_roarm_sdk/blob/d9893632aa7f5a9cb283136ab024faf3143ea7db/roarm_sdk/generate.py#L77-L85) 的 torque_set 由 common.py 映射到 T210，cmd 0 禁用、1 使能。[拖动入口](https://github.com/waveshareteam/waveshare_roarm_sdk/blob/d9893632aa7f5a9cb283136ab024faf3143ea7db/roarm_sdk/roarm.py#L204-L224) 会请求卸力，未调用。参阅[厂家注意事项](https://docs.waveshare.net/RoArm-M3/Precautions-Before-Use/)。
-2. [本地厂家 0.84 示例](/mnt/f/VLA_Resources/RoArm-M3-S/Official/firmware/RoArm-M3_example_20260701-extracted/RoArm-M3_example/RoArm-M3_module.h#L123-L163) 由 uart_ctrl.h 第 184 行将 T210 交给广播地址 254。禁用前先执行 Move_to_location，涉及主动写位置、肩部随动舵机与夹爪。使能分支直接 EnableTorque，未见同步当前位置为目标。板端实际版本和舵机内部行为未确认。RoArm-M3_example.ino 第 121 行有启动定位，不能承诺掉线伴随复位时机械臂不动。
+2. 本地厂家 0.84 示例 *(local file)* 由 uart_ctrl.h 第 184 行将 T210 交给广播地址 254。禁用前先执行 Move_to_location，涉及主动写位置、肩部随动舵机与夹爪。使能分支直接 EnableTorque，未见同步当前位置为目标。板端实际版本和舵机内部行为未确认。RoArm-M3_example.ino 第 121 行有启动定位，不能承诺掉线伴随复位时机械臂不动。
 3. 在 smolvla/m2_002 用 python3 -B test_whole.py 和 Node 语法检查验证独立按钮、权限、手动停止及原档案单槽保存和三维文件生成。复用 m2_001 的记录器，只将编号参数化。手停进入待处理，失联与超时锁存故障，均无控制写入、重连或恢复扭矩回调。窗口仍有 5 秒记录上限。Windows 隔离入口 open_whole.py 只转接原预览，界面可见，未打开串口，未执行回放，新增真实示教 0。
 4. 下一步先核实真实板卡和舵机版本，由厂家确认无主动定位的卸力途径、恢复前旧目标的处理和掉线复位行为。独立承托、防坠及恢复行为须在安全条件下另行验收，现场确认与专项授权前不开放扭矩与实机记录。软件停止不能制动。
 
@@ -21,7 +21,7 @@
 
 ### M2-002-A1-SOURCE · 定点核对
 
-[官方 SDK](https://github.com/waveshareteam/waveshare_roarm_sdk/blob/d9893632aa7f5a9cb283136ab024faf3143ea7db/roarm_sdk/roarm.py#L213) 自身不定位，调用 torque_set。独立 [T210](https://www.waveshare.com/wiki/RoArm-M3-S_JSON_Command_Meaning) 和 [Torque OFF](/mnt/f/VLA_Resources/RoArm-M3-S/Official/firmware/RoArm-M3_example_20260701-extracted/RoArm-M3_example/m3_web_page.h#L423) 同到 [广播分支](/mnt/f/VLA_Resources/RoArm-M3-S/Official/firmware/RoArm-M3_example_20260701-extracted/RoArm-M3_example/uart_ctrl.h#L184)，[155 行先定位，156 行卸力](/mnt/f/VLA_Resources/RoArm-M3-S/Official/firmware/RoArm-M3_example_20260701-extracted/RoArm-M3_example/RoArm-M3_module.h#L155)。[网页拖动](/mnt/f/VLA_Resources/RoArm-M3-S/Official/firmware/RoArm-M3_example_20260701-extracted/RoArm-M3_example/m3_web_page.h#L435) 交互发 T1041，1668 行 XY、2191 行 YZ，[主动写目标](/mnt/f/VLA_Resources/RoArm-M3-S/Official/firmware/RoArm-M3_example_20260701-extracted/RoArm-M3_example/uart_ctrl.h#L58)。[同为 0.84 的两份镜像摘要不同](M3S-SW-001.md)，未确认实机匹配。未找到官方无定位整臂卸力入口。未发设备指令，未改固件。
+[官方 SDK](https://github.com/waveshareteam/waveshare_roarm_sdk/blob/d9893632aa7f5a9cb283136ab024faf3143ea7db/roarm_sdk/roarm.py#L213) 自身不定位，调用 torque_set。独立 [T210](https://www.waveshare.com/wiki/RoArm-M3-S_JSON_Command_Meaning) 和 Torque OFF *(local file)* 同到 广播分支 *(local file)*，155 行先定位，156 行卸力 *(local file)*。网页拖动 *(local file)* 交互发 T1041，1668 行 XY、2191 行 YZ，主动写目标 *(local file)*。[同为 0.84 的两份镜像摘要不同](M3S-SW-001.md)，未确认实机匹配。未找到官方无定位整臂卸力入口。未发设备指令，未改固件。
 
 ### M2-UI-UNLOCK-001
 
@@ -45,7 +45,7 @@ Windows 实例匹配 COM4，10C4:EA60，签名驱动一致。已打开静态同�
 
 ### M2-004-UI-002 · ① 首次实机卸力成功
 
-用户现场确认卸力成功。[原始会话](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/runs/M2-004-UI-002/session.json) 与 raw.bin 三份 T1051 一致。两次预检六轴均开，单次 T210 后约 6.05 秒六轴均报关，12.13 V。COM4 单开单关，未见驱动错误，未自动恢复。回读时刻不代表卸力耗时，全零不单独证明舵机健康。停在卸力后，④恢复及拖动采集未验证。
+用户现场确认卸力成功。原始会话 *(local file)* 与 raw.bin 三份 T1051 一致。两次预检六轴均开，单次 T210 后约 6.05 秒六轴均报关，12.13 V。COM4 单开单关，未见驱动错误，未自动恢复。回读时刻不代表卸力耗时，全零不单独证明舵机健康。停在卸力后，④恢复及拖动采集未验证。
 
 ## M2-005-INIT-001 / M2-005-DRAG-001
 用户说明折叠为卸力，Web INIT 为归位，选 1 允许单独接入现场确认。m3_web_page.h:1123 cmdInit 发固定 T102，不走 T100 校准。仅已记录折叠起点附近、两次稳定回报、六轴扭矩一致、同标签人工审核且无告警时单发。允许全零或全一回报，不能证明全部舵机正常或实际归位。禁止重试、补发恢复和自动动作。④仍禁用，无法排除旧目标。INIT 会话归档 runs/M2-005-INIT-001。

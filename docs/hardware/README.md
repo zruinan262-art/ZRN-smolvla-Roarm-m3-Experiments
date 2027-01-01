@@ -2,6 +2,20 @@
 
 [Research overview](../../README.md) · [Recorded demonstrations](../demos/README.md) · [Paired simulations](../../experiments/M2-031/README.md)
 
+The fixed camera covers the workbench. The wrist camera shows the ball relative to the fingers. When recording demonstrations, I match the two views to the six joint readings using host timestamps.
+
+![Workbench, cameras and finger contact surfaces](images/RoArm_Hardware.png)
+
+## Six ball positions in Bullet
+
+Each trial starts with one red ball. D, E and F are closer to the base. A, B and C are farther away. I estimated these locations from the demonstrations. Their physical positions still need calibration.
+
+![Perspective and top views of the six simulated positions](images/RoArm_Bullet.png)
+
+[Simulation coordinates](../../experiments/M2-037/scenes.json) · [Robot model](../../src/)
+
+## External camera views
+
 These external views document the apparatus and a contact pose. The operator moved the recording camera around the arm. The clips do not establish a sustained lift, a release or autonomous control.
 
 ## Real-world experimental setup
@@ -54,3 +68,5 @@ I attached thin tissue to the inner contact surfaces to improve grip. The obliqu
 | Observation and control | An operator controlled the physical demonstrations. In simulation the geometric controller receives object positions, the hybrid switches to that controller, and standalone SmolVLA receives a rendered front image, joint state and language. |
 
 The [physical scoring audit](../../experiments/M2-031/audit.md) explains how contact, unsupported lift, release and placement are assessed from simulation traces. These photographs contribute no additional trials.
+
+[Project documentation](../) · [Project home](../../README.md)

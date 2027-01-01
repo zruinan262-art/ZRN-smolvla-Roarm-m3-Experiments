@@ -42,3 +42,5 @@ A separate diagnostic used 36 successful and 21 failed recordings. Following 0.4
 Forward kinematics estimated a drop above 0.1 mm in **150 of 163** onsets. The median drop was **3.26 mm**, rising to 5.15 mm at horizontal reaches of at least 350 mm. J2 increased in 144 cases. These are repeated events within episodes. They do not identify isolated button presses.
 
 In the Waveshare example dated 2026-07-01, the idle handler refreshes joint targets from feedback and the active joint-mode handler writes all seven servo positions. See `RoArm-M3_module.h`, lines 625–642, 825–836, 1258–1273 and 1402–1427. The normal key path showed no repeated torque cycling. The installed version remains unverified. A loaded pose may become the next target, but proving that mechanism requires synchronized button, command and feedback logs. No compensation was applied.
+
+[Experiment archive](../) · [Project documentation](../../docs/)

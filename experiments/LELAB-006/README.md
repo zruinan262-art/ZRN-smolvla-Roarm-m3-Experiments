@@ -30,3 +30,5 @@ At the January 1 pause, 181 of 2,085 planned window–seed evaluations had resul
 ## Public code
 
 Run `python3 experiments/LELAB-006/verify.py` from the repository root. It checks paired opening decisions, gain trials, matching keys, trajectory shifts and the static timing totals. The [plot script](../M2-044/plot.py) renders the figure from the derived table. Both use the Python standard library. The live application, private recordings, device configuration and weights remain local.
+
+[Experiment archive](../) · [Project documentation](../../docs/)

@@ -43,3 +43,5 @@ The arm imposes kinematic collision transforms subject to finite per-axis servo 
 `a` is ordered at 240 Hz. Zero-based columns 0–5 are measured simulated joint angles (rad), 6–8 ball position (m), 9–11 velocity (m/s), 12 contact bits, 13 ball–arm penetration (m), 32 environmental penetration (m), 36–39 normal and tangential forces for each finger (N), 51 support bits, 58 J6 reaction torque, 59 non-pad body flag and 63 guard flags. Columns 64–66 are the fixed-finger link origin (mm), followed by nine rotation entries. `sub` contains free-flight substeps. `drive` stores servo torques and reaction terms. `y` contains joint references. Tests use modified copies in memory only to exercise failure cases.
 
 The [evaluator](evaluate.py) separates physical grasp, release and settling from safety vetoes. Release time is the first loss of continuous lifted contact with corroborating opening. Hold duration includes moving transfer. Slip is the maximum displacement of the ball center in the fixed-finger frame since lift onset. See the [audit](../../experiments/M2-031/README.md) for limitations.
+
+[Simulation examples](../) · [Project documentation](../../docs/)

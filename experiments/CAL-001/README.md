@@ -32,3 +32,5 @@ I retained the local intrinsics. The external lenses and mounts were not verifie
 ## Limits of the current reference
 
 A 40 mm ball supplied one reference for the gripper at a particular opening. The reference does not define the opening curve or the grasp center at every joint angle. The fixed-finger displacement in the review screen is a separate kinematic estimate. Physical motion and autonomous grasping remain unverified.
+
+[Experiment archive](../) · [Project documentation](../../docs/)

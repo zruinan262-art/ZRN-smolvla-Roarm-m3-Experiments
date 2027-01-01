@@ -10,17 +10,17 @@
 
 ## M3S-WEB-004-WIFI · 2026-12-17 15:08 KST · 已清除开机 Wi-Fi 文件
 
-本次通电期间最后确认的 ST 为 `192.0.2.113`。[本地地址](../../config/m3s_station.txt)仅为旧会话记录，后续不得据此自动重连。板上单个 `wifiConfig.json` 已确认不存在，当前连接未立即切换。未重启，未验证下次启动。预计默认 AP 入口为 `http://192.168.4.1/`。先遵循[安全处置](SAFETY.md)，J5、J6 异常未排除。[回执](/mnt/f/VLA_Resources/RoArm-M3-S/Offline/M3S-WEB-004/wifi-only-1797487677228803962.json)。
+本次通电期间最后确认的 ST 为 `192.0.2.113`。[本地地址](../../config/m3s_station.txt)仅为旧会话记录，后续不得据此自动重连。板上单个 `wifiConfig.json` 已确认不存在，当前连接未立即切换。未重启，未验证下次启动。预计默认 AP 入口为 `http://192.168.4.1/`。先遵循[安全处置](SAFETY.md)，J5、J6 异常未排除。回执 *(local file)*。
 
 ## M3S-WEB-003-AP · 2026-12-17 14:45 KST · 当前手机直连入口
 
-用户选择手机直连机械臂 AP。默认热点名为 RoArm-M3，默认入口为 `http://192.168.4.1/`。[手机直连二维码](/mnt/f/VLA_Resources/RoArm-M3-S/Offline/M3S-WEB-003/RoArm-AP-192.168.4.1.png)只编码原厂主页地址。电脑不接入，不更改路由器和机械臂配置。14:50 KST 用户确认手机已经连接热点，重启后屏幕再次显示 `192.0.2.113`。该值按 ST 更新至[本机地址文件](../../config/m3s_station.txt)，只供既有只读程序核对，未发起连接。AP 和 ST 可同时存在，两个地址分别记录。运动暂停，见[异常记录](M3S-WEB-001.md)。
+用户选择手机直连机械臂 AP。默认热点名为 RoArm-M3，默认入口为 `http://192.168.4.1/`。手机直连二维码 *(local file)*只编码原厂主页地址。电脑不接入，不更改路由器和机械臂配置。14:50 KST 用户确认手机已经连接热点，重启后屏幕再次显示 `192.0.2.113`。该值按 ST 更新至[本机地址文件](../../config/m3s_station.txt)，只供既有只读程序核对，未发起连接。AP 和 ST 可同时存在，两个地址分别记录。运动暂停，见[异常记录](M3S-WEB-001.md)。
 
 ## M3S-WEB-002-ADDR · 2026-12-17 14:31 KST
 
 2026-12-17 14:33 KST 用户报告重启后的 ST 地址为 `192.0.2.163`。此为历史值，已由 14:50 的记录取代。[只读观测脚本](../../smolvla/scripts/m3s_v1_observe.py)从[本机地址文件](../../config/m3s_station.txt)读取默认值，显式 `--host` 优先。已在禁止联网并替换采集函数的条件下验证两种调用。未改设备配置、固件、路由器或启动采集，未验证手机连通性。
 
-[微雪 STA 说明](https://docs.waveshare.net/RoArm-M3/JSON-Command-Control/)与[示例 wifi_ctrl.h](/mnt/f/VLA_Resources/RoArm-M3-S/Official/firmware/RoArm-M3_example_20260701-extracted/RoArm-M3_example/wifi_ctrl.h#L117)显示 STA IP 取自路由器。该版本未找到通过原厂主页设置 STA 静态地址的选项。若要长期固定地址，应在分配地址的路由器上依据该设备真实租约做 DHCP 地址保留。不能从屏幕 IP 推断子网掩码、网关和可用地址范围。暂不重连、不修改路由器、不自动试动。
+[微雪 STA 说明](https://docs.waveshare.net/RoArm-M3/JSON-Command-Control/)与示例 wifi_ctrl.h *(local file)*显示 STA IP 取自路由器。该版本未找到通过原厂主页设置 STA 静态地址的选项。若要长期固定地址，应在分配地址的路由器上依据该设备真实租约做 DHCP 地址保留。不能从屏幕 IP 推断子网掩码、网关和可用地址范围。暂不重连、不修改路由器、不自动试动。
 
 ## M3S-001.2 · 2026-12-16 到货
 

@@ -2,6 +2,20 @@
 
 [Overview](../../README.md) · [Hardware](../hardware/README.md) · [Evaluation protocol](../../experiments/M2-031/README.md)
 
+## How to trace an experiment
+
+| Stage | Question | Source |
+|---|---|---|
+| Recording | Do the views and joint readings describe the same moment? | [Camera timing](#dual-camera-data-collection) |
+| Selection | How do missing frames affect the training and validation sets? | [Demonstration screening](../../experiments/M2-035/) |
+| Conversion | How do observations become action targets? | [LeRobot conversion](../../experiments/M2-007/code/convert.py) |
+| Training | When should the gripper open or hold its position? | [Round six](../../experiments/M2-039/) · [Round seven](../../experiments/M2-042/) |
+| Evaluation | What distinguishes contact, unsupported lift and stable placement? | [Scoring audit](../../experiments/M2-031/audit.md) |
+
+This repository provides summaries, selected code and analysis scripts. The raw demonstrations and R6 and R7 weights remain local.
+
+[Contributions](#contributions) · [References](#references-and-acknowledgements) · [Experimental results](../results/)
+
 ## January 1 update
 
 | Question | Evidence | Finding |
@@ -221,9 +235,11 @@ The historical test episodes have been inspected repeatedly. The next collection
 
 ## References and acknowledgements
 
-- [Waveshare RoArm workspace](https://github.com/waveshareteam/roarm_ws) · [Robot description and packages](../../src/) · [Original ROS 2 installation guide](../../ROS2_ROARM.md)
+- [Waveshare RoArm workspace](https://github.com/waveshareteam/roarm_ws) · [Robot description and packages](../../src/) · [Original ROS 2 installation guide](../ros2/)
 - [ROS 2](https://docs.ros.org/en/humble/) · [MoveIt 2](https://moveit.picknik.ai/) · [LeRobot and SmolVLA](https://github.com/huggingface/lerobot) · [Bullet](https://github.com/bulletphysics/bullet3)
 - [Experiment archive](../../experiments/) · [Data diagnostics](../../experiments/M2-015/README.md) · [Round 2 report](../../experiments/M2-016/reports/report.md) · [All attempts](../../experiments/M2-016/simulation/challenge/progress.json) · [Evaluation](../../experiments/M2-016/reports/evaluation.json) · [Phase statistics](../../experiments/M2-016/reports/phases.csv) · [Loss curves](../../experiments/M2-016/loss.html)
-- [Project documentation](../../vla_project/) · [Hardware](../../vla_project/m3s/) · [Demonstration and policy scripts](../../vla_project/smolvla/) · [Round 1](../../vla_project/smolvla/m2_012_014/) · [Round 2](../../vla_project/smolvla/m2_016/) · [Demo V1 source](../../vla_project/outputs/VLA-DEMO-001/DEMO-V1-FINAL-REFINEMENT-001/)
+- [Training and source map](../../vla_project/) · [Hardware](../../vla_project/m3s/) · [Demonstration and policy scripts](../../vla_project/smolvla/) · [Round 1](../../vla_project/smolvla/m2_012_014/) · [Round 2](../../vla_project/smolvla/m2_016/) · [Demo V1 source](../../vla_project/outputs/VLA-DEMO-001/DEMO-V1-FINAL-REFINEMENT-001/)
 
 Download the repository to view historical interactive HTML locally. Preserve its folder structure. Older scripts can reference unavailable local resources and hardware entry points. Read the [safety notes](../../vla_project/SAFETY.md) first. Demo V1 remains frozen. The Action Adapter remains locked. Upstream components retain their original notices.
+
+[Project documentation](../) · [Project home](../../README.md)

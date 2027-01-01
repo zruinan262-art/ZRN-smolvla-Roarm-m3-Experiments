@@ -58,7 +58,7 @@ WSL-INTEROP-FIX-001 复验收到三帧新被动遥测，原生 Python 链路通�
 
 WORKSPACE-001.4.2 已完成亮度与原始／校正画幅排查。等待用户补光、调整摄像头构图后，复核两个完整框口、抓取区与实体检测。[问题记录](ERRORS.md#workspace-00142--2026-12-16)
 
-WORKSPACE-001.4.3 已对比实拍模式，并启用 1920×1080 MJPG 原图实时预览。实拍确认双框与中央台面同框，待用户现场确认计划抓取区边界。[实拍对比报告](/mnt/f/VLA_Resources/Camera/CAM-001/Outputs/CAM-FAST-TRACK-003/WORKSPACE-001.4.3/REPORT.md)
+WORKSPACE-001.4.3 已对比实拍模式，并启用 1920×1080 MJPG 原图实时预览。实拍确认双框与中央台面同框，待用户现场确认计划抓取区边界。实拍对比报告 *(local file)*
 
 WORKSPACE-001.4.4 已通过固定 ROI 回放和用户正式配置重载验证。用户选定原始 1920×1080 画面的 XYWH [800, 4, 1088, 1055]，重载后实际裁剪为 1088×1055；校验期间保留原配置和实时预览。[操作说明](../camera/fast_track_003/README.md#固定-roi)
 
@@ -74,7 +74,7 @@ M3S-001.2 的已通过网络及被动遥测结果沿用。Windows 只读筛查�
 
 机械臂静止且无掉落风险时，将开关拨到 OFF，拔下直流供电，若仍连接机械臂 USB 也拔下。失电后可能下垂的姿态先由用户报告，避免把手伸到连杆下方。断电后仅目视核对铭牌、接头、外壳、关节连接处、夹爪及外露线束。拍铭牌和整机侧面各一张，侧面尽量包含底座、上隔板与可见线缆。发现损伤、松脱或夹线时保持断电并记录。当前步骤等待照片或文字确认，重新上电安排在后续验收。[原厂预检](https://docs.waveshare.net/RoArm-M3/Introduction/)
 
-离线模型的三个接触对为 `base_link ↔ table`、`link5 ↔ shelf`、`gripper_link ↔ shelf`。这些结果来自默认模型姿态，现场复核重点为底座实际支撑面和模型 Z 基准、上隔板真实下表面与腕部／夹爪净空。接触对继续按现有模型处理，待后续断电测量和轨迹验证复核。[离线碰撞输出](/mnt/f/VLA_Resources/RoArm-M3-S/Offline/M3S-OFFLINE-PREP-001/scene.txt)
+离线模型的三个接触对为 `base_link ↔ table`、`link5 ↔ shelf`、`gripper_link ↔ shelf`。这些结果来自默认模型姿态，现场复核重点为底座实际支撑面和模型 Z 基准、上隔板真实下表面与腕部／夹爪净空。接触对继续按现有模型处理，待后续断电测量和轨迹验证复核。离线碰撞输出 *(local file)*
 
 ### M3S-001.2.1～001.2.3 · 现场状态更新
 
@@ -93,7 +93,7 @@ M3S-001.2 的已通过网络及被动遥测结果沿用。Windows 只读筛查�
 | SRDF ready，夹爪闭合 | 353.7 mm | 351.7 mm |
 | 六轴模型零位 | −87.0 mm | −86.2 mm |
 
-在模型中底座网格底面低于桌面基准约 1.0 mm，与既有底座／桌面接触报告一致。腕部及夹爪达到的高度随姿态明显变化。现场断电姿态和实际固件初始化轨迹仍未验证。维持断电，暂停于 `M3S-001.2.3.1 / OFFICIAL_MODEL_REVIEWED / POWER_ON_CLEARANCE_UNVERIFIED`。[计算证据](/mnt/f/VLA_Resources/RoArm-M3-S/Offline/M3S-OFFLINE-PREP-001/static-clearance-official-model.json) · [官方初始化说明](https://docs.waveshare.net/RoArm-M3/Introduction/#设备初始化)
+在模型中底座网格底面低于桌面基准约 1.0 mm，与既有底座／桌面接触报告一致。腕部及夹爪达到的高度随姿态明显变化。现场断电姿态和实际固件初始化轨迹仍未验证。维持断电，暂停于 `M3S-001.2.3.1 / OFFICIAL_MODEL_REVIEWED / POWER_ON_CLEARANCE_UNVERIFIED`。计算证据 *(local file)* · [官方初始化说明](https://docs.waveshare.net/RoArm-M3/Introduction/#设备初始化)
 
 ### M3S-001.2.3.2 · 上电前消除上方碰撞风险
 
@@ -127,6 +127,6 @@ M3S-001.2 的已通过网络及被动遥测结果沿用。Windows 只读筛查�
 
 用户确认已准备好，可以开始上电观察。本阶段状态为 `M3S-001.2.4 / WAITING_FOR_ONSITE_BOOT_OBSERVATION`。用户按原厂顺序清空扫掠区并保持手部在其外，在 OFF 状态接回原适配器电源，再拨 ON。仅观察自动初始化全程、柜体与线缆间隙、异常声响及 OLED。异常时从运动范围外切断电源。初始化稳定后可文字回报 OLED 版本（若开机时看到）及电压。当前运动、接触及版本结果均待现场确认，软件运动命令 0 条。[原厂上电流程](https://docs.waveshare.net/RoArm-M3/Introduction/#开机)
 
-用户报告本次柜内自动初始化正常，OLED 12.12 V。上电后 Wi-Fi 被动读取两帧，六轴读数一致，未报告过流、过温或电压告警。另用真实被动遥测验证主机主动关闭 WebSocket 后，门控锁存 DISCONNECTED，模拟恢复反馈也不清锁。此试验覆盖主机会话关闭，实际 Wi-Fi 失联和运动中停止仍待验，OLED 固件版本未获得。实机应用层运动指令均为 0。[两帧反馈](/mnt/f/VLA_Resources/RoArm-M3-S/Offline/M3S-OFFLINE-PREP-001/post-boot-readonly.iTBcVi.json) · [断连锁存试验](/mnt/f/VLA_Resources/RoArm-M3-S/Offline/M3S-OFFLINE-PREP-001/post-boot-wifi-host-close.json)
+用户报告本次柜内自动初始化正常，OLED 12.12 V。上电后 Wi-Fi 被动读取两帧，六轴读数一致，未报告过流、过温或电压告警。另用真实被动遥测验证主机主动关闭 WebSocket 后，门控锁存 DISCONNECTED，模拟恢复反馈也不清锁。此试验覆盖主机会话关闭，实际 Wi-Fi 失联和运动中停止仍待验，OLED 固件版本未获得。实机应用层运动指令均为 0。两帧反馈 *(local file)* · 断连锁存试验 *(local file)*
 
 用户要求暂停并准备关电脑。机械臂电源由用户现场关闭。状态 `M3S-001.2 / PAUSED_BY_USER / BOOT_AND_PASSIVE_FEEDBACK_VERIFIED`。后续恢复先按现场安全条件检查，再继续 V1 观测和映射审核。

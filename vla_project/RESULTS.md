@@ -31,7 +31,7 @@ VLA-DEV-007：50 项通过。localhost 连续单臂、双臂各 9 动作和 4 ch
 | 4 | 0.273993 | -1.221803 | 0.512194 | -0.049848 |
 | 5 | 0.270568 | -1.201351 | 1.029840 | -0.024573 |
 
-采样包含 CUDA 同步，统计归约在计时之后。首轮 0.520520 s，第 2–5 轮中位数 0.272280 s，全五轮均值 0.324306 s。一次 strict 加载 71.772884 s，排除下载及入口之前的文件校验。缺键/多余键为 0/0，运行时实测共享 embedding，唯一参数元素 3,501,372,176。五轮用于短时验收，未测端到端控制时延或长期稳定性。[逐轮原始日志](outputs/VLA-DEV-004.2/fast-003b/restored/logs/fast-004-base-inference.log)
+采样包含 CUDA 同步，统计归约在计时之后。首轮 0.520520 s，第 2–5 轮中位数 0.272280 s，全五轮均值 0.324306 s。一次 strict 加载 71.772884 s，排除下载及入口之前的文件校验。缺键/多余键为 0/0，运行时实测共享 embedding，唯一参数元素 3,501,372,176。五轮用于短时验收，未测端到端控制时延或长期稳定性。逐轮原始日志 *(not in this snapshot)*
 
 ### PERF-002 · GPU 与进程 CPU 内存
 
@@ -40,7 +40,7 @@ VLA-DEV-007：50 项通过。localhost 连续单臂、双臂各 9 动作和 4 ch
 | strict 加载 | 14,008,224,256 / 13.046 | 14,266,925,056 / 13.287 |
 | 推理五轮最大值 | 7,592,919,552 / 7.071 | 14,277,410,816 / 13.297 |
 
-PyTorch allocated/reserved 使用各自的 peak 计数器。nvidia-smi 每秒设备级采样，共 90 条，最大 14,100 MiB；其口径与 PyTorch 峰值不同。进程 Linux 最大 RSS 26,071,404 KiB（24.864 GiB），覆盖整个加载与推理进程，未单独测每阶段 CPU RSS。[显存采样](outputs/VLA-DEV-004.2/fast-003b/restored/logs/fast-004-gpu.csv) · [加载与进程统计](outputs/VLA-DEV-004.2/fast-003b/restored/logs/fast-004-base-inference.log)
+PyTorch allocated/reserved 使用各自的 peak 计数器。nvidia-smi 每秒设备级采样，共 90 条，最大 14,100 MiB；其口径与 PyTorch 峰值不同。进程 Linux 最大 RSS 26,071,404 KiB（24.864 GiB），覆盖整个加载与推理进程，未单独测每阶段 CPU RSS。显存采样 *(not in this snapshot)* · 加载与进程统计 *(not in this snapshot)*
 
 ### PERF-003 · 权重传输性能
 
@@ -50,7 +50,7 @@ PyTorch allocated/reserved 使用各自的 peak 计数器。nvidia-smi 每秒设
 | 云端匿名 HTTP Range | 16,777,216 B / 4.293615 s，HTTP 206 | 3.907 |
 | Hugging Face SDK 云端直下 | 完整 14,005,620,648 B / 202.442278 s | 69.183 |
 
-SCP 为部分窗口实测，约 10.55 h 为当时推算的剩余时间。SDK 下载加流式校验共 212.870395 s。三条数据来自不同通道、请求长度和计时窗口，作为本次路线选择的证据。SDK 完整文件 SHA256 为 229db1ecbab7025e02a6bc7e251dce6ca2a8102351b78ada462d2a5a46440b72。旧 SCP partial 单独保留。[SCP 采样](outputs/VLA-DEV-004.2/fast-20261130/stages.txt) · [Range 记录](outputs/VLA-DEV-004.2/fast-003b/restored/logs/fast-003b-speed.log) · [SDK 清单](outputs/VLA-DEV-004.2/fast-003b/restored/outputs/fast-003b-weight-inventory.json)
+SCP 为部分窗口实测，约 10.55 h 为当时推算的剩余时间。SDK 下载加流式校验共 212.870395 s。三条数据来自不同通道、请求长度和计时窗口，作为本次路线选择的证据。SDK 完整文件 SHA256 为 229db1ecbab7025e02a6bc7e251dce6ca2a8102351b78ada462d2a5a46440b72。旧 SCP partial 单独保留。SCP 采样 *(not in this snapshot)* · Range 记录 *(not in this snapshot)* · SDK 清单 *(not in this snapshot)*
 
 ## DAY-02.04 · 真实 π0 SSH 回环探针
 

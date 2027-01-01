@@ -4,11 +4,11 @@
 
 ## CODEX-CONFIG-001 / WSL-INTEROP-FIX-003 · 2026-12-17 22:45 KST
 
-[两次新会话验收](../learning_records/WSL-INTEROP-FIX-003.md)通过，WIN-001 共 4/4 次。相机仅静态检查。M1 未恢复。
+[两次新会话验收](../archive/learning_records/WSL-INTEROP-FIX-003.md)通过，WIN-001 共 4/4 次。相机仅静态检查。M1 未恢复。
 
 ## SESSION-HANDOFF-20261217-001 · 2026-12-17 22:18 KST
 
-[交接清单](../RESUME.md) · [WSL 诊断](../learning_records/WSL-INTEROP-FIX-002.md) · [M1 暂停点](m3s/records/M3S-SMOL-TRAIN-002.7-M1.md)。10 Hz 目标已保存，RX01 在开串口之前停止，RX02 仅完成离线验证。
+[交接清单](../archive/RESUME.md) · [WSL 诊断](../archive/learning_records/WSL-INTEROP-FIX-002.md) · [M1 暂停点](m3s/records/M3S-SMOL-TRAIN-002.7-M1.md)。10 Hz 目标已保存，RX01 在开串口之前停止，RX02 仅完成离线验证。
 
 ## CLOSE-001 · Demo V1 Final Archive · 2026-12-08
 
@@ -178,7 +178,7 @@ PROJECT-PAUSE-002 对本地 Demo V1 的开发暂停已解除。用户正式授�
 
 # 项目进度
 
-VLA-001 项目初始化。当前准备转入 VLA-002，全部 DAY 任务初始为待完成。既有学习进度见 [原档案](../learning_records/PROGRESS.md)。
+VLA-001 项目初始化。当前准备转入 VLA-002，全部 DAY 任务初始为待完成。既有学习进度见 [原档案](../archive/learning_records/PROGRESS.md)。
 
 ## VLA-002.2 静态兼容性记录
 

@@ -97,3 +97,5 @@ Run `python3 figures.py` here with NumPy and Matplotlib (tested with 1.21.5 and 
 For offline code inspection, [policy_batch.py](policy_batch.py) records the batched input and deterministic noise recipe. It requires the original bundle. The [historical re-evaluator](rescore.py) reads a local M2-030 directory with runs, policy logs and scores.csv. Pass an archive directory and a fresh output CSV as arguments. It does not use the archived pass flag as a decision input.
 
 The [extraction script](extract.py) processes full private simulation logs. The public tables suffice to recompute comparisons and figures. The [original M2-030 results](../M2-030/) remain unchanged.
+
+[Experiment archive](../) · [Project documentation](../../docs/)

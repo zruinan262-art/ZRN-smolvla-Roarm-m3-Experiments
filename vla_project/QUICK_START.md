@@ -1,8 +1,10 @@
+> **Historical record.** These notes describe a past session. For the current public workflow, see the [quick start](../docs/quickstart/) and [experiment index](../experiments/).
+
 # VLA-15D 快速恢复 · SSH-008
 
 ## SESSION-HANDOFF-20261217-001 · 2026-12-17 22:18 KST
 
-[当前恢复入口](../RESUME.md) · 只读交接，M1 保持暂停。下方 SSH 和 GPU 步骤为历史记录，切换会话无需连接云端。
+[当前恢复入口](../archive/RESUME.md) · 只读交接，M1 保持暂停。下方 SSH 和 GPU 步骤为历史记录，切换会话无需连接云端。
 
 ## CLOUD-PAUSE-001 · 用户主动暂停 GPU
 

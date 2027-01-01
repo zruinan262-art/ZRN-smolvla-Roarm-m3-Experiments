@@ -2,13 +2,13 @@
 
 ## WSL-INTEROP-FIX-003.1 · 2026-12-17 23:17 KST
 
-[本次功能复验](../vla_project/m3s/records/M3S-SMOL-TRAIN-002.7-M1-RESUME-001.md) · 七个入口经有效 WSL 互操作环境实测。新会话 WIN-001 直调 4/4 无审批。旧会话直接调用遇到 66，额外调用仍有平台审批，WIN-005/006 保留 Windows 现场确认。旧授权及程序未手动扩权。
+[本次功能复验](../../vla_project/m3s/records/M3S-SMOL-TRAIN-002.7-M1-RESUME-001.md) · 七个入口经有效 WSL 互操作环境实测。新会话 WIN-001 直调 4/4 无审批。旧会话直接调用遇到 66，额外调用仍有平台审批，WIN-005/006 保留 Windows 现场确认。旧授权及程序未手动扩权。
 
 ## WSL-INTEROP-FIX-003 · 初次验收原文
 
 **用户默认配置与 WIN-001 跨会话调用已验证。** 七个专用入口已安装并持久授权。WIN-002 至 007 的 Windows 功能未验证，摄像头入口仅做静态检查。M3S-SMOL-TRAIN-002.7-M1 继续暂停。没有打开 COM4、启动摄像头、控制机械臂、操作扭矩、启动训练或使用云端 GPU。
 
-[调用表及故障处理](../vla_project/scripts/wsl_interop/fix003/README.md) · [001 复验](../vla_project/m3s/records/EXPERIMENTS.md#wsl-interop-fix-001--2026-12-16) · [002 诊断](WSL-INTEROP-FIX-002.md) · [M1 暂停点](../RESUME.md)
+[调用表及故障处理](../../vla_project/scripts/wsl_interop/fix003/README.md) · [001 复验](../../vla_project/m3s/records/EXPERIMENTS.md#wsl-interop-fix-001--2026-12-16) · [002 诊断](WSL-INTEROP-FIX-002.md) · [M1 暂停点](../RESUME.md)
 
 ## CODEX-CONFIG-001 · 用户默认审批
 
@@ -25,8 +25,8 @@
 | 003.1 | `git status --short --branch` 检查本地分支与未提交内容。复核 001、002 的 Socket 隔离和原启动脚本。未修改 WSL 或系统软件 | 已验证 |
 | 003.2 | `python3 -I -B vla_project/scripts/wsl_interop/fix003/build.py` 离线构建。F 盘复用的 6 个 Ubuntu 包均通过 apt 缓存摘要核对。临时解包，GCC 静态编译 Linux 入口，Clang/LLD 交叉编译 Windows x64 程序。另一次独立构建与正式安装的 7 ELF、6 PE 和规则逐字节一致 | 已验证 |
 | 003.3 | `python3 -I -B vla_project/scripts/wsl_interop/fix003/verify.py` 检查待部署版。安装后增加 `--installed` 检查正式版。两次各 128 项规则测试通过，分别核对独立与合并策略，每组 7 条正常、7 条附加参数和 50 条不匹配。五个非相机 ELF 的 55 次异常输入全部退出 64。相机入口只读源代码、导入表和反汇编，确认同一参数检查。M1 静态 JPEG 解码 296/296 | 已验证 |
-| 003.4 | 受保护位置需一次性审批。首次审批自动追加了仅打印固定安装摘要文本的 `printf` 规则，安装器检测到哈希变化，在写入前停止。已确认原 212 条全部逐字节保留，只追加这 1 条，未放行安装器。核对更新后再次运行已审核的 [install.py](../vla_project/scripts/wsl_interop/fix003/install.py) 内容。部署前再备份，WIN-001 自检返回 `WINDOWS_OK`、退出 0，之后才发布独立规则 | 已验证 |
-| 003.6 | 按下表在 Windows 互操作正常的宿主侧用 [session_check.py](../vla_project/scripts/wsl_interop/fix003/session_check.py) 经真实 Codex 执行路径做独立验收。没有使用交互式 TUI 或重启 Windows/WSL | 已验证 |
+| 003.4 | 受保护位置需一次性审批。首次审批自动追加了仅打印固定安装摘要文本的 `printf` 规则，安装器检测到哈希变化，在写入前停止。已确认原 212 条全部逐字节保留，只追加这 1 条，未放行安装器。核对更新后再次运行已审核的 [install.py](../../vla_project/scripts/wsl_interop/fix003/install.py) 内容。部署前再备份，WIN-001 自检返回 `WINDOWS_OK`、退出 0，之后才发布独立规则 | 已验证 |
+| 003.6 | 按下表在 Windows 互操作正常的宿主侧用 [session_check.py](../../vla_project/scripts/wsl_interop/fix003/session_check.py) 经真实 Codex 执行路径做独立验收。没有使用交互式 TUI 或重启 Windows/WSL | 已验证 |
 | 003.7 | WIN-002、003、004、007 的正常 Windows 功能和 WIN-005、006 的实时效果均未执行。未使用任何 RX 快捷方式。 | 已跳过 |
 | 003.8 | `bash -n vla_project/scripts/codex_capture_session.sh` 仅检查语法。用临时代替程序检查无参数、只读交接、未知参数和多余参数，四项通过。核对 14 份文档及 27 个本地链接。临时副本撤销并重启用规则，实际匹配依次为 `allow`、无匹配、`allow`。临时配置恢复后与第一份备份逐字节一致。生产配置未回退 | 已验证 |
 

@@ -2,7 +2,7 @@
 
 **未通过，已关闭 COM4。** RX07_FIX_001_PROBE_CE_OVERRUN_CLOSED_NO_BURST_NO_REOPEN。本轮单次授权用完，禁止复用或重开。用户确认现场已上电、初始化完成且姿态稳定。关口不代表断电或机械制动。已通知用户检查现场，故障后的物理状态未确认。
 
-[中文事件回看](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/rx07-fix-001-20261218T032135Z/analysis-001/report.html) · [统计](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/rx07-fix-001-20261218T032135Z/analysis-001/stats.json) · [独立核验](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/rx07-fix-001-20261218T032135Z/analysis-001/independent.json) · [串口凭据](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/rx07-fix-001-20261218T032135Z/one-connection/handle.json) · [校验清单](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/rx07-fix-001-20261218T032135Z/SHA256SUMS)
+中文事件回看 *(local file)* · 统计 *(local file)* · 独立核验 *(local file)* · 串口凭据 *(local file)* · 校验清单 *(local file)*
 
 - 01 环境。WIN-002、004、005 分别枚举串口、确认 F 盘约 427.4 GiB 可用并启动原图窗口。Windows 隔离 Python -I -B -X utf8 运行 metadata.py，只读确认唯一 COM4，10C4:EA60 CP210x，实例匹配，签名驱动 11.5.0.417。联合入口复查设备，DirectShow 1920×1080 MJPG，ROI (560,4,1328,1055)。保留[中文预览](http://127.0.0.1:59191/)与 Chrome 报告。预览为临时服务，连续 600 秒无客户端会退出。
 - 02 准备。在 smolvla/static_m1/rx07_fix_001 使用 python3 -B offline.py 验证拒绝路径、六种模拟故障及修正调度。合成 100/100、10.00341 Hz。setup07.py 将原接收、候选等待和本轮路径绑定。按用户本次授权生成新计划与单次凭据。

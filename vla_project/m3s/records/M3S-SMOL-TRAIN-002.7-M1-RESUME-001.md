@@ -2,7 +2,7 @@
 
 **暂停在 M1-B → M1-C，打开 COM4 前（BEFORE_SERIAL_OPEN）。** 本次用户确认最终画面。CAM-001 保持预览，正式 ROI 为 **(560, 4, 1328, 1055)**。本轮串口开口 0 次，收发 0 字节，机械臂指令 0 条，真实六轴样本、配对、动作标签均为 0。电源、扭矩及实机安全状态未知。
 
-[上轮 M1](M3S-SMOL-TRAIN-002.7-M1.md) · [003 原验收](../../../learning_records/WSL-INTEROP-FIX-003.md) · [本轮代码](../../smolvla/static_m1/resume_001/) · [F 盘本轮目录](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/resume-20261217T134916Z/) · [验收摘要](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/resume-20261217T134916Z/checks/acceptance.json)
+[上轮 M1](M3S-SMOL-TRAIN-002.7-M1.md) · [003 原验收](../../../archive/learning_records/WSL-INTEROP-FIX-003.md) · [本轮代码](../../smolvla/static_m1/resume_001/) · F 盘本轮目录 *(local file)* · 验收摘要 *(local file)*
 
 ## WSL-INTEROP-FIX-003.1 · AUTO · 部分已验证
 
@@ -15,9 +15,9 @@
 | WIN-002 | COM4，另以 Windows PnP 和当前设备映射确认身份 |
 | WIN-003 | 本机 RTX 3050 Ti Laptop，驱动 591.86，显存 4096 MiB，未启动计算 |
 | WIN-004 | 查询时 F 可用 459904512000 / 1024191361024 B，C 可用 29552816128 / 163923169280 B |
-| WIN-005 | [原图预览](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/resume-20261217T134916Z/checks/win005.json) PID 33364，4 个画面摘要不同，正常关闭。该入口最长 5 分钟，无 ROI |
-| WIN-006 | [固定 5 秒](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/resume-20261217T134916Z/checks/win006.json) 10 Hz，50/50，重复 0。新建目录 WIN-006-20261217T135737216Z-13968 从 Camera 默认输出移入本轮 F 盘目录，核对摘要 |
-| WIN-007 | [固定归档回看](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/resume-20261217T134916Z/checks/win007.json) 296 帧目录，打开首帧后关闭，本次未全量重放 |
+| WIN-005 | 原图预览 *(local file)* PID 33364，4 个画面摘要不同，正常关闭。该入口最长 5 分钟，无 ROI |
+| WIN-006 | 固定 5 秒 *(local file)* 10 Hz，50/50，重复 0。新建目录 WIN-006-20261217T135737216Z-13968 从 Camera 默认输出移入本轮 F 盘目录，核对摘要 |
+| WIN-007 | 固定归档回看 *(local file)* 296 帧目录，打开首帧后关闭，本次未全量重放 |
 
 ## CAM-AUTO-START-001 · AUTO · 已验证
 
@@ -32,21 +32,21 @@
 | 灰度均值，0–255 | 全图 109.9270，采集时原框 145.1133，最终框按同批原图复裁 131.9755 |
 | 自动重启 | 释放一次，约 9.76 秒后读到首帧，再读 65 帧，29.1023 FPS，新增 22 次浏览器绘制确认 |
 
-[完整回读](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/resume-20261217T134916Z/cam-q34zx31i/readback.json) · [逐帧时间戳和摘要](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/resume-20261217T134916Z/cam-q34zx31i/timestamps.csv) · [重启记录](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/resume-20261217T134916Z/cam-q34zx31i/restart.json) · [原图](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/resume-20261217T134916Z/cam-q34zx31i/sample.jpg)
+完整回读 *(local file)* · 逐帧时间戳和摘要 *(local file)* · 重启记录 *(local file)* · 原图 *(local file)*
 
-**CAM-AUTO-START-001-B** 用户要求向左多取画面。先按选项 1 从 x=800 扩到 640，再按用户要求扩到 560，用户回复“这个可以的”。右缘 x=1888、顶边 y=4、底缘 y=1059 保持不变，右缘和底缘不含。两次按 PID 和会话检查后分别切换预览。最终窗口 PID 13044，地址仅限本机 http://127.0.0.1:51235/ ，原图和裁剪图共用一帧。关闭相机预览或按 Esc / Q 可释放设备。浏览器断开约 125 秒后自动释放，不循环重连。当前预览不追加保存图片。恢复前读[实时状态](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/resume-20261217T134916Z/preview-dk_gi_n0/current.json)并比对时间及计数，地址和设备状态不可跨会话假定。
+**CAM-AUTO-START-001-B** 用户要求向左多取画面。先按选项 1 从 x=800 扩到 640，再按用户要求扩到 560，用户回复“这个可以的”。右缘 x=1888、顶边 y=4、底缘 y=1059 保持不变，右缘和底缘不含。两次按 PID 和会话检查后分别切换预览。最终窗口 PID 13044，地址仅限本机 http://127.0.0.1:51235/ ，原图和裁剪图共用一帧。关闭相机预览或按 Esc / Q 可释放设备。浏览器断开约 125 秒后自动释放，不循环重连。当前预览不追加保存图片。恢复前读实时状态 *(local file)*并比对时间及计数，地址和设备状态不可跨会话假定。
 
-**CAM-AUTO-START-001-C** [正式文件](/mnt/f/VLA_Resources/Camera/CAM-001/Outputs/CAM-FAST-TRACK-003/roi.json) 与 [三版存档](/mnt/f/VLA_Resources/Camera/CAM-001/Outputs/CAM-FAST-TRACK-003/M3S-SMOL-TRAIN-002.7-M1-RESUME-001/) 分开保留。v1 原框在 roi-before.json，过渡框在 roi.json，最终框在 roi-240.json。正式文件摘要 `5556d30d5cf570ff7446f37473f566f009c7b7f637612ffa62b0b4465e3f580f`。M1 新输入采用 m3s.s.front.v3。WSL 回读同一批 100 张原图验证，原重叠区域逐像素相同，256×256 RGB 均互异。未改动原始样本时间、内外参及历史模型。001/002 的 v1 预处理在 `offline_prep/protocol.py` 绑定原框备份。旧版手机和模型程序的尺寸保护保留，未验收其新框兼容性。
+**CAM-AUTO-START-001-C** 正式文件 *(local file)* 与 三版存档 *(local file)* 分开保留。v1 原框在 roi-before.json，过渡框在 roi.json，最终框在 roi-240.json。正式文件摘要 `5556d30d5cf570ff7446f37473f566f009c7b7f637612ffa62b0b4465e3f580f`。M1 新输入采用 m3s.s.front.v3。WSL 回读同一批 100 张原图验证，原重叠区域逐像素相同，256×256 RGB 均互异。未改动原始样本时间、内外参及历史模型。001/002 的 v1 预处理在 `offline_prep/protocol.py` 绑定原框备份。旧版手机和模型程序的尺寸保护保留，未验收其新框兼容性。
 
-[最终样张](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/resume-20261217T134916Z/preview-dk_gi_n0/roi-240.png) · [正式框回读](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/resume-20261217T134916Z/preview-dk_gi_n0/active-profile.json)
+最终样张 *(local file)* · 正式框回读 *(local file)*
 
 ## M3S-SMOL-TRAIN-002.7-M1 · 实机与离线分界
 
-- **M1-A · 已验证身份，独占状态未知。** [Windows 清单](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/resume-20261217T134916Z/checks/inventory.json) 对应 WSL 请求摘要一致，F 盘文件跨系统回读通过。唯一 CP210x 10C4:EA60，COM4，Silicon Labs 签名驱动 11.5.0.417，silabser 正在运行，PnP 错误码 0。原实例、端口和注册表等九项一致。SERIALCOMM 及 QueryDosDevice 均指向 `\Device\Silabser2`，与早期固定的 Silabser0 不同。RX01 的 IDENTITY_MISMATCH 可能与此有关，无法倒推当时原因。只按进程名筛查常见客户端，未发现匹配，未通过开口试占用。
+- **M1-A · 已验证身份，独占状态未知。** Windows 清单 *(local file)* 对应 WSL 请求摘要一致，F 盘文件跨系统回读通过。唯一 CP210x 10C4:EA60，COM4，Silicon Labs 签名驱动 11.5.0.417，silabser 正在运行，PnP 错误码 0。原实例、端口和注册表等九项一致。SERIALCOMM 及 QueryDosDevice 均指向 `\Device\Silabser2`，与早期固定的 Silabser0 不同。RX01 的 IDENTITY_MISMATCH 可能与此有关，无法倒推当时原因。只按进程名筛查常见客户端，未发现匹配，未通过开口试占用。
 - **M1-B · 连接前准备已验证。** 复用 [RX02](../../smolvla/static_m1/windows_rx.py) 和 [接收解析](../../smolvla/static_m1/resume_001/observations.py)。预期 115200、8N1，独占只读，必要时仅设置主机波特率，核对 DCB 和控制线，应用不主动切换 DTR/RTS，异常退出释放句柄。驱动开口仍可能改变控制线并复位。原 RX 快捷入口继续停用。
-- **M1-B-01 · STUDY。** 本机[微雪固件示例](/mnt/f/VLA_Resources/RoArm-M3-S/Official/firmware/RoArm-M3_example_20260701-extracted/RoArm-M3_example/) 的 RoArm-M3_example.ino 第 55、121、156、202–214 行及配置显示启动存在初始化和启动任务，默认调试输出与连续反馈模式不同。实际板载配置未知。被动接收只等已有输出。uart_ctrl.h 第 60–62 行的 T105 是主动查询，未发。T1051 的 b/s/e/t/r/g 为弧度，SDK 夹爪开度只换算一次 π−g，x/y/z 为毫米，v 除以 100 得伏特，负载值不能替代电流和温度。
+- **M1-B-01 · STUDY。** 本机微雪固件示例 *(local file)* 的 RoArm-M3_example.ino 第 55、121、156、202–214 行及配置显示启动存在初始化和启动任务，默认调试输出与连续反馈模式不同。实际板载配置未知。被动接收只等已有输出。uart_ctrl.h 第 60–62 行的 T105 是主动查询，未发。T1051 的 b/s/e/t/r/g 为弧度，SDK 夹爪开度只换算一次 π−g，x/y/z 为毫米，v 除以 100 得伏特，负载值不能替代电流和温度。
 - **M1-B-02 · STUDY。** RoArm-M3_module.h 第 625–683 行所示失败可保留旧位置，T1051 缺少逐轴成功位、序号和采样时刻。13 号肩部随动及历史 16、17 号通信异常仍需实证。无告警不能证明温度、电流、供电和扭矩正常。
-- **M1-B-03 · AUTO。** 8 项 RX 内存测试、[8 项准备测试](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/resume-20261217T134916Z/checks/SYNTHETIC_TEST-0jijk7eh/results.json)和[6 项界面测试](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/resume-20261217T134916Z/checks/SYNTHETIC_TEST-0jijk7eh/browser.json)通过。回放 10/20 Hz 合成流各 100/526 条。同步测试接受 300/600 条完整合成样本，拒绝 900 条缺失逐轴证据的样本。真实观测未使用合成反馈填充。
+- **M1-B-03 · AUTO。** 8 项 RX 内存测试、8 项准备测试 *(local file)*和6 项界面测试 *(local file)*通过。回放 10/20 Hz 合成流各 100/526 条。同步测试接受 300/600 条完整合成样本，拒绝 900 条缺失逐轴证据的样本。真实观测未使用合成反馈填充。
 - **M1-B-04 · AUTO。** 中文示教台复用 teach_mock 的布局和三维投影。实机显示相机、ROI、相机 FPS、帧计数和 F 盘空间。J1–J6、曲线、三维姿态、末端、夹爪、串口频率、同步、扭矩和安全状态在无数据时保持空白或未知。开始、停止示教和执行功能不可用。无运动接口。
 - **M1-C · AUTH 待完成。** 实机 10 Hz 六轴、条件允许时的 20 Hz、同一时基配对、静态联合样本和独立回读均待授权及真实反馈。10 Hz 时需分别核对时钟不确定度 ≤5 ms、网格偏差 ≤15 ms、状态年龄 ≤80 ms 和配对偏差 ≤50 ms。静态观测不作为动作标签。
 

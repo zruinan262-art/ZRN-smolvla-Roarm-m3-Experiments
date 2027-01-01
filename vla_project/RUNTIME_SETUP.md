@@ -81,7 +81,7 @@ env -u PYTHONPATH -u PYTHONHOME ~/vla_envs/waveshare/bin/python -B -m unittest d
 
 ## SBX-005 · DAY-01 恢复
 
-权限、网络与系统包结果见 [学习档案](../learning_records/PERMISSIONS.md#sbx-007--day-01-权限归档)。Ubuntu 的 FFmpeg 4.4.2 提供 libaom-av1。Waveshare 固定提交的官方写入入口调用 libsvtav1，本次使用 imageio-ffmpeg 0.8.2 wheel 所带的独立 FFmpeg 9.0.2，已实测 libsvtav1 单帧编码。对数据写入与验收命令，应将该独立二进制放在项目运行的 PATH 前方。
+权限、网络与系统包结果见 学习档案 *(not in this snapshot)*。Ubuntu 的 FFmpeg 4.4.2 提供 libaom-av1。Waveshare 固定提交的官方写入入口调用 libsvtav1，本次使用 imageio-ffmpeg 0.8.2 wheel 所带的独立 FFmpeg 9.0.2，已实测 libsvtav1 单帧编码。对数据写入与验收命令，应将该独立二进制放在项目运行的 PATH 前方。
 
 固定 revision 的 π0 小配置已存入 [归档配置](config/pi0-pre-migration-config.json)，权重大小与 LFS SHA256 通过固定 revision 的 Hub API 核对。归档配置中输入与输出特征为空。真实 π0 阶段须准备有效相机和关节特征、训练分布统计及授权 tokenizer 缓存，并经单独授权获取权重。
 

@@ -29,3 +29,5 @@ Use `pick` and `placed` for final decisions. Peak height alone can include a bou
 At 240 Hz, the three-position comparison yielded 0/3 placements at the original effective friction 0.51 and at 0.4, 1/3 at 0.6 and 3/3 at each of 0.8, 1.0, 1.2, 1.5 and 2.0. The 1.0 group reuses skin1. The 0.6 success did not survive the finer-step placement check. The lowest repeatable candidate was 0.8 under these conditions. The ball–table coefficient stayed at 0.36. The nominal contact stiffness and damping were 12,000 N/m and 10 N·s/m. Thickness trials covered 0.1, 0.3 and 0.5 mm. These are simulation assumptions, not measurements of tissue.
 
 Selected [source snapshots](../../vla_project/smolvla/) document the analysis methods. They rely on local run directories, generated solver sources, models and recordings excluded from the public release. The summary verification script is standalone. The public tables contain no raw frames, joint sequences or policy weights.
+
+[Experiment archive](../) · [Project documentation](../../docs/)

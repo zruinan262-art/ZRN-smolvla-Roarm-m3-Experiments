@@ -7,7 +7,7 @@
 - 03 bash prep.bash 复用 LeRobot v3 工具验证 25 组 RGB 与六轴输入，逐帧一致，实际时戳另存。仅 REAL_STATIC_OBSERVATION，无动作标签，不可训练。中文示教台已实测。只读三维文件的脚本语法及 25 组骨架结构已检查，未播放。
 - 04 M2_PREP_001_WAIT_ONSITE_AND_NEW_AUTH。首次空载观察拟 5 秒，起止各留 1 秒。先核实随动承托、独立防坠、线缆与侧板净空、停止条件和现场监护。J6 独立保持未证实。未开启拖动或卸力，不能以 M1 静态程序直接执行 M2，动态工况及卸力方式须另行确认。
 
-[统计](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/mvp-final-001-20261218T033807Z/analysis-001/stats.json) · [独立核验](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/mvp-final-001-20261218T033807Z/analysis-001/independent.json) · [采集记录](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/mvp-final-001-20261218T033807Z/analysis-001/sync.jsonl) · [软件准备](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/mvp-final-001-20261218T033807Z/M2-PREP-001/plan.json) · [观测回读](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/mvp-final-001-20261218T033807Z/M2-PREP-001/verified.json) · [清单](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/mvp-final-001-20261218T033807Z/SHA256SUMS)
+统计 *(local file)* · 独立核验 *(local file)* · 采集记录 *(local file)* · 软件准备 *(local file)* · 观测回读 *(local file)* · 清单 *(local file)*
 
 ### 以下为历史
 
@@ -15,8 +15,8 @@
 
 暂停点 CAMERA_CHANGED_USER_HOLD_BEFORE_OPEN。用户选择 3，相机或机位变化，暂不开口。禁止自动绑定新路径、采集或启动串口，未生成实机凭据。M1 待验，未进入 M2。
 
-1. Windows 隔离运行 metadata.py [只读枚举](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/mvp-final-001-20261218T033807Z/checks/changed.json)。COM4 CP210x 10C4:EA60 实例匹配。唯一 05A3:9230 的 DirectShow 路径摘要由 11f07053… 变为 0883a3cb…，早期校验 CAMERA 拒绝。未启动预览。串口开口 0，发送 0。
-2. smolvla/static_m1/mvp_final_001 中 python3 -B offline.py [模拟](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/mvp-final-001-20261218T033807Z/checks/simulation.json) 验证 5 秒 25 槽、首查在内最多 26 次、100 ms 边界与中文界面模板。5.00016 Hz，25/25。未执行实机采集或回放。
+1. Windows 隔离运行 metadata.py 只读枚举 *(local file)*。COM4 CP210x 10C4:EA60 实例匹配。唯一 05A3:9230 的 DirectShow 路径摘要由 11f07053… 变为 0883a3cb…，早期校验 CAMERA 拒绝。未启动预览。串口开口 0，发送 0。
+2. smolvla/static_m1/mvp_final_001 中 python3 -B offline.py 模拟 *(local file)* 验证 5 秒 25 槽、首查在内最多 26 次、100 ms 边界与中文界面模板。5.00016 Hz，25/25。未执行实机采集或回放。
 3. 先恢复原相机和机位，或确认新配置并核对 1920×1080 MJPG、ROI (560,4,1328,1055) 的实际覆盖。用户明确解除暂停后方可接入实机入口并重新核对现场和设备。
 
 ### MVP-FINAL-001-USB-01 · 只读补充

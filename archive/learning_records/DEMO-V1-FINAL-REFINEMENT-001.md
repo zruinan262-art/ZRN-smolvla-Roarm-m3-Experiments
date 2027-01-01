@@ -8,7 +8,7 @@ SYNTHETIC_RENDERED_RGB / MOCK_KINEMATIC_EXECUTION
 开发验收 DEVELOPMENT_VERIFIED。精确暂停点为
 PENDING_FINAL_UI_ACCEPTANCE_AND_VIDEO_RECORDING。
 
-[交付报告](../vla_project/outputs/VLA-DEMO-001/DEMO-V1-FINAL-REFINEMENT-001/REPORT.md)
+[交付报告](../../vla_project/outputs/VLA-DEMO-001/DEMO-V1-FINAL-REFINEMENT-001/REPORT.md)
 
 ## DEMO-V1-FINAL-REFINEMENT-001 / OPT-008–009 · 2026-12-07
 
@@ -27,4 +27,4 @@ Qt 序列化宽度只有在 Dock 和子控件的最小尺寸允许时才会生�
 原控件的尺寸要求不会继续撑大整个 Dock。启动时先确定窗口大小，再
 分配左右 Dock 尺寸。布局调整与球体 FK 补偿、J6 标定及碰撞门限独立。
 
-[设计、操作和证据索引](../vla_project/outputs/VLA-DEMO-001/DEMO-V1-FINAL-REFINEMENT-001/REPORT.md)
+[设计、操作和证据索引](../../vla_project/outputs/VLA-DEMO-001/DEMO-V1-FINAL-REFINEMENT-001/REPORT.md)

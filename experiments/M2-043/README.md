@@ -25,3 +25,5 @@ At E with round six and 4× gain, the tool came within 23.20 mm of the ball. The
 The remaining 12 rows labeled Oracle replaced only J6 with a geometry-based controller. The policy still controlled the first five joints. None came within 50 mm. I then tested how changing J6 affected the path of the other joints.
 
 In the CSV, A0 through A4 denote the five gain levels. Each group covers positions A through F. The Oracle rows have no gain. All results are from Bullet.
+
+[Experiment archive](../) · [Project documentation](../../docs/)

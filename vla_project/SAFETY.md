@@ -12,7 +12,7 @@
 | VLA-R06 | 双臂碰撞风险 | 先隔离、独立或交替，再评审协作 |
 | VLA-R07 | SDK 实际导入及硬件行为尚未验证 | 保留隔离测试和硬件批准条件 |
 
-VLA-R01 至 R05 为静态源码发现，VLA-R06 为项目风险，VLA-R07 为验证缺口。历史证据见 [学习实验档案](../learning_records/EXPERIMENTS.md)。
+VLA-R01 至 R05 为静态源码发现，VLA-R06 为项目风险，VLA-R07 为验证缺口。历史证据见 [学习实验档案](../archive/learning_records/EXPERIMENTS.md)。
 
 ## VLA-DEV-001 · DAY-01 工程框架
 

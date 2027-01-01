@@ -37,3 +37,5 @@ The archived Python files implement the original cube test with portable paths. 
 3. From this directory, `python experiment.py evaluate` runs both controller conditions and writes results under `outputs/ROARM_LIBERO_001` in the lab directory. The optional `preview` mode requires an OpenGL rendering backend.
 
 [Model conversion](model.py) · [Task and scoring](adapter.py) · [Controller](experiment.py) · [Original wrist rendering](wrist.py). This source snapshot excludes the real camera frames and private fitting workspace. The public path adaptations received static checks only.
+
+[Experiment archive](../) · [Project documentation](../../docs/)

@@ -1,44 +1,22 @@
-## M2-011.1 第一轮采集完成 · 2026-12-18 21:07 KST
-
-布局 A–E 覆盖 30/30。43 次记录中有 36 条人工标记成功，布局 A 每项两条。1 条标记失败，另 6 条异常未计入。最后一条 EP-000043 已关闭串口。布局 F 预留。未启动训练或机械臂控制。
-
-归档见 F 盘 M3S-SMOL-TRAIN-002/runs/M2-011/M2-011.1-ROUND1-EP000043.md。建议下一步离线质量审核，未放行训练。先前暂停点已更新，不复用历史硬件授权。
-
-## M2-011.1 · 2026-12-18 17:40 KST 暂停
-
-F 盘 M3S-SMOL-TRAIN-002/runs/M2-011/HUMAN_ASSISTED 已保存至 EP-000015。布局 A 六项各成功两次，覆盖 6/30。EP-000014 含复原动作，待单独审核。EP-000001、000008 异常，000006 标记失败。人工辅助、派生动作均未获训练放行。
-EP-000008 曾报 J4 ID15 反馈失败。一次诊断回报正常，画面变化有记录，故障未证实排除。最后一次串口已关闭。17:40:06 相机释放，示教服务退出。用户已确认现场关闭，USB 扩展坞已拔下。下次恢复需重新连接并核对设备身份。
-下次从布局 B（绿蓝红）TASK-01 红球左框准备，先核对现场和 J4。断电后旧卸力回读失效，禁止沿用上次未断电确认或仅凭软件 ready 开始。不得自动打开串口、切换扭矩、归位或训练。
-
 ## CODEX-CONFIG-001 / WSL-INTEROP-FIX-003 · 2026-12-17 22:45 KST
 
-[跨会话验收](WSL-INTEROP-FIX-003.md)已通过。新会话按 [RESUME](../RESUME.md) 只读恢复。M1 保持暂停，实际相机与串口操作须另获授权，不自动推进。
-
-## SESSION-HANDOFF-20261217-001 · 2026-12-17 22:18 KST
-
-[新会话恢复入口](../RESUME.md) · [WSL-INTEROP-FIX-002](WSL-INTEROP-FIX-002.md) 已诊断，按需审批待验证。M3S-SMOL-TRAIN-002.7-M1 暂停，10 Hz 已选定，20 Hz 暂缓。只读恢复。未经新的实机授权不打开 COM4、不启动摄像头、不运行采集或重连。
-
-## CLOSE-001 · Demo V1 Final Archive · 2026-12-08
-
-CLOSE-001 / COMPLETED · DEMO-V1 / FROZEN · NEXT_TASK / CLOSE-002 — English Technical Report
-
-[学习索引，保留旧暂停点](../vla_project/outputs/VLA-DEMO-001/DEMO-V1-FINAL-ARCHIVE-001/10_LEARNING_INDEX.md)
+[永久审批策略和受限 Windows 调用](WSL-INTEROP-FIX-003.md)已验证。仅实测互操作。M1 及 ROS2 学习暂停点不变。
 
 ## DEMO-V1-BUGFIX-002 · 2026-12-08
 
 SYNTHETIC_RENDERED_RGB / MOCK_KINEMATIC_EXECUTION
 
-DEMO-V1-BUGFIX-002 / PENDING_USER_ACCEPTANCE_AND_VIDEO_RECORDING
+EXP-003 最低验收通过。Scene A 红圆柱、Scene B 四物体分别完成抓放并返回 Home。Scene C 拒绝并复位，执行中 Stop 后复位，EXP-001/002 切换和指令解析冒烟通过。
 
-[专项报告及证据](../vla_project/outputs/VLA-DEMO-001/DEMO-V1-BUGFIX-002/REPORT.md)
+[专项报告及证据](../../vla_project/outputs/VLA-DEMO-001/DEMO-V1-BUGFIX-002/REPORT.md)
 
 ## DEMO-V1-BUGFIX-001 · FAST-TRACK · 2026-12-08
 
 SYNTHETIC_RENDERED_RGB / MOCK_KINEMATIC_EXECUTION
 
-专项开发验收通过。暂停在 DEMO-V1-BUGFIX-001 / PENDING_USER_REACCEPTANCE_AND_VIDEO_RECORDING，等待用户重新验收与录制。
+正常 RViz 专项 A–H 通过。红圆柱三次、蓝球一次、四物体分类和 Scene B 避障均完成。Scene C 拒绝、Stop、Home 复位和旧授权拒绝通过。
 
-[专项报告与证据](../vla_project/outputs/VLA-DEMO-001/DEMO-V1-BUGFIX-001/REPORT.md)
+[专项报告与证据](../../vla_project/outputs/VLA-DEMO-001/DEMO-V1-BUGFIX-001/REPORT.md)
 
 ## DEMO-V1-FINAL-REFINEMENT-001 / OPT-010 · FINAL-UI-LAYOUT · 2026-12-07
 
@@ -50,7 +28,7 @@ SYNTHETIC_RENDERED_RGB / MOCK_KINEMATIC_EXECUTION
 开发验收 DEVELOPMENT_VERIFIED。精确暂停点为
 PENDING_FINAL_UI_ACCEPTANCE_AND_VIDEO_RECORDING。
 
-[交付报告](../vla_project/outputs/VLA-DEMO-001/DEMO-V1-FINAL-REFINEMENT-001/REPORT.md)
+[交付报告](../../vla_project/outputs/VLA-DEMO-001/DEMO-V1-FINAL-REFINEMENT-001/REPORT.md)
 
 ## DEMO-V1-FINAL-REFINEMENT-001 / OPT-008–009 · 2026-12-07
 
@@ -62,29 +40,29 @@ OPT-008 将 RViz 左栏由 599 px 缩到 300 px，中央场景由 633 px 增到
 本地版本归档范围为当前版源码、脚本、配置和本轮专属档案。
 暂停点为 PENDING_USER_ACCEPTANCE，等待最终人工验收及视频录制。
 
-[交付报告](../vla_project/outputs/VLA-DEMO-001/DEMO-V1-FINAL-REFINEMENT-001/REPORT.md)
+[交付报告](../../vla_project/outputs/VLA-DEMO-001/DEMO-V1-FINAL-REFINEMENT-001/REPORT.md)
 
 ## DEMO-V1-FINAL-REFINEMENT-001 · 2026-12-07
 
 SYNTHETIC_RENDERED_RGB / MOCK_KINEMATIC_EXECUTION。 DEVELOPMENT_VERIFIED，PENDING_USER_ACCEPTANCE。
 
-下一项为用户按新 USER-GUIDE.md 亲自验收界面、三实验和球体抓取姿态。开发 Mock 会话结束后停机。
+球体 Scene A 的有效截面横向偏差由 19.398 mm 降至 0.318 mm。球体独立闭合角 0.584 rad。
 
-[交付报告](../vla_project/outputs/VLA-DEMO-001/DEMO-V1-FINAL-REFINEMENT-001/REPORT.md)
+[交付报告](../../vla_project/outputs/VLA-DEMO-001/DEMO-V1-FINAL-REFINEMENT-001/REPORT.md)
 
 ## DEMO-V1-VISUAL-CONSISTENCY-001 · 2026-12-06
 
-DEVELOPMENT_VERIFIED，PENDING_USER_ACCEPTANCE。七场景视觉及三项 Mock 回归完成，下一步按操作指南进行用户验收。
+统一四种 OBJ 身份，RGB 与 Detection 使用同时间戳，复测 EXP-001/002/003，保留原稳定版和优化版。
 
-[本轮报告、证据和暂停点](../vla_project/outputs/VLA-DEMO-001/DEMO-V1-VISUAL-CONSISTENCY-001/REPORT.md)
+[本轮报告、证据和暂停点](../../vla_project/outputs/VLA-DEMO-001/DEMO-V1-VISUAL-CONSISTENCY-001/REPORT.md)
 
 ---
 
 ## DEMO-V1-EXTENSION-001 / FAST-TRACK · 2026-12-06
 
-EXT-001.1–EXT-001.10 最低功能开发验收通过，EXT-001.11 已归档。当前暂停在 EXT-001.12，由用户亲自操作三个实验并录制视频。V2 实机开发继续暂缓，GPU_PAUSED_BY_USER。
+按 2026-12-06 用户决定恢复 Demo 1，独立扩展 EXP-001 视觉抓放、EXP-002 自动分类、EXP-003 避障。Demo V2 实机开发暂缓。原 DEMO-V1-STABILITY-001 及历史实验档案继续保留。本轮为 SYNTHETIC_RENDERED_RGB / MOCK_KINEMATIC_EXECUTION。
 
-[本轮报告与暂停点](../vla_project/outputs/VLA-DEMO-001/DEMO-V1-EXTENSION-001/REPORT.md)
+[本轮报告与暂停点](../../vla_project/outputs/VLA-DEMO-001/DEMO-V1-EXTENSION-001/REPORT.md)
 
 ---
 
@@ -102,7 +80,7 @@ D01-REV-002 改用直径 20 mm、高 50 mm 的红蓝圆柱体，各一、初始�
 
 本轮仅离线收尾和只读检查。停止开发，等待用户明确恢复指令。禁止自动进入 R.16、001.2 或 PHASE-03。以下原有球体、100 mm、Effort 提议与早期状态均为历史记录。
 
-[现行设计](../vla_project/demo/DECISIONS.md) · [恢复点](../vla_project/demo/NEXT_TASK.md)
+[现行设计](../../vla_project/demo/DECISIONS.md) · [恢复点](../../vla_project/demo/NEXT_TASK.md)
 
 ---
 
@@ -112,7 +90,7 @@ D01-REV-002 改用直径 20 mm、高 50 mm 的红蓝圆柱体，各一、初始�
 
 本轮只做离线审查、计算和归档。未切换控制接口，未启动仿真，未执行 Effort/Velocity、V2、GPU、实机、安装、上传、官方源码修改或 Git commit/push。GPU_PAUSED_BY_USER。001.5-R.16–R.19 已制定但未授权、NOT_RUN。未进入 001.2 或 PHASE-03。
 
-[实验与设计](../vla_project/demo/EXPERIMENTS.md) · [暂停点](../vla_project/demo/NEXT_TASK.md)
+[实验与设计](../../vla_project/demo/EXPERIMENTS.md) · [暂停点](../../vla_project/demo/NEXT_TASK.md)
 
 ## PHASE-02-RECOVERY-004 · 2026-12-02
 
@@ -122,7 +100,7 @@ D01-REV-002 改用直径 20 mm、高 50 mm 的红蓝圆柱体，各一、初始�
 
 **BLOCKED：首次 10 mm 无支撑载荷转移。** 继续保持 GPU_PAUSED_BY_USER。V2、云端、实机、安装、上传、Git commit/push、修改官方源码或结构均未在本轮授权。未进入 001.2 与 PHASE-03。
 
-[实验与结果](../vla_project/demo/EXPERIMENTS.md) · [恢复点](../vla_project/demo/NEXT_TASK.md)
+[实验与结果](../../vla_project/demo/EXPERIMENTS.md) · [恢复点](../../vla_project/demo/NEXT_TASK.md)
 
 ## PHASE-02-RECOVERY-003 · 2026-12-02 当前状态
 
@@ -132,7 +110,7 @@ D01-REV-002 改用直径 20 mm、高 50 mm 的红蓝圆柱体，各一、初始�
 
 本轮仅本地隔离仿真，保留官方原始夹爪、运动链和碰撞几何。GPU_PAUSED_BY_USER。V2、云端、实机、安装、上传、Git commit/push、修改官方源码和更换控制路线均不在本轮授权内。
 
-[实验](../vla_project/demo/EXPERIMENTS.md) · [恢复点](../vla_project/demo/NEXT_TASK.md) · [SeededJTC](../vla_project/demo/physics/SEEDED_JTC.md)
+[实验](../../vla_project/demo/EXPERIMENTS.md) · [恢复点](../../vla_project/demo/NEXT_TASK.md) · [SeededJTC](../../vla_project/demo/physics/SEEDED_JTC.md)
 
 ## PHASE-02-RECOVERY-002 · 2026-12-02 当前状态
 
@@ -144,7 +122,7 @@ D01-REV-002 改用直径 20 mm、高 50 mm 的红蓝圆柱体，各一、初始�
 
 001.4.3-R 控制器接管与低幅轨迹通过，001.4.3-R.7 两种方案 A 整机静止通过。后续暂停于 **001.4.7 稳定双侧夹持未通过**。30 mm 左右位置原 0.4 s 开夹均触发速度差分保护并确认取消。按 100 Hz 控制更新与 1 ms 物理步间隔重新计时后，首次 15 mm 预接近在对齐阶段碰球。提高为 35 mm 后，左右两组都完成接近和闭合，J6 约 0.8→0.46 rad、11.686 仿真秒；保持窗口双侧接触均为 0 帧，球分别横移约 11.734 mm 和 11.768 mm，CONTACT_FAIL。24 mm 左位候选完成开夹与高位对齐，下降时固定侧 link5 意外接触球，取消已确认，未闭合。20 mm 候选和摩擦/质量波动试验 NOT_RUN，先解决接近及闭合几何再做下一组。001.5 分段抬升、100 mm、3 秒保持和释放 NOT_RUN。无有效实际抬升，正式验收计数 0。未进入 001.2 或 PHASE-03。
 
-[恢复点](../vla_project/demo/NEXT_TASK.md) · [故障与实验](../vla_project/demo/EXPERIMENTS.md)
+[恢复点](../../vla_project/demo/NEXT_TASK.md) · [故障与实验](../../vla_project/demo/EXPERIMENTS.md)
 
 ## PHASE-02-RECOVERY-001 · 当前状态
 
@@ -152,7 +130,7 @@ D01-REV-002 改用直径 20 mm、高 50 mm 的红蓝圆柱体，各一、初始�
 
 本轮仅本地 V1 仿真与项目自有代码。GPU_PAUSED_BY_USER 持续有效。保持 V2、云端、实机、安装、外传、Git commit/push 与官方源码、夹爪几何修改权限边界。
 
-[修订记录](../vla_project/demo/DECISIONS.md) · [试验证据](../vla_project/demo/EXPERIMENTS.md) · [恢复点](../vla_project/demo/NEXT_TASK.md)
+[修订记录](../../vla_project/demo/DECISIONS.md) · [试验证据](../../vla_project/demo/EXPERIMENTS.md) · [恢复点](../../vla_project/demo/NEXT_TASK.md)
 
 ## VLA-DEMO-001 / PHASE-02 · 2026-12-01 当前状态
 
@@ -160,7 +138,7 @@ PHASE-02 已执行并停在 **BLOCKED · 001.4.3 启动位置控制速率**。00
 
 本轮用户授权 001.1 → 001.4 → 001.5 的本地 V1 仿真和项目自有代码。保持 GPU_PAUSED_BY_USER，V2、云连接、实机、安装、外部上传、Git commit/push 及修改官方源码/夹爪碰撞几何均未获本轮授权。所有新试验为 DIAGNOSTIC_ONLY。历史 PHASE-01 与之前授权记录保留。
 
-[本地诊断与证据](../vla_project/demo/EXPERIMENTS.md) · [准确恢复点](../vla_project/demo/NEXT_TASK.md)
+[本地诊断与证据](../../vla_project/demo/EXPERIMENTS.md) · [准确恢复点](../../vla_project/demo/NEXT_TASK.md)
 
 ## VLA-DEMO-001 / PHASE-01 · 2026-12-01 当前状态
 
@@ -168,72 +146,136 @@ PROJECT-PAUSE-002 对本地 Demo V1 的开发暂停已解除。用户正式授�
 
 本轮禁止安装、启动仿真或控制、连接云端 GPU、修改官方源码、对外上传及 Git commit/push。历史暂停和授权条款见下文。
 
-[最终决策](../vla_project/demo/DECISIONS.md) · [实验与复用审计](../vla_project/demo/EXPERIMENTS.md) · [开发暂停点](../vla_project/demo/NEXT_TASK.md)
+[最终决策](../../vla_project/demo/DECISIONS.md) · [实验与复用审计](../../vla_project/demo/EXPERIMENTS.md) · [开发暂停点](../../vla_project/demo/NEXT_TASK.md)
 
 以下保留历史条款与记录。
 
-# 下一步学习任务
+# 学习进度
 
 ## 用途
 
-记录当前暂停点、待执行操作、预期输出和验收条件。
+记录学习阶段、经核实的完成情况和当前暂停点。
 
 ## 记录模板
 
+- 学习阶段
+- 主题与目标
+- 完成情况
 - 当前暂停点
-- 任务目标
-- 操作步骤与命令
-- 预期结果
-- 验收标准
 - 状态
-- 关联记录
+- 验证依据
+- 更新日期
 
-## MIG-013 正式课程续接
+## MIG-001 WSL2 与 Ubuntu 历史档案
 
-- **HUM-028.8.2.4.3 已验证**。当前学习软件包为 `roarm_driver`。三条命令均成功，见 [实验记录](EXPERIMENTS.md#hum-0288243-安装路径和可执行脚本验证)。
-- **HUM-028.8.2.5.1 已验证**。已读取 RD-005，文件为 0 字节。
-- **HUM-028.8.2.5.2 已完成**。已登记 RD-005 与包初始化理论。
-- **HUM-028.8.2.5.3 已验证**。Python 可发现 roarm_driver。
-- **HUM-028.8.2.5.4 已验证**。已归档路径关系的理论分析，具体环境钩子仍未追踪。Python 软件包基础课程结束。
-- **HUM-028.8.2.6.1 已验证**。已完整读取 RD-006 并建立声明索引。
-- **HUM-028.8.2.6.2 已完成**。已归档 RD-006 理论、索引及静态风险。
-- **HUM-028.8.2.7.1 已验证**。已核对依赖的顶层规格。
-- **HUM-028.8.2.7.2 已完成**。已归档七条导入语句的理论。
-- **HUM-028.8.2.7.3 已验证**。六组实验的命令与输出均已归档。
-- **HUM-028.8.2.7.4 已完成**。SDK 文件索引与术语已归档。
-- **HUM-028.8.2.7.5 已验证**。SDK 入口源码及依赖已静态检查。
-- **HUM-028.8.2.7.6 已完成**。SDK 入口理论已归档。
-- **HUM-028.8.2.7.7 已验证**。已归档完整源码、索引及三条控制链的静态证据。
-- **HUM-028.8.2.7.8 已完成**。SDK 静态结论已归档，运行与硬件验证待完成。
-- **VLA-001 已完成**。项目档案已创建。
-- 正式暂停点 **VLA-002**，状态为**待完成**，详见 [项目下一步](../vla_project/NEXT_TASK.md)。
+来源为用户此前的 ChatGPT 学习记录，时间范围为 2026 年 11 月 28 日及此前。本次 Codex 仅迁移档案，未重新执行历史操作。“已验证（历史）”表示用户提供的历史记录中已有对应结果。
 
-| 待完成编号 | 延期内容，项目期间按需学习 |
+### 系统环境
+
+| 项目 | 历史记录 |
 | --- | --- |
-| HUM-028.8.2.7 | 分析 import |
-| HUM-028.8.2.8 | 分析类 |
-| HUM-028.8.2.9 | 分析 ROS2 接口 |
-| HUM-028.8.2.10 | 分析程序执行流程 |
+| 宿主系统 | Windows |
+| WSL | 版本 3.0.5，两个 Ubuntu 发行版均运行于 WSL2 |
+| 内存 | 16 GB |
+| GPU | NVIDIA GeForce RTX 3050 Ti Laptop GPU，4 GB 显存 |
+| F 盘 | 独立的约 1 TB NVMe SSD |
+| Ubuntu 22.04 LTS | 已安装，目录 `F:\WSL\Ubuntu-22.04`，用户名 `robotuser` |
+| Ubuntu 24.04 LTS | 已安装，目录 `F:\WSL\Ubuntu-24.04`，用户名 `robotuser` |
 
-运行真实驱动前须完成源码学习并获得明确授权与安全确认。另有待办为 ROARM_MODEL 的 bashrc 持久化及 WSL 完整备份，见相应历史批次。
+- **已验证（历史）**：Ubuntu 22.04 安装成功，F 盘的虚拟磁盘有历史检查结果。Ubuntu 24.04 在下载中断后也安装成功。
+- 当前 ROS2 学习环境为 Ubuntu 22.04 + ROS2 Humble。Ubuntu 24.04 保留为独立学习环境，ROS2 Jazzy 安装状态为**未验证**。
+- **未验证**：历史上执行过设置 Ubuntu 22.04 为默认发行版的操作，最终状态待核实。
 
-## VLA-15D · 2026-11-30
+## MIG-002 Linux、Git 与 GitHub 历史档案
 
-VLA-DEV-002 已归档，当前暂停在 VLA-DEV-003 开始前。见 [VLA 项目下一步](../vla_project/NEXT_TASK.md#当前暂停点--vla-dev-003-开始前)。
+来源为用户此前的 ChatGPT 历史学习记录及补充知识整理。命令与结果按现有历史资料归档，本次迁移未重新执行历史配置或实验。
 
-VLA-DEV-003.7 本地准备完成后暂停，待真实权重和云端实例的单独授权。见 [项目下一步](../vla_project/NEXT_TASK.md)。
+用户从 Windows 环境开始零基础学习 Linux。两个独立的 WSL2 Ubuntu 环境见本文件 MIG-001，当前 ROS2 机械臂项目使用 Ubuntu 22.04。
 
-VLA-DEV-003.8 停在固定完整权重下载的独立授权前。003.9 等用户私有终端准备授权缓存，004.1 等实例报价和租用授权。005 静态准备完成，实机验收以到货和独立授权为前提。见 [项目下一步](../vla_project/NEXT_TASK.md)。
+| 环境 | Git 版本 | 可执行文件 | 历史文件大小 | 默认初始化分支 | 用户级身份配置 |
+| --- | --- | --- | --- | --- | --- |
+| Ubuntu 24.04 LTS | 2.43.0 | `/usr/bin/git` | 约 3.9 MB | `main` | 用户名及邮箱已配置 |
+| Ubuntu 22.04 LTS | 2.34.1 | `/usr/bin/git` | 待补充 | `main` | 用户名及邮箱已配置 |
 
-DAY-01 最新状态为 003.8 固定权重已验证、006 综合 40/40。下一实验 003.9 等门控批准。之后 004.1 AutoDL 实时报价和授权；005 等到货及实机权限。
+两套 Git 安装和用户级配置相互独立。按隐私要求省略身份配置值。
 
-第二阶段本地结束点 VLA-DEV-007。MAN-003 获批后执行 003.9；到货第一项为 VLA-DEV-005 开箱固定和只读枚举；AutoDL 授权后从 004.2 继续。详见 [项目待办](../vla_project/NEXT_TASK.md)。
+- Git/GitHub Lesson 1、Lesson 2 的历史状态为**已完成**。
+- Git/GitHub Lesson 3 的网页操作部分**待完成**。GH-004 原课程操作的独立验收见 [实验记录](EXPERIMENTS.md)。
 
-## VLA-DEV-003.9 · 审核通过后恢复（2026-11-30）
+## ROS2 与工具环境历史补记
 
-MAN-003 已完成，VLA-DEV-003.9 已验证。下一项云端实验为 VLA-DEV-004.1（实例和费用范围确认，AutoDL 租用暂缓）；获独立授权后，实际 CUDA 验证从 VLA-DEV-004.2 开始。到货线继续 VLA-DEV-005，学习线从 VLA-L01-EXP03.1 恢复。当前无需人工操作。
+- MIG-003 的安装背景沿用 MIG-001 已登记的 Ubuntu 22.04 LTS + ROS2 Humble；Ubuntu 24.04 LTS 的 Jazzy 状态见原记录。安装证据缺口见 [MIG-003](EXPERIMENTS.md#mig-003)。
+- MIG-004 的公开仓库和克隆历史见 [MIG-002 历史课程操作](EXPERIMENTS.md#历史课程操作)。脱敏项目路径为 `~/roarm_ws`，项目分支见 [CP-001](CHECKPOINTS.md#cp-001)。
+- MIG-013 当前学习包与正式暂停点见 [下一步学习任务](NEXT_TASK.md)。
+- MIG-015 长期目标为学习 Linux、Git 和 GitHub、Python、C++、ROS2、MoveIt2、Gazebo、机械臂运动学与控制、机器视觉、LeRobot 和 VLA，实现完整的机械臂自主抓取项目。
 
-VLA-L01 学习中。VLA-L01-EXP02.1–EXP02.6 由用户在独立 Ubuntu 终端验证通过。VLA-L01-EXP03.1 暂停，尚未读取 app/__init__.py。VLA-L01-EXP03.2 尚未读取 app/__main__.py。课后测试及交互实验待确认。
+### MIG-014 历史 Codex 状态快照
+
+来源 C 的可恢复字段为 Codex v0.172.0、工作目录 `~/roarm_ws`、Local background server、GPT-6.2-Sol (reasoning low)、provider openai、Workspace (Ask for approval)、AGENTS.md、Default collaboration mode。适用时间限于历史快照，当前环境未复验。
+
+### AI-001.8.2.1 历史学习进度补录
+
+- MIG-003 至 MIG-006 恢复了 Humble 安装与验证、官方仓库和依赖配置、14 包历史编译及 RViz 模型验收。数据库运行时和模型环境变量持久化仍待验证或完成。
+- MIG-007 至 MIG-011 恢复了节点、话题、静态和动态 TF、六关节、手动消息发布的历史观测，见 [批次记录](EXPERIMENTS.md#批次记录)。
+- MIG-013 历史已学习 package.xml、setup.py、setup.cfg。正式暂停点和待验证命令见 [下一步](NEXT_TASK.md)。
+
+## HUM-028.8.2.4.3 安装验证进度
+
+已验证 `roarm_driver` 的安装前缀和生成的可执行脚本。下一课 HUM-028.8.2.5 待完成。详见 [实验记录](EXPERIMENTS.md#hum-0288243-安装路径和可执行脚本验证)。
+
+## HUM-028.8.2.5.1 读取 RD-005 已验证
+
+`__init__.py` 为 0 字节空文件。下一暂停点为 **HUM-028.8.2.5.2**，等待 ChatGPT 讲解。
+
+## HUM-028.8.2.5.3 软件包发现进度
+
+HUM-028.8.2.5.2 已完成理论学习。RD-005 是空的 `__init__.py`，常规包可以使用它标记包目录。导入常规包时会执行包初始化文件，空文件没有自定义初始化语句。脚本用于执行任务，库供其他代码复用。包发现、包初始化及实际驱动模块执行分别是不同阶段。
+
+本次发现实验已验证，暂停等待 ChatGPT 分析实测结果。HUM-028.8.2.6 待完成。
+
+## HUM-028.8.2.5.4 路径验证进度
+
+已验证 build 包目录为指向源码的符号链接，同时确认了 build 与 install 两个包路径在 Python 搜索路径中的顺序。当前暂停等待 ChatGPT 分析，HUM-028.8.2.6 待完成。
+
+## HUM-028.8.2.6.1 读取 RD-006 的学习进度
+
+HUM-028.8.2.5.4 理论分析已归档。`find_spec()` 报告从 `build/roarm_driver` 发现的路径，`readlink -f` 解析目录符号链接后落到 `src/` 中的 RD-005。`sys.path` 中 build 路径排在该包安装的 site-packages 之前，与 `PYTHONPATH` 中的相对顺序及既有 `--symlink-install` 构建记录一致。具体注入路径的环境钩子仍未追踪。Python 软件包基础课程至此结束。
+
+RD-006 源码已完整读取并建立声明索引。当前暂停在 **HUM-028.8.2.6.2**。
+
+## HUM-028.8.2.7.1 依赖检查进度
+
+HUM-028.8.2.6.2 已完成。归档了 RD-006 结构、声明索引及静态风险。依赖查找已验证，暂停等待理论分析。具体驱动运行未验证。
+
+## HUM-028.8.2.7.3 学习进度
+
+HUM-028.8.2.7.2 已完成，七条 import 的理论已登记。HUM-028.8.2.7.3 六组实验已验证。暂停在 **HUM-028.8.2.7.4**，等待 ChatGPT 分析。
+
+## HUM-028.8.2.7.5 学习进度
+
+HUM-028.8.2.7.4 理论已归档。SDK-001、SDK-005 的完整静态读取及索引已验证。当前暂停在 **HUM-028.8.2.7.6**。
+
+## Fast Track 快速学习模式
+
+合并相关实验并集中更新档案。基础 Linux 命令和 Python 语法融入实际任务。优先分析核心源码、数据流、控制流程及实际功能。沿用既有实验编号、知识点编号、学习档案、Git 安全规则及硬件安全规则。保持验证标准，静态分析和运行验证分别记录，已验证实验复用既有结果。
+
+HUM-028.8.2.7.6 理论已归档。HUM-028.8.2.7.7 静态综合实验已验证。当前暂停在 **HUM-028.8.2.7.8**。
+
+## VLA-001 项目启动
+
+HUM-028.8.2.7.8 已归档。未完成基础课程延期或按需学习，原编号及待完成状态保留。当前暂停在 VLA-002，见[项目总览](../../vla_project/README.md)。
+
+## GH-008.6 与 GH-008.7
+
+GitHub CLI 只读接入已验证，长期规则已登记。实战项目回到 VLA-003 独立 LeRobot 环境搭建。
+
+## GH-008 结项
+
+GitHub CLI 接入验证与安全规则归档完成。继续 Fast Track 项目开发，见 [VLA 项目暂停点](../../vla_project/NEXT_TASK.md)。
+
+## VLA-15D · DAY-01 恢复
+
+MAN-001、002、004、006 中的用户操作已归档。MAN-003 申请已递交、门控 403，MAN-005 下载授权已明确。AUTO 本地综合 40/40；AUTH 云端和实机仍待独立授权；MANUAL 观察门控状态及到货后接线；STUDY 物理盘/虚拟盘、文件哈希与模型严格加载差异。详见 [项目进度](../../vla_project/PROGRESS.md)。
 
 ## VLA-L01 · Fast Track 学习归档（2026-11-30）
 
@@ -244,7 +286,7 @@ VLA-L01 学习中。VLA-L01-EXP02.1–EXP02.6 由用户在独立 Ubuntu 终端�
 
 ## VLA-DEV-004.2 · Vast.ai 停机准备（2026-11-30）
 
-下一工程步骤 VLA-DEV-004.2.1，用户核对最新账单和已用时长，确认原实例启动与 A 运行包传输范围后再恢复 SSH。CUDA 环境为 004.2.2，模型与 Tokenizer 为 004.2.3。VLA-L01.17.6 暂停，005 待到货。
+VLA-DEV-004.1 按用户云端操作报告已验证。004.2 已完成停机期间的本地清单、命令核对和离线归档恢复。付费启动与授权传输待确认。VLA-L01.17.6 理论暂停，VLA-DEV-005 实机待执行。
 
 ## VLA-DEV-004.2.1 · 正式实验门控（2026-11-30）
 
@@ -252,17 +294,9 @@ VLA-L01 学习中。VLA-L01-EXP02.1–EXP02.6 由用户在独立 Ubuntu 终端�
 ## SSH-006–008 · 00000000 与正式 GPU 暂停点
 
 
-## VLA-DEV-004.2.1 · 新预算预检结果（2026-11-30）
-
-新累计上限为 6 h、GPU $10、总额 $15，限继续 00000000。CODEX_VERIFIED：Windows BatchMode SSH 在线，远端 A 24741 B 与哈希匹配，退出 0（4.05 秒）。PowerShell 仅查配置文件与该项目备份文件名，退出 0，配置存在、匹配备份 0。A/D 本地哈希与 A 的 SSH-007 回传对照通过。证据见 vla_project/outputs/VLA-DEV-004.2/budget-preflight/004.2.1.txt。缺少累计时长、费率与最新账单，部署 BLOCKED。已请求用户核实，并在不能立即核账时先停机保留。当前 Inactive 未确认。
-
 ## VLA-DEV-004.2 · FAST 实际验收（2026-11-30）
 
 按用户当轮指示跳过等待控制台数据，复用在线 00000000；6 h/$10/$15 上限未调整，实际账单未核实。FAST-001：A 解包、B 干净固定 worktree、D 校验及恢复、独立 Python 3.10.12 venv、68 B 持久化标记完成。FAST-002：固定依赖安装、pip check、CUDA 实算 14、同步后 BF16 矩阵全部 16、FFmpeg/libsvtav1、π0 导入和离线 Tokenizer 已通过。FAST-003：Windows SCP 实测约 0.368 MB/s，按采样估计尚需约 10.55 h，超过累计 6 h 上限。已停止对应 Windows SCP，保留 82378752 B 部分文件。FAST-004 未执行。FAST-005 环境证据和依赖锁回传、SHA256 校验与恢复通过，已请用户控制台 Stop 并保留磁盘，Inactive 待确认。证据见 outputs/VLA-DEV-004.2/fast-20261130/。
-
-## VLA-DEV-004.2.3 · FAST-003B
-
-已登记仅对实例 00000000 的固定 π0 匿名下载授权。旧 SCP 部分文件保留。本地匿名 HEAD 退出 0，302、固定 revision、大小和 LFS SHA256 一致。云端测速与下载暂待启动前控制台状态和剩余窗口确认。证据见 vla_project/outputs/VLA-DEV-004.2/fast-003b/public-head.txt。roarm-sdk 在云端 π0 extra 缺失，按需安装待处理。VLA-DEV-009 外部遥操作与人工接管 DEFERRED。VLA-L01.17.6 暂停。
 
 ## VLA-DEV-004.2.3 · FAST-003B/004 实际验收
 
@@ -270,46 +304,36 @@ VLA-L01 学习中。VLA-L01-EXP02.1–EXP02.6 由用户在独立 Ubuntu 终端�
 
 ## DAY-01 收尾 · CLOSE-001–006
 
-从 [DAY-02](../vla_project/daily_logs/2026-12-01.md) P0 本地接口审核恢复。FAST-005 停机状态、费用待核。VLA-L01.17.6 理论暂停。
+DAY-01 实验完成收尾，真实 CUDA 推理与 PERF-001–003 已归档，详见 [项目结果](../../vla_project/RESULTS.md)。
 
-## VLA-DEV-010 · 迁移系统暂停点（2026-12-01）
+## VLA DAY-02 CONTINUE / DAY-03
 
-本地迁移入口、分层资源清单、备份方法与 010.7–010.12 登记见 [迁移手册](../vla_project/migration/README.md)。本地校验固定源码、公开 π0 权重、Tokenizer 文件与功能、MOCK TCP 回环。下一步 010.7，等待独立授权后在目标机校验驱动、显存、资源路径和磁盘。CUDA、BF16、strict 加载及真实推理保留 PENDING_GPU_VERIFICATION。VLA-DEV-009 DEFERRED，VLA-L01.17.6 暂停。
-
-## DAY-02 · VLA 主线（2026-12-01）
-
-SSH-008.5 持久化与轻量 CUDA 已验，持续报告 GPU 100% 的原因待核对。DAY-02.03 合成 raw 协议和 DAY-02.05 MOCK 安全链路通过本地确认。真实通信暂停于 .04 白名单部署之前，待授权窗口和 GPU 状态确认。见 [DAY-02](../vla_project/daily_logs/2026-12-01.md#day-02-实际执行与暂停点) 和 [文件结构](FILE_STRUCTURE.md)。VLA-DEV-010 暂停于 010.7 前。
-
-## DAY-02 CONTINUE / DAY-03 实际暂停点
-
-真实 π0 回环通信验收与 DAY-03 离线准备完成。下一实证步骤停在设备到货与真实标定、采集之前。见 VLA 项目 DAY-03 日报。VLA-DEV-009 DEFERRED、VLA-DEV-010 停在 010.7 前、VLA-L01.17.6 继续暂停。
+已验证五轮真实云端 π0 RAW_SYNTHETIC_ACTION 与异常通信用例。DAY-03 六维、十二维、数据与绑定预检以及三类 MOCK 已完成。真实任务等硬件、校准和数据。最新 GPU 授权记录见 PERMISSIONS.md。
 
 
 ## CLOUD-PAUSE-001 · 用户主动暂停 GPU
 
-现行状态为 GPU_PAUSED_BY_USER。Vast.ai 00000000 的连续 GPU 运行授权已暂停，DAY-02 CONTINUE 及此前授权原文保留为历史。只有用户明确恢复授权后，才可连接并开展云端计算或推理。实例启动由用户按恢复安排确认。
+DAY-02.04.1–.9 与 DAY-03.01–.08 离线部分已归档。五轮推理、显存、延迟和异常通信证据位于 vla_project/outputs/DAY-02/04-raw-cloud/，DAY-03 证据位于 vla_project/outputs/DAY-03/。两份 SHA256SUMS 共 34 项复核通过。既有日志确认 π0 探针已退出（预期 SIGTERM，143）、SSH 隧道已关闭、证据已回传。GPU 初始 100% 利用率的根因仍未知。
 
 控制台状态为 PENDING_USER_STOP。用户亲自在 Vast 控制台对 00000000 执行 Stop，保留磁盘并确认 Inactive。
 
 VLA 主线暂停于 DAY-03 离线准备之后、首次真实设备识别、标定及采集之前。VLA-DEV-009 为 DEFERRED，VLA-DEV-010 暂停于 010.7 之前，VLA-L01 暂停于 17.6。Gazebo SW-001.6 安装由用户报告成功，SW-001.7 启动与物理仿真待验证。
 
-保留现有 π0 权重、Tokenizer、固定 Waveshare 源码、CUDA Python venv 及持久化标记。恢复时先取得用户明确授权，确认 00000000 的控制台状态和保留磁盘，再按授权启动。随后通过原 SSH 别名核对持久化标记、资源版本及 GPU 状态，按需复用现有资源，仅对异常文件重新校验。
+## GZ-FAST-002–007 · 2026-12-01
 
-## GZ-FAST 精确暂停点
+002–004 的模型、控制器与六关节物理运动通过。005 的 MoveGroup 规划执行和 RViz 连接通过。006 的 320×240 RGB8、15 仿真帧/秒通过，物理积木未保持夹持。007 工程和证据已归档。
 
-GZ-FAST-007 已归档。下次从 GZ-FAST-006 的夹持面接触与保持力诊断继续，在抬升保持通过前暂停搬运和放置。RViz 手动按钮与笛卡尔交互 IK 仍待独立验证。云端 GPU_PAUSED_BY_USER 保持有效。
+## GZ-FAST-008
 
-## GZ-FAST-008 精确暂停点
+接触诊断及本地视觉采集通过。8 个可比较夹持参数条件无一达到抬升门槛。尚未执行搬运、放置和十轮重复。
 
-暂停于稳定双侧夹持成立之前。后续先核对 J6 限幅柔顺闭合以及持续接触，再走抬升保持、搬运、放置和独立十轮复验。OpenCV 与 SIMULATION_DATA 预录制已验收。GPU_PAUSED_BY_USER 保持有效。
+## GZ-FAST-009
 
-## GZ-FAST-009 精确暂停点
+J6 定时位置控制与双侧预夹持通过，抬升保持未通过。被动力矩路线仍封锁。B 线动作、五轮 MOCK、原生 v2.1 双 episode 与回放均通过。
 
-A 线停在合规位置路线的抬升保持，以及被动路线的约束初始化修复。B 线已完成本地闭环、原生导出和回放。保留 VLA 主线与 GPU_PAUSED_BY_USER。
+## VLA-DEV-011
 
-## VLA-DEV-011 精确暂停点
-
-路线 C 停在本地 Gazebo/通信验证完成、真实设备首次接入前。VLA-DEV-009 外部控制器仍 DEFERRED，010 停于 010.7 前，Gazebo 物理抓取 DEFERRED。GPU_PAUSED_BY_USER 保持有效。
+路线 C 共用接口、固定 π0 CPU 预处理、真实本地 TCP 与 Gazebo 取消验收完成。真实绑定与硬件分别等待真实数据及设备。
 
 ## VLA-DEMO-001 · DEMO-D00
 
@@ -327,10 +351,6 @@ A 线停在合规位置路线的抬升保持，以及被动路线的约束初始
 
 恢复须等待用户明确要求继续。先进行 DEMO-D01 技术讨论，用户确认具体方案后再开发。保留先 V1、后 V2 的顺序。两版最终演示均由用户本人操作软件、输入自然语言指令并录屏。
 
-## OFFICIAL-FIRST-001 · 2026-12-02 · 当前暂停点
-
-OFFICIAL-001 至 OFFICIAL-006 已完成。MTC 规划、控制器执行、Planning Scene 更新与 Action 最终结果可分别核对。官方原版已在 mock 模式获得一次 SUCCEEDED / SUCCESS (1)。Gazebo 接触摩擦和实体机械臂未验收。已停止自动运行，OFFICIAL-007 等待用户[独立验收](../vla_project/outputs/VLA-DEMO-001/OFFICIAL-FIRST-001/REPRODUCE.md)。[实验报告](../vla_project/outputs/VLA-DEMO-001/OFFICIAL-FIRST-001/REPORT.md)保留首轮超时、第二轮成功及全部证据。
-
 
 ## OFFICIAL-007-CLOSE · 2026-12-02 · 用户独立验收
 
@@ -338,21 +358,21 @@ OFFICIAL-001 至 OFFICIAL-006 已完成。MTC 规划、控制器执行、Plannin
 
 项目状态为 PAUSED_BY_USER，GPU 状态为 GPU_PAUSED_BY_USER。OFFICIAL-008 = CANDIDATE / NOT_RUN，是收到明确恢复指令后的候选恢复点。
 
-[验收与复用基线](../vla_project/outputs/VLA-DEMO-001/OFFICIAL-FIRST-001/REPORT.md#official-007-close--2026-12-02--用户独立验收) · [OFFICIAL-008 候选计划](../vla_project/outputs/VLA-DEMO-001/OFFICIAL-FIRST-001/OFFICIAL-007-CLOSE/OFFICIAL-008-PLAN.md)。此前暂停点仍作为历史记录。
+[验收与复用基线](../../vla_project/outputs/VLA-DEMO-001/OFFICIAL-FIRST-001/REPORT.md#official-007-close--2026-12-02--%E7%94%A8%E6%88%B7%E7%8B%AC%E7%AB%8B%E9%AA%8C%E6%94%B6) · [OFFICIAL-008 候选计划](../../vla_project/outputs/VLA-DEMO-001/OFFICIAL-FIRST-001/OFFICIAL-007-CLOSE/OFFICIAL-008-PLAN.md)。此前暂停点仍作为历史记录。
 
 
 ## OFFICIAL-008 · 2026-12-02 · 官方 mock 桌面抓放
 
 OFFICIAL-008.1–.6 完成。台面 Z=0.15 m，圆柱初始底面 Z=0.15 m，释放后底面 Z=0.1501001573 m。首次完整执行为 SUCCEEDED / SUCCESS (1)，圆柱仍在绿色台面有效范围内。
 OFFICIAL-008.7 的独立验收说明已备，等待用户操作。自动运行停止，GPU_PAUSED_BY_USER。OFFICIAL-007 仍为 PASS / USER_VERIFIED。
-[运行及故障证据](../vla_project/outputs/VLA-DEMO-001/OFFICIAL-008/REPORT.md) · [独立验收](../vla_project/outputs/VLA-DEMO-001/OFFICIAL-008/REPRODUCE.md)。
+[运行及故障证据](../../vla_project/outputs/VLA-DEMO-001/OFFICIAL-008/REPORT.md) · [独立验收](../../vla_project/outputs/VLA-DEMO-001/OFFICIAL-008/REPRODUCE.md)。
 
 
 ## OFFICIAL-008-CLOSE · 2026-12-02 · 独立验收收尾
 
 OFFICIAL-008 = COMPLETED，OFFICIAL-008.7 = PASS / USER_VERIFIED。用户确认 #2、#3、#6、#7、#8、#9 执行成功。已报告执行成功率 6/6，覆盖率 6/10。#1 仅为 RViz 预览疑似侵入，#4、#5、#10 未验证。
 
-[全部解、Cost、用户观察与冻结基线](../vla_project/outputs/VLA-DEMO-001/OFFICIAL-008-CLOSE/USER-ACCEPTANCE.md) · [OFFICIAL-009 候选计划](../vla_project/outputs/VLA-DEMO-001/OFFICIAL-008-CLOSE/OFFICIAL-009-PLAN.md)。
+[全部解、Cost、用户观察与冻结基线](../../vla_project/outputs/VLA-DEMO-001/OFFICIAL-008-CLOSE/USER-ACCEPTANCE.md) · [OFFICIAL-009 候选计划](../../vla_project/outputs/VLA-DEMO-001/OFFICIAL-008-CLOSE/OFFICIAL-009-PLAN.md)。
 
 PAUSED_BY_USER，GPU_PAUSED_BY_USER。OFFICIAL-009 = CANDIDATE / NOT_RUN，等待用户明确授权后从 OFFICIAL-009.1 恢复。
 
@@ -362,7 +382,7 @@ PAUSED_BY_USER，GPU_PAUSED_BY_USER。OFFICIAL-009 = CANDIDATE / NOT_RUN，等�
 OFFICIAL-009-A 为圆柱体主线，沿用 OFFICIAL-009.1–.7。新增 OFFICIAL-009-B.1–.7
 球体对照候选，先完成 A 再执行 B，建议正式对照每组 5 次独立尝试并纳入失败样本。
 OFFICIAL-008 冻结基线和历史 Gazebo 球体物理夹持失败记录保留。
-[对照计划与源码核对](../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009-AB-PLAN/PLAN.md)。
+[对照计划与源码核对](../../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009-AB-PLAN/PLAN.md)。
 
 仅归档计划，OFFICIAL-009 = CANDIDATE / NOT_RUN。PAUSED_BY_USER，
 GPU_PAUSED_BY_USER。等待明确授权后从 OFFICIAL-009.1 恢复。
@@ -373,7 +393,7 @@ GPU_PAUSED_BY_USER。等待明确授权后从 OFFICIAL-009.1 恢复。
 OFFICIAL-009.1–.6 完成。Mock 首次开发验收及三次独立复验均成功。30 mm 抬升、
 放置后沿 world +Z 撤离和任务 Action 均获验证。最小非接触采样净空为 3.547 mm。
 离散碰撞检查有分辨率限制，历史 #1 仍为疑似侵入，实际轨迹缺失。
-[实验记录](../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009-A/REPORT.md) · [OFFICIAL-009.7 独立验收](../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009-A/REPRODUCE.md)。
+[实验记录](../../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009-A/REPORT.md) · [OFFICIAL-009.7 独立验收](../../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009-A/REPRODUCE.md)。
 
 已停止自动开发，等待用户独立验收。OFFICIAL-009-B.1–.7 保持 NOT_RUN，
 GPU_PAUSED_BY_USER。OFFICIAL-008 基线和历史证据继续保留。
@@ -384,7 +404,7 @@ GPU_PAUSED_BY_USER。OFFICIAL-008 基线和历史证据继续保留。
 OFFICIAL-009.1–.6 为 COMPLETED，四轮开发验证保留。OFFICIAL-009.7 为
 WAITING_USER_VERIFICATION，尚未独立运行。采用单窗口 RViz 基础版，保留
 Motion Planning 与 Motion Planning Tasks。双终端命令、记录器、FK 与关停日志见
-[用户教程](../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009.7-PREP/USER-VERIFICATION.md)。新增 [OFFICIAL-009-ERR-XY-001](../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009.7-PREP/OFFICIAL-009-ERR-XY-001.md)，四轮已报告放置
+[用户教程](../../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009.7-PREP/USER-VERIFICATION.md)。新增 [OFFICIAL-009-ERR-XY-001](../../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009.7-PREP/OFFICIAL-009-ERR-XY-001.md)，四轮已报告放置
 XY 误差均值 26.7745 mm，尚未解决。GPU_PAUSED_BY_USER，OFFICIAL-009-B.1–.7 NOT_RUN。
 
 
@@ -393,7 +413,7 @@ XY 误差均值 26.7745 mm，尚未解决。GPU_PAUSED_BY_USER，OFFICIAL-009-B.
 用户现场确认 .7.1 基础版 RViz 双面板、单 MoveGroup 与三个 active 控制器。
 .7.2 因用户终端缺少 rg 提前退出，原 observe.jsonl 已有完整关节反馈，未运行抓取。
 冻结入口保留。追加入口使用 GNU grep，并区分匹配、无匹配与工具或文件错误。
-[新验收流程](../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009.7-RECOVERY-001/USER-VERIFICATION.md)必须使用新证据目录，原用户首次失败记录保留。
+[新验收流程](../../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009.7-RECOVERY-001/USER-VERIFICATION.md)必须使用新证据目录，原用户首次失败记录保留。
 
 OFFICIAL-009.1–.6 COMPLETED，OFFICIAL-009.7 WAITING_USER_VERIFICATION，
 OFFICIAL-009-B NOT_RUN，GPU_PAUSED_BY_USER。等待用户亲自重试。
@@ -404,7 +424,7 @@ OFFICIAL-009-B NOT_RUN，GPU_PAUSED_BY_USER。等待用户亲自重试。
 本机 Mock 在同一 RViz 增加五按钮。具有独立管理器、原安全筛选和单 MoveGroup。
 已验证真实 GUI 开始与停止，以及三轮服务驱动的抓放与重置。用户最新 OFFICIAL-009.7
 原始程序证据通过离线复算，完整抓放视觉确认未明确反馈，历史状态不代签。
-[开发与测试报告](../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009-UI-001/REPORT.md) · [用户独立验收](../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009-UI-001/USER-GUIDE.md)。
+[开发与测试报告](../../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009-UI-001/REPORT.md) · [用户独立验收](../../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009-UI-001/USER-GUIDE.md)。
 
 恢复点 OFFICIAL-009-UI-001.8，自动运行已停止，等待用户亲自操作。
 OFFICIAL-009.1–.6 保持 COMPLETED，OFFICIAL-009-B NOT_RUN，GPU_PAUSED_BY_USER。
@@ -412,46 +432,46 @@ OFFICIAL-009.1–.6 保持 COMPLETED，OFFICIAL-009-B NOT_RUN，GPU_PAUSED_BY_US
 
 ## DAY-CLOSE-20261203 · 收尾与暂停
 
-OFFICIAL-007、008 已完成且经用户验收。OFFICIAL-009.1–.6 和 UI-001.1–.7 已完成。OFFICIAL-009.7 程序验收通过，完整抓放视觉确认待明确反馈。
+OFFICIAL-007、008 已完成且经用户验收。OFFICIAL-009.1–.6 和 UI-001.1–.7 已完成。OFFICIAL-009.7 程序验收通过，完整抓放视觉确认待明确反馈。 HUM-029 系列仅登记已讲解理论，未完成实操待验证。
 
-PAUSED_BY_USER / GPU_PAUSED_BY_USER。恢复点 OFFICIAL-009-UI-001.8，WAITING_USER_VERIFICATION。OFFICIAL-009-B NOT_RUN，XY 专项仍 OPEN。[收尾记录](../vla_project/outputs/VLA-DEMO-001/DAY-CLOSE-20261203/USER-RESUME.md)。
+PAUSED_BY_USER / GPU_PAUSED_BY_USER。恢复点 OFFICIAL-009-UI-001.8，WAITING_USER_VERIFICATION。OFFICIAL-009-B NOT_RUN，XY 专项仍 OPEN。[收尾记录](../../vla_project/outputs/VLA-DEMO-001/DAY-CLOSE-20261203/PROGRESS.md)。
 
 ## OFFICIAL-009-UI-001.8-CLOSE · 2026-12-03
 
 用户反馈原文“我已经操作完了，非常完美。”已归档。最新独立运行 `official009-ui-run-RsD3qV` 核实 Plan Task → Check Safety → Start Task 及一轮成功抓放。第二轮、执行中 Stop Task 与 Reset Scene 缺少本次独立记录。
 
-现行暂停点为 OFFICIAL-009-UI-001.8 · **EVIDENCE_INCOMPLETE / PAUSED_BY_USER**，等待用户下一步指令。OFFICIAL-009-B NOT_RUN，GPU_PAUSED_BY_USER。XY 放置偏差、异常关停、DDS 权限隔离保持 OPEN。本次确认用户 RViz2 会话仍在运行，进程由用户保留。[独立验收归档](../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009-UI-001.8-CLOSE/REPORT.md)。
+现行暂停点为 OFFICIAL-009-UI-001.8 · **EVIDENCE_INCOMPLETE / PAUSED_BY_USER**，等待用户下一步指令。OFFICIAL-009-B NOT_RUN，GPU_PAUSED_BY_USER。XY 放置偏差、异常关停、DDS 权限隔离保持 OPEN。本次确认用户 RViz2 会话仍在运行，进程由用户保留。[独立验收归档](../../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009-UI-001.8-CLOSE/REPORT.md)。
 
 ## OFFICIAL-009-UI-001.8-FINAL-CLOSE · 2026-12-03
 
-用户反馈“完成了。”已保存。RsD3qV 确认五按钮、一轮完整抓放、取消及重置重试；第二次启动被取消，仍缺第二轮完整抓放。状态为 EVIDENCE_INCOMPLETE / PAUSED_BY_USER。用户会话仍运行，等待正常关闭。OFFICIAL-009-B.1–.7 NOT_RUN，GPU_PAUSED_BY_USER，UI-002 仅归档方案。[验收归档](../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009-UI-001.8-FINAL-CLOSE/REPORT.md)。
+用户反馈“完成了。”已保存。RsD3qV 确认五按钮、一轮完整抓放、取消及重置重试；第二次启动被取消，仍缺第二轮完整抓放。状态为 EVIDENCE_INCOMPLETE / PAUSED_BY_USER。用户会话仍运行，等待正常关闭。OFFICIAL-009-B.1–.7 NOT_RUN，GPU_PAUSED_BY_USER，UI-002 仅归档方案。[验收归档](../../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009-UI-001.8-FINAL-CLOSE/REPORT.md)。
 
 ## OFFICIAL-009-B-FAST-TRACK-001 · 2026-12-03
 
-用户解除圆柱完整用户验收作为球体开发前置门槛。OFFICIAL-009-UI-001.8 仍为 EVIDENCE_INCOMPLETE。B.1–.6 本机 Mock 首次及三轮开发复验通过，一次中断和全部失败证据保留。OFFICIAL-009-B.7 用户入口已准备，等待用户独立验收。正式 A/B 各五轮延期，UI-002 只保留计划，GPU_PAUSED_BY_USER。[球体开发验收](../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009-B/REPORT.md)。
+用户解除圆柱完整用户验收作为球体开发前置门槛。OFFICIAL-009-UI-001.8 仍为 EVIDENCE_INCOMPLETE。B.1–.6 本机 Mock 首次及三轮开发复验通过，一次中断和全部失败证据保留。OFFICIAL-009-B.7 用户入口已准备，等待用户独立验收。正式 A/B 各五轮延期，UI-002 只保留计划，GPU_PAUSED_BY_USER。[球体开发验收](../../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009-B/REPORT.md)。
 
 ## OFFICIAL-009-UI-002-FAST-TRACK-001 · 2026-12-04
 
-球体 OFFICIAL-009-B.7 已按 run-JU7cby 登记 COMPLETED / USER_VERIFIED。[球体验收归档](../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009-B.7-CLOSE/REPORT.md)。圆柱 UI-001.8 仍为 EVIDENCE_INCOMPLETE。
+球体 OFFICIAL-009-B.7 已按 run-JU7cby 登记 COMPLETED / USER_VERIFIED。[球体验收归档](../../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009-B.7-CLOSE/REPORT.md)。圆柱 UI-001.8 仍为 EVIDENCE_INCOMPLETE。
 
-UI-002.1–.4 完成，在独立域 96 的同一 RViz、管理器和 Mock 中通过 T01–T14 与四轮交替抓放。UI-002.5 已准备统一入口，当前暂停等待用户独立验收。正式 A/B 延期，GPU_PAUSED_BY_USER。保留 XY 偏差、Reset 偶发超时、关停异常与 DDS 权限问题。[统一实验归档](../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009-UI-002/REPORT.md)。
+UI-002.1–.4 完成，在独立域 96 的同一 RViz、管理器和 Mock 中通过 T01–T14 与四轮交替抓放。UI-002.5 已准备统一入口，当前暂停等待用户独立验收。正式 A/B 延期，GPU_PAUSED_BY_USER。保留 XY 偏差、Reset 偶发超时、关停异常与 DDS 权限问题。[统一实验归档](../../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009-UI-002/REPORT.md)。
 
-HUM-030.1–.5 为理论初步学习，HUM-030.6–.10 后续。[学习与实现依据](../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009-UI-002/HUM-030.md)。
+HUM-030.1–.5 为理论初步学习，HUM-030.6–.10 后续。[学习与实现依据](../../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009-UI-002/HUM-030.md)。
 
 ## OFFICIAL-010-FAST-TRACK-001 · 2026-12-04
 
 OFFICIAL-009-UI-002.5 = USER_ACCEPTANCE_SKIPPED_BY_USER，UI-002.1–.4
-和 T01–T14 开发证据保留。[用户授权记录](../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009-UI-002.5-SKIP/REPORT.md)。
+和 T01–T14 开发证据保留。[用户授权记录](../../vla_project/outputs/VLA-DEMO-001/OFFICIAL-009-UI-002.5-SKIP/REPORT.md)。
 
 OFFICIAL-010.1–.7 本机 Mock 开发验证完成。Scene 01/02 双物体共存，T01–T12
 通过，四轮指定目标抓放与两个连续顺序均已用运行反馈与 CDR 核实。离线非目标碰撞
 负例被拒绝，执行期间选择锁定，Stop 后恢复两物体。当前停在 OFFICIAL-010.7，
 等待用户下一步指令。正式 A/B 延期，GPU_PAUSED_BY_USER，未进入 OFFICIAL-011。
-[实验记录](../vla_project/outputs/VLA-DEMO-001/OFFICIAL-010/REPORT.md)。
+[实验记录](../../vla_project/outputs/VLA-DEMO-001/OFFICIAL-010/REPORT.md)。
 
 ## DAY-CLOSE-20261204 · KST 12 月 3 日夜间至 12 月 4 日凌晨
 
-现行状态 PAUSED_BY_USER，暂停在 OFFICIAL-010.7 COMPLETED / DEVELOPMENT_VERIFIED。OFFICIAL-009-UI-001.8 保持 EVIDENCE_INCOMPLETE，OFFICIAL-009-B.7 为 COMPLETED / USER_VERIFIED，UI-002.1–.4 开发通过，UI-002.5 USER_ACCEPTANCE_SKIPPED_BY_USER。OFFICIAL-011 仅登记计划，GPU_PAUSED_BY_USER。下次仅在用户明确恢复后进入 OFFICIAL-011，继续使用已知场景数据。[收尾总览](../vla_project/outputs/VLA-DEMO-001/DAY-CLOSE-20261204/SUMMARY.md) · [实验及失败记录](../vla_project/outputs/VLA-DEMO-001/DAY-CLOSE-20261204/EXPERIMENTS.md) · [下一阶段](../vla_project/outputs/VLA-DEMO-001/DAY-CLOSE-20261204/NEXT_TASK.md)。
+现行状态 PAUSED_BY_USER，暂停在 OFFICIAL-010.7 COMPLETED / DEVELOPMENT_VERIFIED。OFFICIAL-009-UI-001.8 保持 EVIDENCE_INCOMPLETE，OFFICIAL-009-B.7 为 COMPLETED / USER_VERIFIED，UI-002.1–.4 开发通过，UI-002.5 USER_ACCEPTANCE_SKIPPED_BY_USER。OFFICIAL-011 仅登记计划，GPU_PAUSED_BY_USER。[收尾总览](../../vla_project/outputs/VLA-DEMO-001/DAY-CLOSE-20261204/SUMMARY.md) · [实验及失败记录](../../vla_project/outputs/VLA-DEMO-001/DAY-CLOSE-20261204/EXPERIMENTS.md) · [下一阶段](../../vla_project/outputs/VLA-DEMO-001/DAY-CLOSE-20261204/NEXT_TASK.md)。
 
 ## OFFICIAL-011-FAST-TRACK-001 · 2026-12-04 · 本机 Mock 已恢复
 
@@ -530,5 +550,3 @@ SYNTHETIC_RENDERED_RGB / MOCK_KINEMATIC_EXECUTION。
 归档索引：`vla_project/outputs/VLA-DEMO-001/CLOSE-001/`；完整双视频/源码/历史证据归档：`F:\Robot_Videos\Demo_V1\CLOSE-001_Demo_V1_20261208`。最终副本状态以该目录 `VERIFICATION.json` 为准。
 
 新增 REVIEW-001～008 学习索引：ROS2通信、URDF/TF/FK/IK、MoveIt2/MTC、OpenCV、相机与坐标转换、碰撞避障、RViz Qt面板、全链路调用。源码入口详见 `vla_project/outputs/VLA-DEMO-001/CLOSE-001/LEARNING-INDEX.txt`。这些是待学习条目，未登记个人掌握；原 HUM/VIS 编号、暂停点和历史原文保留。
-
-下一步建议 CLOSE-002 英文技术报告，再做 CLOSE-003 / REVIEW-001～008 代码复盘；均未启动。真实机械臂验收和 VLA 数据采集须另开后续任务。当前无需人工操作。

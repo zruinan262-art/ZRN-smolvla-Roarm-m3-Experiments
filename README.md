@@ -14,7 +14,7 @@ I’m investigating why the model struggles to grasp the ball. In particular, I 
 
 **Demo V4 is in progress.** My goal is for SmolVLA to control the physical arm throughout the task. Using both camera views, joint states and a natural-language instruction, the model will need to approach the ball, grasp it, lift it and place it in the white tray.
 
-[Watch the physical demo](https://youtu.be/Vr7XlM8OX38) · [Explore RoArm Lab](#roarm-lab) · [Compare results](#experimental-results) · [Reproduce the analysis](#reproduce-the-analysis)
+[Watch the physical demo](https://youtu.be/Vr7XlM8OX38) · [Project documentation](docs/) · [Explore RoArm Lab](#roarm-lab) · [Compare results](#experimental-results) · [Reproduce the analysis](#reproduce-the-analysis)
 
 <a name="demonstrations"></a>
 
@@ -113,7 +113,7 @@ I estimated six starting positions for the red ball from the locations where the
 
 The left panel shows a frame from the R6 rollout at position E in M2-043. The overhead view on the right uses simulation coordinates. The physical positions still need to be calibrated on the workbench.
 
-[Hardware and camera mounts](docs/hardware/) · [Scene coordinates](experiments/M2-037/scenes.json) · [Demonstration selection](experiments/M2-035/) · [Training method](experiments/M2-039/) · [ROS 2 setup](ROS2_ROARM.md)
+[Hardware and camera mounts](docs/hardware/) · [Scene coordinates](experiments/M2-037/scenes.json) · [Demonstration selection](experiments/M2-035/) · [Training method](experiments/M2-039/) · [ROS 2 setup](docs/ros2/)
 
 <a name="experimental-results"></a>
 

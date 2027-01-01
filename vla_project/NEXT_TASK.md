@@ -1,3 +1,5 @@
+> **Historical record.** These notes describe a past session. For the current public workflow, see the [quick start](../docs/quickstart/) and [experiment index](../experiments/).
+
 ## M2-FAST-TRACK-015-016 / M2-016-GOAL-001 · 2026-12-19 KST
 
 已结束。36 条示教，H5 恢复 632 个训练窗口，ABC 1977、D 699、E 577。明显释放主边 3/24。第二轮 CPU 新增 1200 步，D 最佳 800。共同五步 E 历史复评 MAE 第一轮 2.726°、第二轮最佳 2.224°，保持 0.932°。J6 平均误差下降，明显闭合命中 6/14 降至 2/14。颜色未通过，左右方向有信号，不能证明稳定选择。六任务 Bullet 动力学成功 0/21。红球左框展示第 1 次，接近但未触指。运动学对照另计，第一轮 11.27 mm 穿球，第二轮 88.81 mm，均不能视为抓取。现有结果不支持上实机。
@@ -28,7 +30,7 @@
 
 ## [M2-002-A1 审核补记](m3s/records/M3S-SMOL-TRAIN-002.7-M2-002.md) · 第①节点人工通过，技术条件未满足，未卸力。保留整臂路线，第②节点未审核，禁止主动运动。以下为历史。
 
-## [M2-002-A1 卸力前审核](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/runs/M2-002/review-01.md) · 未放行
+## M2-002-A1 卸力前审核 *(local file)* · 未放行
 
 等待实机固件、无主动定位的卸力方式、恢复行为及独立承托防坠证据。两次独立审核，用户要求连续记录至“结束示教”，旧 5 秒入口不可用于该流程。
 
@@ -58,13 +60,13 @@
 
 ## DAY-CLOSE-20261218-001 · 2026-12-18 KST · 已收尾，停止自动推进
 
-[跨日开发与收尾日志](daily_logs/2026-12-18.md) · [机械臂索引](m3s/records/INDEX.md) · [本轮实测](m3s/records/M3S-SMOL-TRAIN-002.7-M1-RX06-FIX-FAST-TRACK-001.md) · [软件关闭凭据](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/DAY-CLOSE-20261218-001/closure.json)
+[跨日开发与收尾日志](daily_logs/2026-12-18.md) · [机械臂索引](m3s/records/INDEX.md) · [本轮实测](m3s/records/M3S-SMOL-TRAIN-002.7-M1-RX06-FIX-FAST-TRACK-001.md) · 软件关闭凭据 *(local file)*
 
 **精确暂停点** `AFTER_RX06_FIX_CLOSED_RX07_RATE_SHORT_RX08_53_OF_100_NO_REOPEN`
 
 **下一任务** `M3S-SMOL-TRAIN-002.7-M1-RX07-FIX-001`，未启动。
 
-CAM-001、采集程序及中文临时服务已正常关闭，COM4 已关闭。**物理断电未经用户确认。** 本轮授权已消耗。仅凭历史记录不得启动相机、开口、发指令或操作机械臂。下次先读 [AGENTS.md](../AGENTS.md) 和上述日志，待用户明确恢复、核对当时现场安全条件及授权范围后再执行。禁止复用旧凭据或重跑 launch_once.py。
+CAM-001、采集程序及中文临时服务已正常关闭，COM4 已关闭。**物理断电未经用户确认。** 本轮授权已消耗。仅凭历史记录不得启动相机、开口、发指令或操作机械臂。下次先读 AGENTS.md *(not in this snapshot)* 和上述日志，待用户明确恢复、核对当时现场安全条件及授权范围后再执行。禁止复用旧凭据或重跑 launch_once.py。
 
 RX06 修正后 54 份完整 T1051，连续 53/53 有效。真实反馈 5.256 Hz，主机 ≤50 ms 配对 53/100。CE_OVERRUN 唯一根因未定，调度修正仅离线 10.003 Hz。正式训练样本 0 条。
 
@@ -103,35 +105,35 @@ RX06 修正后 54 份完整 T1051，连续 53/53 有效。真实反馈 5.256 Hz�
 
 ## M3S-SMOL-TRAIN-002.7-M1-RESUME-001 · 2026-12-17 23:17 KST · BEFORE_SERIAL_OPEN
 
-[验收与下一步](m3s/records/M3S-SMOL-TRAIN-002.7-M1-RESUME-001.md) · WSL-INTEROP-FIX-003.1 七入口功能通过，当前旧会话的全程免审批未通过。CAM-AUTO-START-001 实拍 10 Hz × 10 秒 100/100，重启通过。用户已确认正式 ROI **(560, 4, 1328, 1055)**。恢复时先核对[预览状态](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/resume-20261217T134916Z/preview-dk_gi_n0/current.json)的新鲜度，勿重复启动或重采。
+[验收与下一步](m3s/records/M3S-SMOL-TRAIN-002.7-M1-RESUME-001.md) · WSL-INTEROP-FIX-003.1 七入口功能通过，当前旧会话的全程免审批未通过。CAM-AUTO-START-001 实拍 10 Hz × 10 秒 100/100，重启通过。用户已确认正式 ROI **(560, 4, 1328, 1055)**。恢复时先核对预览状态 *(local file)*的新鲜度，勿重复启动或重采。
 
 M1-A 身份已核对，端口独占状态未知。M1-B 离线通过，M1-C 未开始。等待本次现场安全确认与单次被动接收授权，COM4 未打开，主电源和扭矩未知。旧现场授权不延续。以下为历史记录。
 
 ## CODEX-CONFIG-001 / WSL-INTEROP-FIX-003 · 2026-12-17 22:45 KST
 
-[新会话恢复](../RESUME.md)继续只读。M3S-SMOL-TRAIN-002.7-M1 保持暂停。互操作已独立验收，后续按[指定入口](scripts/wsl_interop/fix003/README.md)执行已授权的 Windows 任务。
+[新会话恢复](../archive/RESUME.md)继续只读。M3S-SMOL-TRAIN-002.7-M1 保持暂停。互操作已独立验收，后续按[指定入口](scripts/wsl_interop/fix003/README.md)执行已授权的 Windows 任务。
 
 ## SESSION-HANDOFF-20261217-001 · 2026-12-17 22:18 KST
 
-先读 [RESUME.md](../RESUME.md)，仅恢复上下文。WSL-INTEROP-FIX-002 已诊断，新会话审批路径待验证。M3S-SMOL-TRAIN-002.7-M1 继续暂停，不启动任何硬件。
+先读 [RESUME.md](../archive/RESUME.md)，仅恢复上下文。WSL-INTEROP-FIX-002 已诊断，新会话审批路径待验证。M3S-SMOL-TRAIN-002.7-M1 继续暂停，不启动任何硬件。
 
 ## M3S-SMOL-TRAIN-002.7-M1 · 2026-12-17 22:10 KST · FAST-DEV-002 · PAUSED
 
-[M1 被动接收](m3s/records/M3S-SMOL-TRAIN-002.7-M1.md) · 第一阶段 10 Hz，20 Hz 优化暂缓。RX01 在开口前停止，RX02 未启动。当前暂停实机，严禁自动重连或进入下一阶段。已完成 [Codex 互操作诊断](../learning_records/WSL-INTEROP-FIX-002.md)。
+[M1 被动接收](m3s/records/M3S-SMOL-TRAIN-002.7-M1.md) · 第一阶段 10 Hz，20 Hz 优化暂缓。RX01 在开口前停止，RX02 未启动。当前暂停实机，严禁自动重连或进入下一阶段。已完成 [Codex 互操作诊断](../archive/learning_records/WSL-INTEROP-FIX-002.md)。
 
 ## M3S-SMOL-TRAIN-002.7-M1 · 2026-12-17 21:49 KST · STATIC_ONLY
 
 Windows 直接查看本轮静态成果可在浏览器地址栏输入 `file:///F:/Robot_Experiments/M1.html`。两轮共 296 张预览及报告已嵌入，原图样例为 `F:\Robot_Experiments\M1.jpg`。查看时不运行 M1-Static.cmd。
 
-[真实验收](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/static-20261217T123105Z/report/验收报告.html) · [静态示教台](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/static-20261217T123105Z/report/index.html) · [本轮状态](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/static-20261217T123105Z/report/status.json) · [复位电路](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/static-20261217T123105Z/checks/circuit.png)。用户仅授权静态通信和观测。21:40 用户报告主电源关，Type-C 已接。Windows 当前实例、服务和注册表匹配 COM4。10 Hz 回读 50/50 帧，20 Hz 回读 96/100 帧。新 Windows 入口 `F:\Robot_Experiments\M1-Static.cmd` 只枚举和采集 CAM-001，无串口打开。已独立核对两轮 296 帧。20 Hz 第二轮缺 4 个时段，硬件丢包率未知。上电前先通知用户。通用驱动板 CP2102N 的 DTR、RTS 接入复位电路，固件样例启动会自动定位。16:39 历史串口日志在发指令前就有 16 和 17 号舵机各 6 次反馈失败。未证明当前恢复。按用户要求停在开串口之前，实机六轴频率与同步未验证。以后计划上电先通知用户。计划卸力必须先通知用户并获独立授权。保留已约定的计划断电通知，开关由用户现场操作。本轮未初始化、卸力、发运动指令、拖动、重放或训练，Action Adapter LOCKED。历史暂停项延续。
+真实验收 *(local file)* · 静态示教台 *(local file)* · 本轮状态 *(local file)* · 复位电路 *(local file)*。用户仅授权静态通信和观测。21:40 用户报告主电源关，Type-C 已接。Windows 当前实例、服务和注册表匹配 COM4。10 Hz 回读 50/50 帧，20 Hz 回读 96/100 帧。新 Windows 入口 `F:\Robot_Experiments\M1-Static.cmd` 只枚举和采集 CAM-001，无串口打开。已独立核对两轮 296 帧。20 Hz 第二轮缺 4 个时段，硬件丢包率未知。上电前先通知用户。通用驱动板 CP2102N 的 DTR、RTS 接入复位电路，固件样例启动会自动定位。16:39 历史串口日志在发指令前就有 16 和 17 号舵机各 6 次反馈失败。未证明当前恢复。按用户要求停在开串口之前，实机六轴频率与同步未验证。以后计划上电先通知用户。计划卸力必须先通知用户并获独立授权。保留已约定的计划断电通知，开关由用户现场操作。本轮未初始化、卸力、发运动指令、拖动、重放或训练，Action Adapter LOCKED。历史暂停项延续。
 
 ## M3S-SMOL-TRAIN-002 · 2026-12-17 21:25 KST · OFFLINE_PREP
 
-[统一验收](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/reports/mock-20261217T113539Z/验收报告.html) · [电脑示教台](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/reports/mock-20261217T113539Z/index.html) · [封存证据](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/manifests/mock-20261217T113539Z/acceptance.json) · [离线入口](smolvla/teach_mock/run.sh)。优先单臂拖动，手机新增和主动重力补偿暂缓。离线观察、虚拟串口、重采与 LeRobot v3 回读通过，实机 0 次，真实可训练 0 条。停在 002.7-M1，A1 静态只读接入尚未授权。计划断电提前通知用户，由用户操作实体开关。固件样例卸力前会主动定位，须核实实物行为、承托与停机，不能以手托代替防护。A2 空载拖动、夹爪验证及受控重放分别授权。Action Adapter LOCKED，Demo V1 FROZEN，CP-001 和 M3S-PHONE-003、CLOUD-PAUSE-001、CLOSE-002、DISK-CLEAN-002 原状态保留。
+统一验收 *(local file)* · 电脑示教台 *(local file)* · 封存证据 *(local file)* · [离线入口](smolvla/teach_mock/run.sh)。优先单臂拖动，手机新增和主动重力补偿暂缓。离线观察、虚拟串口、重采与 LeRobot v3 回读通过，实机 0 次，真实可训练 0 条。停在 002.7-M1，A1 静态只读接入尚未授权。计划断电提前通知用户，由用户操作实体开关。固件样例卸力前会主动定位，须核实实物行为、承托与停机，不能以手托代替防护。A2 空载拖动、夹爪验证及受控重放分别授权。Action Adapter LOCKED，Demo V1 FROZEN，CP-001 和 M3S-PHONE-003、CLOUD-PAUSE-001、CLOSE-002、DISK-CLEAN-002 原状态保留。
 
 ## M3S-SMOL-TRAIN-001 · 2026-12-17 20:15 KST · OFFLINE_PREP
 
-[统一验收](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-001/reports/prep-20261217T101359Z/验收报告.html) · [中文回放](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-001/reports/prep-20261217T101359Z/index.html) · [单条示教操作卡](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-001/reports/prep-20261217T101359Z/操作卡.html) · [运行说明](smolvla/offline_prep/README.md)。12 月 17 日历史录制缺后半程、同步目标与下发证据，合格示范 0 条。先由现场人员复核防坠、停机、供电、各轴反馈和净空，再核实只读六轴真实目标与对时通道，两项通过后单独授权 CAPTURE 试录 1 条。未打开设备、配对、训练或用云。Action Adapter LOCKED。Demo V1 FROZEN，CLOSE-002、CLOUD-PAUSE-001、DISK-CLEAN-002 暂停点保留。
+统一验收 *(local file)* · 中文回放 *(local file)* · 单条示教操作卡 *(local file)* · [运行说明](smolvla/offline_prep/README.md)。12 月 17 日历史录制缺后半程、同步目标与下发证据，合格示范 0 条。先由现场人员复核防坠、停机、供电、各轴反馈和净空，再核实只读六轴真实目标与对时通道，两项通过后单独授权 CAPTURE 试录 1 条。未打开设备、配对、训练或用云。Action Adapter LOCKED。Demo V1 FROZEN，CLOSE-002、CLOUD-PAUSE-001、DISK-CLEAN-002 暂停点保留。
 
 ## M3S-NVS-001 · 2026-12-17 KST · 串口清除 NVS 方案已核对，未执行
 
@@ -143,13 +145,13 @@ Windows 直接查看本轮静态成果可在浏览器地址栏输入 `file:///F:
 
 ## M3S-PHONE-003 / M3S-WEB-006 · 2026-12-17 15:51 KST · 手机已配对，实机控制仍暂停
 
-用户要求检查旧地址并重新打开手机按键看板。15:41 电脑通过 `192.0.2.113` 读到匹配的原厂首页，控制板连续六次上报相同的 ST 地址，随后电脑已断开。主动关节查询和控制命令均为 0 条。**新推送中仍然有 J5=π、J6=0 异常**。手机原网页的旧值无法单独解释此现象。不能以网络正常或配对成功为由恢复试动。先由现场合格人员处理防坠、安全停机，再检查 16、17 号舵机的逐个应答、末端供电和接头。[安全记录](m3s/records/SAFETY.md) · [实测证据](m3s/records/M3S-WEB-001.md) · [更新后的售后材料](/mnt/f/VLA_Resources/RoArm-M3-S/Offline/M3S-WEB-006/RoArm-M3-S-service.txt)。
+用户要求检查旧地址并重新打开手机按键看板。15:41 电脑通过 `192.0.2.113` 读到匹配的原厂首页，控制板连续六次上报相同的 ST 地址，随后电脑已断开。主动关节查询和控制命令均为 0 条。**新推送中仍然有 J5=π、J6=0 异常**。手机原网页的旧值无法单独解释此现象。不能以网络正常或配对成功为由恢复试动。先由现场合格人员处理防坠、安全停机，再检查 16、17 号舵机的逐个应答、末端供电和接头。[安全记录](m3s/records/SAFETY.md) · [实测证据](m3s/records/M3S-WEB-001.md) · 更新后的售后材料 *(local file)*。
 
 此前 M3S-PHONE-002 同步程序已删除。按用户新指令，重新实现独立的 M3S-PHONE-003 只读看板。15:51 Windows 接收器报告已配对，未启用手机原厂网页触摸记录，现场计数为 0。不要把配对、触摸、实机执行混为一谈。离线复现 12 键和取消事件，记录器开关前后请求相同。[配对与离线记录](m3s/records/M3S-PHONE-002.md)。本次未更改设备、Wi-Fi、相机、固件或 SmolVLA Action Adapter，继续锁定。
 
 ## M3S-WEB-005 · 2026-12-17 KST · 用户已重启，ST 关闭，实机运动仍暂停
 
-**先处理防坠和安全停机。** 15:13 后用户报告自行重启，已停稳、人员安全、无异响，屏幕 ST 关闭，原网页有数字但按键问题未解决。电脑未重连。不要使用旧 ST 地址或将重启前读数当作当前姿态。不要通过试按、INIT、扭矩、再次重启或手扶来排查。[安全记录](m3s/records/SAFETY.md) · [微雪机器人技术支持](https://www.waveshare.net/help_center/contact.htm) · [给售后的简报](/mnt/f/VLA_Resources/RoArm-M3-S/Offline/M3S-WEB-005/RoArm-M3-S-service.txt)。
+**先处理防坠和安全停机。** 15:13 后用户报告自行重启，已停稳、人员安全、无异响，屏幕 ST 关闭，原网页有数字但按键问题未解决。电脑未重连。不要使用旧 ST 地址或将重启前读数当作当前姿态。不要通过试按、INIT、扭矩、再次重启或手扶来排查。[安全记录](m3s/records/SAFETY.md) · [微雪机器人技术支持](https://www.waveshare.net/help_center/contact.htm) · 给售后的简报 *(local file)*。
 
 15:05、15:11 的三份查询均在用户这次重启前。J5、J6 反馈与从开机起未取得位置的情况相符，原因未定。用户已报告重启后手机显示 R=3.14、G=0.00。原厂页面断线后可能保留旧值，采样时刻未确认。用户要求先不再追问。当前优先由现场合格人员处理防坠、安全停机与末端供电、通信检修。勿重复清 Wi-Fi 或重新启用旧脚本。SmolVLA Action Adapter 保持锁定。[分析与原始记录](m3s/records/M3S-WEB-001.md)。
 
@@ -157,55 +159,55 @@ Windows 直接查看本轮静态成果可在浏览器地址栏输入 `file:///F:
 
 当前优先执行[安全处置](m3s/records/SAFETY.md)。用户 15:03 确认通电停稳、所有键松开、人员在运动范围外、能从安全位置应急断电。随后电脑读取原厂主页并查询一次，网络收发通过。手腕旋转和夹爪同时报告异常位置和扭矩状态 0，不能把它们当实测姿态。未验收运动。禁止据此发送关节、复位、开关扭矩或重启命令。此前有失电下落，请现场合格人员先处理防坠和安全隔离。SmolVLA Action Adapter 锁定。
 
-用户选择只删除板上 Wi-Fi 配置。实机明确回报文件已不存在。没有重启或擦除 NVS。原 ST `192.0.2.113` 在清除后仍在线，仅限此次运行。以后安全开机时预计恢复默认 AP `RoArm-M3`、`http://192.168.4.1/`，尚未开机验证。电脑已关闭会话，不自动重连。[证据与回执](m3s/records/M3S-WEB-001.md) · [检修摘要](/mnt/f/VLA_Resources/RoArm-M3-S/Offline/M3S-WEB-004/RoArm-M3-S-service.txt)。
+用户选择只删除板上 Wi-Fi 配置。实机明确回报文件已不存在。没有重启或擦除 NVS。原 ST `192.0.2.113` 在清除后仍在线，仅限此次运行。以后安全开机时预计恢复默认 AP `RoArm-M3`、`http://192.168.4.1/`，尚未开机验证。电脑已关闭会话，不自动重连。[证据与回执](m3s/records/M3S-WEB-001.md) · 检修摘要 *(local file)*。
 
 ## M3S-WEB-003 · 2026-12-17 KST · 非预期动作未排除，暂停实机运动
 
 14:43 用户确认通电停稳、人安全。手机按键后出现不符合预期的短动作，具体键与关节不清楚。不试动、不做 INIT 或扭矩切换，不重启或悬空断电。保持人员远离扫掠与坠落范围，[现场处置](m3s/records/SAFETY.md)优先。电脑保持断开，按键同步程序已删除，SmolVLA Action Adapter 锁定。[原厂示例离线对照](m3s/records/M3S-WEB-001.md)不能确定实机原因。
 
-14:45 用户选方案 1，手机用机械臂自带 AP 直连，入口 `http://192.168.4.1/`。[手机直连二维码](/mnt/f/VLA_Resources/RoArm-M3-S/Offline/M3S-WEB-003/RoArm-AP-192.168.4.1.png)已核对。14:50 用户报告重启后屏幕再次显示 `192.0.2.113`，随后确认人安全、已停稳且手机已连机械臂热点。该地址按 ST 记录在[本机地址文件](config/m3s_station.txt)，不覆盖手机 AP 入口。手机页面显示结果待确认。只看反馈与警告，连通后仍暂停运动。下方是历史状态，ST 地址不用于手机直连。
+14:45 用户选方案 1，手机用机械臂自带 AP 直连，入口 `http://192.168.4.1/`。手机直连二维码 *(local file)*已核对。14:50 用户报告重启后屏幕再次显示 `192.0.2.113`，随后确认人安全、已停稳且手机已连机械臂热点。该地址按 ST 记录在[本机地址文件](config/m3s_station.txt)，不覆盖手机 AP 入口。手机页面显示结果待确认。只看反馈与警告，连通后仍暂停运动。下方是历史状态，ST 地址不用于手机直连。
 
 ## M3S-002.1-PARK-001 · 2026-12-17 KST · 关机安全未通过
 
-**13:33 KST 用户已自行上电并用三星手机连接，电脑仅作只读采集。** 13:35 用户选择 2，报告已有能承重的独立防坠装置。其安装位置、活动间隙与回收路线尚未独立核验。 12:54 高位断电后机械臂立即下落。12:55 用户确认无人受伤、机械臂已停稳。用户指定[12:56:22 折回底座的姿态](/mnt/f/VLA_Resources/RoArm-M3-S/Offline/M3S-002.1-PARK-001/park-reference.png)作为以后正常关机的目标。须先安全收拢，核实失电不会危险下落，才可提示正常断电。不得把旧候选的 `park`、开机中位、撤离末位或单张照片当作已验证关机位。不自动上电、重连、复位或重放。先按[安全处置](m3s/records/SAFETY.md)复核。离线与单摄工作可继续。SmolVLA Action Adapter 锁定。
+**13:33 KST 用户已自行上电并用三星手机连接，电脑仅作只读采集。** 13:35 用户选择 2，报告已有能承重的独立防坠装置。其安装位置、活动间隙与回收路线尚未独立核验。 12:54 高位断电后机械臂立即下落。12:55 用户确认无人受伤、机械臂已停稳。用户指定12:56:22 折回底座的姿态 *(local file)*作为以后正常关机的目标。须先安全收拢，核实失电不会危险下落，才可提示正常断电。不得把旧候选的 `park`、开机中位、撤离末位或单张照片当作已验证关机位。不自动上电、重连、复位或重放。先按[安全处置](m3s/records/SAFETY.md)复核。离线与单摄工作可继续。SmolVLA Action Adapter 锁定。
 
 **M3S-WEB-002-STA-02 · 2026-12-17 14:33 KST。** 用户报告机械臂重启后 ST 显示 `192.0.2.163`。14:50 的屏幕读数已更新为 `192.0.2.113`。旧 ST 地址二维码不再使用。
 
-**M3S-WEB-002-STA-HTTP · 14:32 KST · 单次检查已结束。** 用户选择 1，使用新地址，从电脑 WSL 对 `http://192.0.2.3/` 尝试一次只读请求。[5.011 秒后超时](/mnt/f/VLA_Resources/RoArm-M3-S/Offline/M3S-WEB-002/http-status-1797485550346169893.json)，未取得 HTTP 状态码，无法判断跳转原因。没有跟随跳转、重试、读取设备反馈或发控制指令。按键看板继续暂停，未改 DHCP 和设备配置。下一步仅核对手机当前 Wi‑Fi 的地址前缀与屏幕 ST。
+**M3S-WEB-002-STA-HTTP · 14:32 KST · 单次检查已结束。** 用户选择 1，使用新地址，从电脑 WSL 对 `http://192.0.2.3/` 尝试一次只读请求。5.011 秒后超时 *(local file)*，未取得 HTTP 状态码，无法判断跳转原因。没有跟随跳转、重试、读取设备反馈或发控制指令。按键看板继续暂停，未改 DHCP 和设备配置。下一步仅核对手机当前 Wi‑Fi 的地址前缀与屏幕 ST。
 
 **M3S-WEB-002 · 2026-12-17 14:24 KST · 手机页面辨认。** 用户补充看到三个键。已核实 B L、S U、G- UG 三键属于连接测试页，设计上不能驱动机械臂。旧页仍可驻留手机浏览器。原厂页 AngleCtrl 为两排各六键。只在停稳后退出测试页，按当前网络从新标签页直接访问原厂网页。无需任何书签、配对或试动。实机响应尚未验证。此前如有松手仍动等情况，单独按异常处理。[辨认与离线核查](m3s/records/M3S-WEB-001.md#m3s-web-002)。
 
 **M3S-PHONE-002-REMOVE · 2026-12-17 14:39 KST · 已删除按键同步程序。** [清理记录与旧实验](m3s/records/M3S-PHONE-002.md)。已核实本机同步代码、电脑部署、测试页和启动器均已删除，原电脑看板 127.0.0.1:58397 拒绝连接，用户表示已在浏览器删除，随后截图显示历史记录，未确认书签及旧标签状态。原厂页、示教和反馈记录保留。手机在新标签页直接使用机械臂原厂网页。通信恢复与故障原因均未核实。不重建看板、不重连或试动。
 
-**最后一次只读查询已结束。** 14:16:24 至 14:16:26 KST 设备反馈连续三组相同，未见过流、过温与电压告警。仅表示当时的设备状态，不证明手机页面已连通。[只读结果](/mnt/f/VLA_Resources/SmolVLA/outputs/M3S-PHONE-002/status-141626612159.json)。
+**最后一次只读查询已结束。** 14:16:24 至 14:16:26 KST 设备反馈连续三组相同，未见过流、过温与电压告警。仅表示当时的设备状态，不证明手机页面已连通。只读结果 *(local file)*。
 
-**此前一次联合记录已结束。** 14:00:02 至 14:01:40 KST，CAM-001 1,879 帧，97 组关节反馈，首个与最后有效样本约间隔 96.5 秒。进程退出码 143，文件已恢复，原因尚不确定。[回看实拍与关节](/mnt/f/VLA_Resources/SmolVLA/outputs/M3S-PHONE-001/phone-2az2lky5/review/index.html)。末值约 [10.99, 42.98, 90.97, 71.54, −16.35, 47.64]°，仅供回顾。当前设备姿态、电源和支撑状态未知。不得据此启动、重连、断电、执行 INIT 或重放。
+**此前一次联合记录已结束。** 14:00:02 至 14:01:40 KST，CAM-001 1,879 帧，97 组关节反馈，首个与最后有效样本约间隔 96.5 秒。进程退出码 143，文件已恢复，原因尚不确定。回看实拍与关节 *(local file)*。末值约 [10.99, 42.98, 90.97, 71.54, −16.35, 47.64]°，仅供回顾。当前设备姿态、电源和支撑状态未知。不得据此启动、重连、断电、执行 INIT 或重放。
 
-**M3S-PHONE-001 · 用户已确认手机手动红球入筐。** 13:33:59 至 13:42:54 记录 10,382 帧、532 组反馈。电脑停采后手机继续操作，另一次 14:00:24 [实拍](/mnt/f/VLA_Resources/SmolVLA/outputs/M3S-PHONE-001/phone-3fImHJ4k/review/basket.jpg) 确认红球在上方白筐。[离线按键回看](/mnt/f/VLA_Resources/SmolVLA/outputs/M3S-PHONE-001/phone-3fImHJ4k/review/teaching.html) 可辨认 129 次按键，其中 37 次触点可见 ≤500 ms。前 69 次在电脑采集时间范围内。后 60 次没有同步关节与实拍，不可重建成功路径。3 段低位模型重叠待查。单路 SmolVLA 5 份真实配对诊断已完成，禁止模型动作映射。无训练、自动抓放或新增实机授权。[实机结果与证据范围](m3s/records/M3S-PHONE-001.md) · [原厂键说明](/mnt/f/VLA_Resources/RoArm-M3-S/Offline/M3S-WEB-001/RoArm-Web-Guide.pdf)。
+**M3S-PHONE-001 · 用户已确认手机手动红球入筐。** 13:33:59 至 13:42:54 记录 10,382 帧、532 组反馈。电脑停采后手机继续操作，另一次 14:00:24 实拍 *(local file)* 确认红球在上方白筐。离线按键回看 *(local file)* 可辨认 129 次按键，其中 37 次触点可见 ≤500 ms。前 69 次在电脑采集时间范围内。后 60 次没有同步关节与实拍，不可重建成功路径。3 段低位模型重叠待查。单路 SmolVLA 5 份真实配对诊断已完成，禁止模型动作映射。无训练、自动抓放或新增实机授权。[实机结果与证据范围](m3s/records/M3S-PHONE-001.md) · 原厂键说明 *(local file)*。
 
 用户希望以后正常关机前先复位 `INIT`。已记录为待评审偏好。示例 `INIT` 会前伸，仍需先验证回收及防坠，不自动执行或提示随即断电。示例 `Torque OFF` 先动多个关节再释放，有扫碰和下落风险。不要手扶试验。
 
 ## M3S-002.1-BALL-003 · 2026-12-17 KST
 
-CAM-001 原生 1080p，当前 Vision 选区 [416,4,1088,1055]，保留正式 ROI。实测红球直径按 37 mm，前、左边到球外皮均约 340 mm，球心约 (313.5,21.5,18.5) mm。左白筐已移至外沿前距 390、左距 150 mm，开口前后 100、左右 140 mm。复用 BALL-002 修订为 118 段 1,384 点，名义几何通过。代入实测双向偏差仍有 16 组提前碰球、8 组触桌，禁止直接下探抓取。用户实际重新上电后确认已停稳，12:16:57 三帧一致，无设备告警。J6 实到 43.86°，空载悬停已按授权发完 13 步，4、12、13 步触发停发，随后复核稳定。最后一次夹爪对准点模型估算比名义目标水平偏约 14 mm，未通过对准和下探验收。尚未抓放。已空载撤离 12 步并高位收爪 2 步，7 次触发停发后各自复核，撤离和收爪额度已用完。12:53:00 J6 停稳在 0.62°。断电后已收拢，详见上方安全记录。已用用户照片中的 19 mm 棋盘格另做一次离线核对，详见下方。Action Adapter 锁定。[现场记录](m3s/records/EXPERIMENTS.md#withdraw-001--空载撤离与高位收爪) · [尺寸和路径](/mnt/f/VLA_Resources/RoArm-M3-S/Offline/M3S-002.1-BALL-003/basket-390-150) · [撤离记录](/mnt/f/VLA_Resources/RoArm-M3-S/Offline/M3S-002.1-BALL-003/withdraw-001/summary.json)
+CAM-001 原生 1080p，当前 Vision 选区 [416,4,1088,1055]，保留正式 ROI。实测红球直径按 37 mm，前、左边到球外皮均约 340 mm，球心约 (313.5,21.5,18.5) mm。左白筐已移至外沿前距 390、左距 150 mm，开口前后 100、左右 140 mm。复用 BALL-002 修订为 118 段 1,384 点，名义几何通过。代入实测双向偏差仍有 16 组提前碰球、8 组触桌，禁止直接下探抓取。用户实际重新上电后确认已停稳，12:16:57 三帧一致，无设备告警。J6 实到 43.86°，空载悬停已按授权发完 13 步，4、12、13 步触发停发，随后复核稳定。最后一次夹爪对准点模型估算比名义目标水平偏约 14 mm，未通过对准和下探验收。尚未抓放。已空载撤离 12 步并高位收爪 2 步，7 次触发停发后各自复核，撤离和收爪额度已用完。12:53:00 J6 停稳在 0.62°。断电后已收拢，详见上方安全记录。已用用户照片中的 19 mm 棋盘格另做一次离线核对，详见下方。Action Adapter 锁定。[现场记录](m3s/records/EXPERIMENTS.md#withdraw-001--空载撤离与高位收爪) · 尺寸和路径 *(local file)* · 撤离记录 *(local file)*
 
-**CAM-001.8-TABLE-001 · 照片核对。** [单张俯拍估算](/mnt/f/VLA_Resources/Camera/CAM-001/Calibration/CAM-001.8/CAM-001.8-TABLE-001/measurement.json)的候选球心约 (305.0,6.4,18.5) mm，未标定这台拍摄设备，保留尺量原值。[更新候选](/mnt/f/VLA_Resources/RoArm-M3-S/Offline/M3S-002.1-BALL-003/photo-table-001/candidate.json) 118 段 1,370 点，按名义几何通过，代入已有偏差仍有 16/16 组提前碰球、8/16 组触桌，禁止下发。未抓放，原 BALL-002 保留。
+**CAM-001.8-TABLE-001 · 照片核对。** 单张俯拍估算 *(local file)*的候选球心约 (305.0,6.4,18.5) mm，未标定这台拍摄设备，保留尺量原值。更新候选 *(local file)* 118 段 1,370 点，按名义几何通过，代入已有偏差仍有 16/16 组提前碰球、8/16 组触桌，禁止下发。未抓放，原 BALL-002 保留。
 
 ## M3S-002.1-RESUME-002 · 2026-12-17 KST
 
-CAM-001 1080p、Wi-Fi 已恢复，WORKSPACE-ERR-001 已关闭。Vision 本次切换到 [416,4,1088,1055]，V1.4 正式配置保留。J1、J4、J2、J3 已各完成一次空载往返。J2、J3 正向超目标，分别经停发、复核和现场授权后抬回。8 条命令已结束，反馈稳定，回程误差最高约 2.99°。旧候选加实测方向偏差后 16 组中 4 组有桌面碰撞。精确定位、实机在途制动、夹指净空和抓放尚待验收。下一步待安全断电后实测球径、球位和左框口，重算 BALL-002。重新上电须读取新起点，运动须对应授权。SmolVLA Action Adapter 锁定。[现场记录](m3s/records/EXPERIMENTS.md#m3s-0021-resume-002--2026-12-17-kst) · [LED 实拍](/mnt/f/VLA_Resources/Camera/CAM-001/Outputs/CAM-FAST-TRACK-003/WORKSPACE-ERR-001/raw.jpg) · [分轴结果](/mnt/f/VLA_Resources/RoArm-M3-S/Offline/M3S-002.1-RESUME-002/joint-summary.json)
+CAM-001 1080p、Wi-Fi 已恢复，WORKSPACE-ERR-001 已关闭。Vision 本次切换到 [416,4,1088,1055]，V1.4 正式配置保留。J1、J4、J2、J3 已各完成一次空载往返。J2、J3 正向超目标，分别经停发、复核和现场授权后抬回。8 条命令已结束，反馈稳定，回程误差最高约 2.99°。旧候选加实测方向偏差后 16 组中 4 组有桌面碰撞。精确定位、实机在途制动、夹指净空和抓放尚待验收。下一步待安全断电后实测球径、球位和左框口，重算 BALL-002。重新上电须读取新起点，运动须对应授权。SmolVLA Action Adapter 锁定。[现场记录](m3s/records/EXPERIMENTS.md#m3s-0021-resume-002--2026-12-17-kst) · LED 实拍 *(local file)* · 分轴结果 *(local file)*
 
 ## VLA-M3S-V1.4 · 一小时离线实验 · 2026-12-16 至 12-17 KST
 
 **实机暂停，Action Adapter 锁定，抓球未执行。** 本轮仅离线，未连接设备、未训练、未新增运动授权。复原姿态仍参见下方 RESTORE-001，不能将断电前状态当作新起点。
 
-[完整结果和下一步](smolvla/records/VLA-M3S-V1.4.md) · [原厂几何路径](/mnt/f/VLA_Resources/RoArm-M3-S/Offline/M3S-002.1-BALL-002/overview.pdf) · [视觉对照](/mnt/f/VLA_Resources/SmolVLA/outputs/VLA-M3S-V1.4/vision.pdf)
+[完整结果和下一步](smolvla/records/VLA-M3S-V1.4.md) · 原厂几何路径 *(local file)* · 视觉对照 *(local file)*
 
 M3S-002.1-BALL-002 中点路径 1,521 个采样通过假设场景检查，两个球位估计相差约 27.6 mm，套用同一中点路径均会提前接触。恢复后最少先核实直径及球心位置，校准 J1～J4、实际夹指间隙和空载悬停。未经新安全确认及授权不试动。438 次新推理表明原示范仅前视的误差明显高于双路，红球位置变化仍未跟准。优先完成原厂基线，暂不直接下发模型预测。
 
 ## M3S-002.1-RESTORE-001 · 2026-12-16 22:56 KST
 
-实验已按用户要求暂停。用户确认清场并授权断电前复原，参照 J5-001/before.json。MoveIt 两段 159 点，另按 J6 实到角复核 J5 五点，均通过当前简化场景。原厂 T=101、spd=10、acc=1，J6 和 J5 依次各一条，均 HTTP 200、ok=1。前四轴与实验前一致，末四帧稳定，无设备告警。J5 +0.176°，J6 距闭合 0.615°，两轴分别较实验前偏差约 0.615°，未补发。[反馈记录](/mnt/f/VLA_Resources/RoArm-M3-S/Offline/M3S-002.1-RESTORE-001)。实机控制与被动采样会话均已结束，用户自行断电，断电状态未确认。保持暂停及 Action Adapter 锁定。未完成实机抓球。下次获得恢复指示后重新确认现场及状态，参考 VLA-M3S-V1.3 和 M3S-002.1-BALL-001，不能沿用旧运动授权。
+实验已按用户要求暂停。用户确认清场并授权断电前复原，参照 J5-001/before.json。MoveIt 两段 159 点，另按 J6 实到角复核 J5 五点，均通过当前简化场景。原厂 T=101、spd=10、acc=1，J6 和 J5 依次各一条，均 HTTP 200、ok=1。前四轴与实验前一致，末四帧稳定，无设备告警。J5 +0.176°，J6 距闭合 0.615°，两轴分别较实验前偏差约 0.615°，未补发。反馈记录 *(local file)*。实机控制与被动采样会话均已结束，用户自行断电，断电状态未确认。保持暂停及 Action Adapter 锁定。未完成实机抓球。下次获得恢复指示后重新确认现场及状态，参考 VLA-M3S-V1.3 和 M3S-002.1-BALL-001，不能沿用旧运动授权。
 
 ## M3S-002.1-J5-006 · 2026-12-16 22:43 KST
 
@@ -217,7 +219,7 @@ J5 两段空载回正已经执行，末五帧 +0.527°，未追加补偿。其�
 
 ## 用户暂停 · 原厂红球抓取基线
 
-`PAUSED_BY_USER / J6_EMPTY_OPEN_VERIFIED / GRASP_NOT_RUN / ACTION_ADAPTER_LOCKED`。暂停前已发送的 `M3S-002.1-J6-002` 完成，夹爪空载开口稳定为距闭合参考约 43.86°，其余五轴反馈未变，无告警。收到暂停后未发送新指令。原厂红球抓取基线尚未开始，恢复时先核对现场和球的支撑位置。[夹爪最终反馈](/mnt/f/VLA_Resources/RoArm-M3-S/Offline/M3S-002.1-J6-002/settled-summary.json)
+`PAUSED_BY_USER / J6_EMPTY_OPEN_VERIFIED / GRASP_NOT_RUN / ACTION_ADAPTER_LOCKED`。暂停前已发送的 `M3S-002.1-J6-002` 完成，夹爪空载开口稳定为距闭合参考约 43.86°，其余五轴反馈未变，无告警。收到暂停后未发送新指令。原厂红球抓取基线尚未开始，恢复时先核对现场和球的支撑位置。夹爪最终反馈 *(local file)*
 
 ## M3S-002.1 · 原厂 J5 单轴实机校准
 

@@ -235,3 +235,5 @@ python3 extensions.py --integrate
 The analysis and limit checks read the exported tables. The commands for scene 04 integrate the dynamics, check pre-contact alignment and reuse the targets under four physical settings. The two observer scripts rebuild the solver with extra read-only calls. The contact check compares the published tables and draws the force figure. The last command rebuilds the extended trials and verifies their trajectory digests on the reference build. Use fresh output paths and compare the new CSV files with the packaged tables. To regenerate the comparison plots, run `python3 analysis.py --plot` and `python3 alignment.py --plot` with Matplotlib installed.
 
 [Demonstrations](../M2-035/) · [Training](../M2-036/) · [Sensitivity](../M2-038/) · [Portfolio](../../README.md)
+
+[Experiment archive](../) · [Project documentation](../../docs/)

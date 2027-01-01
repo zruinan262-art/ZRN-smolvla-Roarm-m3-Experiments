@@ -22,3 +22,5 @@ The ordering often looked right even when neither prediction crossed the thresho
 In Bullet, each model approached within 50 mm at B and E. Neither picked up the ball in six trials. At E, round seven pushed the ball horizontally by 33.33 mm with one finger. The two fingers never held it together. I kept round six as the reference for [single-step review](../LELAB-006/).
 
 The same positions and overlapping validation windows recur across experiments. A one-window difference is too small to establish a general ranking.
+
+[Experiment archive](../) · [Project documentation](../../docs/)

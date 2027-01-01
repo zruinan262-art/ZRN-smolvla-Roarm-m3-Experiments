@@ -1,3 +1,5 @@
+> **Historical record.** These notes describe a past session. For the current public workflow, see the [quick start](../docs/quickstart/) and [experiment index](../experiments/).
+
 # 15 天 Sprint 计划
 
 | 编号 | 日期 | 任务 | 状态 |

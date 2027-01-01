@@ -22,7 +22,7 @@
 codex --no-daemon -C "$HOME/roarm_ws" -s workspace-write -a on-request
 ```
 
-[启动脚本](../vla_project/scripts/codex_capture_session.sh)只新开 Codex。使用当前终端环境，指定项目目录，保留工作区沙箱，按需请求审批。不会改变全局设置或自动启动硬件。脚本参数和本机 CLI 支持情况已核对，未实际启动交互会话。若上层策略允许，在新会话让 Codex **经单次审批**运行仅输出 WINDOWS_OK 的 PowerShell 命令确认路径。正常情况下从 Codex 界面审批即可，后续不需要反复使用 Win+R。默认沙箱内直接调用仍可能被拦截。实际采集仍需单独授权并符合现场条件。
+启动脚本 *(not in this snapshot)*只新开 Codex。使用当前终端环境，指定项目目录，保留工作区沙箱，按需请求审批。不会改变全局设置或自动启动硬件。脚本参数和本机 CLI 支持情况已核对，未实际启动交互会话。若上层策略允许，在新会话让 Codex **经单次审批**运行仅输出 WINDOWS_OK 的 PowerShell 命令确认路径。正常情况下从 Codex 界面审批即可，后续不需要反复使用 Win+R。默认沙箱内直接调用仍可能被拦截。实际采集仍需单独授权并符合现场条件。
 
 ## 持久授权的范围
 

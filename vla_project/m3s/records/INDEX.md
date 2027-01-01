@@ -27,7 +27,7 @@
 
 ## DAY-CLOSE-20261218-001 · 2026-12-18 KST · 已收尾，停止自动推进
 
-[当日开发日志](../../daily_logs/2026-12-18.md) · [恢复入口](../../NEXT_TASK.md) · [关闭证据](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/DAY-CLOSE-20261218-001/closure.json)。CAM-001、中文服务及 COM4 已关闭，物理断电待确认。暂停点 `AFTER_RX06_FIX_CLOSED_RX07_RATE_SHORT_RX08_53_OF_100_NO_REOPEN`。下一任务 `M3S-SMOL-TRAIN-002.7-M1-RX07-FIX-001`，修正后 10 Hz 仅离线通过。
+[当日开发日志](../../daily_logs/2026-12-18.md) · [恢复入口](../../NEXT_TASK.md) · 关闭证据 *(local file)*。CAM-001、中文服务及 COM4 已关闭，物理断电待确认。暂停点 `AFTER_RX06_FIX_CLOSED_RX07_RATE_SHORT_RX08_53_OF_100_NO_REOPEN`。下一任务 `M3S-SMOL-TRAIN-002.7-M1-RX07-FIX-001`，修正后 10 Hz 仅离线通过。
 
 ## M3S-SMOL-TRAIN-002.7-M1-RX06-FIX-FAST-TRACK-001 · 2026-12-18 00:33 KST · AFTER_RX06_FIX_CLOSED_RX07_RATE_SHORT_RX08_53_OF_100_NO_REOPEN
 
@@ -63,11 +63,11 @@
 
 ## M3S-SMOL-TRAIN-002.7-M1 · 2026-12-17 21:49 KST · STATIC_ONLY
 
-[真实验收](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/static-20261217T123105Z/report/验收报告.html) · [静态示教台](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/static-20261217T123105Z/report/index.html) · [本轮状态](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/static-20261217T123105Z/report/status.json) · [复位电路](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/static-20261217T123105Z/checks/circuit.png)。用户仅授权静态通信和观测。21:40 用户报告主电源关，Type-C 已接。Windows 当前实例、服务和注册表匹配 COM4。10 Hz 回读 50/50 帧，20 Hz 回读 96/100 帧。新 Windows 入口 `F:\Robot_Experiments\M1-Static.cmd` 只枚举和采集 CAM-001，无串口打开。已独立核对两轮 296 帧。20 Hz 第二轮缺 4 个时段，硬件丢包率未知。上电前先通知用户。准入状态为 PAUSED_BEFORE_SERIAL_OPEN。未进入首次拖动。
+真实验收 *(local file)* · 静态示教台 *(local file)* · 本轮状态 *(local file)* · 复位电路 *(local file)*。用户仅授权静态通信和观测。21:40 用户报告主电源关，Type-C 已接。Windows 当前实例、服务和注册表匹配 COM4。10 Hz 回读 50/50 帧，20 Hz 回读 96/100 帧。新 Windows 入口 `F:\Robot_Experiments\M1-Static.cmd` 只枚举和采集 CAM-001，无串口打开。已独立核对两轮 296 帧。20 Hz 第二轮缺 4 个时段，硬件丢包率未知。上电前先通知用户。准入状态为 PAUSED_BEFORE_SERIAL_OPEN。未进入首次拖动。
 
-**M3S-SMOL-TRAIN-002 · 2026-12-17 21:25 KST**　[统一验收](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/reports/mock-20261217T113539Z/验收报告.html) · [电脑示教台](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/reports/mock-20261217T113539Z/index.html) · [封存证据](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/manifests/mock-20261217T113539Z/acceptance.json)。仅离线，未新增硬件实验。微雪串口录制会请求整臂卸力，本地 0.84 样例先执行 Move_to_location，实物固件、J6 独立保持与逐轴刷新均未验证。虚拟串口 20/10 Hz 分别完整收到 526/100 条。002.7-M1 停在实机接入前，下一步先准备空载静态检查。计划断电由用户手动操作。
+**M3S-SMOL-TRAIN-002 · 2026-12-17 21:25 KST**　统一验收 *(local file)* · 电脑示教台 *(local file)* · 封存证据 *(local file)*。仅离线，未新增硬件实验。微雪串口录制会请求整臂卸力，本地 0.84 样例先执行 Move_to_location，实物固件、J6 独立保持与逐轴刷新均未验证。虚拟串口 20/10 Hz 分别完整收到 526/100 条。002.7-M1 停在实机接入前，下一步先准备空载静态检查。计划断电由用户手动操作。
 
-**M3S-SMOL-TRAIN-001 · 2026-12-17 20:15 KST**　[12 月 17 日示教审计与暂停点](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-001/reports/prep-20261217T101359Z/验收报告.html) · [单向采集协议](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-001/reports/prep-20261217T101359Z/采集协议.html)。仅离线，主段 10,382 图、532 组状态、129 次手机按键。真实目标 0，尚无新六轴复验，手机配对维持结束，实机暂停。
+**M3S-SMOL-TRAIN-001 · 2026-12-17 20:15 KST**　12 月 17 日示教审计与暂停点 *(local file)* · 单向采集协议 *(local file)*。仅离线，主段 10,382 图、532 组状态、129 次手机按键。真实目标 0，尚无新六轴复验，手机配对维持结束，实机暂停。
 
 **M3S-NVS-001 · 2026-12-17**　[串口与 NVS 核查](M3S-NVS-001.md)。仅检查端口和官方示例，未擦除、未重启。
 
@@ -89,7 +89,7 @@
 
 **M3S-PHONE-001 · 2026-12-17**　[三星手机全程示教与 SmolVLA 旁观](M3S-PHONE-001.md) · [网页功能](M3S-WEB-001.md)。手机手动红球入筐获用户确认，后续画面见球在筐内。手机录屏 129 次按键、5 份旁观预测。完整成功段没有实机关节与画面配对，未通过自动抓放。
 
-**2026-12-17 · M3S-002.1-PARK-001**　断电事件后用户已自行上电，当前状态以最新交接为准。空载撤离和收爪已结束，随后发生断电下落。正常关机改为先按[实拍参考](/mnt/f/VLA_Resources/RoArm-M3-S/Offline/M3S-002.1-PARK-001/park-reference.png)安全收拢并确认失电承重，实机方法待验证。先查看[最新暂停点](../../NEXT_TASK.md)和[安全记录](SAFETY.md)，下方旧阶段验收按各自日期保留。
+**2026-12-17 · M3S-002.1-PARK-001**　断电事件后用户已自行上电，当前状态以最新交接为准。空载撤离和收爪已结束，随后发生断电下落。正常关机改为先按实拍参考 *(local file)*安全收拢并确认失电承重，实机方法待验证。先查看[最新暂停点](../../NEXT_TASK.md)和[安全记录](SAFETY.md)，下方旧阶段验收按各自日期保留。
 
 2026-12-09（Asia/Seoul）。M3S-001-PREP-001 从 CALIB-SEARCH-001.8 关闭状态恢复。第三方 SmolVLA 模型、数据集和既有实验保留，Action Adapter 继续锁定。后续路线采集本机 M3-S 的标定和示教，跨型号映射恢复已结项。
 
@@ -129,7 +129,7 @@ CAM-001.7 已结项，复用内参和通过回放验收的集成。传统视觉�
 
 ## M3S-PLAN-UPDATE-001 · 2026-12-12
 
-路线、器材与规范已归档。沿用 FAST-DEV-001 和 AUTO-DEV-001，以实机自主抓放 MVP 为主线。首版采用单摄像头、单机械臂、单目标、单任务。冻结的仿真 DEMO-V1 独立保留，第三方 Action Adapter 继续锁定。云端 GPU 暂停，正式付费训练另行授权。[开发规范](../../../AGENTS.md#fast-dev-001--smolvla-实机抓取-mvp) · [现场验收](ACCEPTANCE.md)
+路线、器材与规范已归档。沿用 FAST-DEV-001 和 AUTO-DEV-001，以实机自主抓放 MVP 为主线。首版采用单摄像头、单机械臂、单目标、单任务。冻结的仿真 DEMO-V1 独立保留，第三方 Action Adapter 继续锁定。云端 GPU 暂停，正式付费训练另行授权。开发规范 *(not in this snapshot)* · [现场验收](ACCEPTANCE.md)
 
 | 顺序 | 编号 | 阶段及状态 |
 |---:|---|---|

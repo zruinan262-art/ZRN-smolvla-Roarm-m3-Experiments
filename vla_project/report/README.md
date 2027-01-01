@@ -60,7 +60,7 @@
 
 待补充，链接当日证据及相关档案。
 
-每日在 [daily_logs](../daily_logs/) 保存日期、DAY 与实验编号、实际命令及退出状态、截图、代码路径或版本、输出、失败与结果。截图与图表归入 figures，视频归入 videos，附录链接 [历史学习索引](../../learning_records/INDEX.md) 和 [项目实验](../EXPERIMENTS.md)。
+每日在 [daily_logs](../daily_logs/) 保存日期、DAY 与实验编号、实际命令及退出状态、截图、代码路径或版本、输出、失败与结果。截图与图表归入 figures，视频归入 videos，附录链接 [历史学习索引](../../archive/learning_records/INDEX.md) 和 [项目实验](../EXPERIMENTS.md)。
 
 ## VLA-002.2 静态兼容性记录
 
@@ -76,7 +76,7 @@ VLA-REF-002 和 003 本次返回 HTTP 403。技术结论以本地 Waveshare 固�
 
 ## VLA-002.2-2 远程证据与历史版本核对
 
-已归档 GH-005、GH-006、GH-007 的用户报告与本地 Blob 核对，参见 [实验](../EXPERIMENTS.md#vla-00222-远程证据与历史版本核对)。推荐先验收上游 v0.3.3 的原生 SmolVLA 与 v2.1。备选为 v0.4.4 的本地转换。证据 [历史数据加载器](https://github.com/huggingface/lerobot/blob/v0.3.3/src/lerobot/datasets/lerobot_dataset.py#L72)、[历史模型配置](https://github.com/huggingface/lerobot/blob/v0.3.3/src/lerobot/policies/smolvla/configuration_smolvla.py#L23-L43)、[v3 转换器](https://github.com/huggingface/lerobot/blob/v0.4.4/src/lerobot/datasets/v30/convert_dataset_v21_to_v30.py#L408-L475)。
+已归档 GH-005、GH-006、GH-007 的用户报告与本地 Blob 核对，参见 [实验](../EXPERIMENTS.md#vla-0022-2-远程证据与历史版本核对)。推荐先验收上游 v0.3.3 的原生 SmolVLA 与 v2.1。备选为 v0.4.4 的本地转换。证据 [历史数据加载器](https://github.com/huggingface/lerobot/blob/v0.3.3/src/lerobot/datasets/lerobot_dataset.py#L72)、[历史模型配置](https://github.com/huggingface/lerobot/blob/v0.3.3/src/lerobot/policies/smolvla/configuration_smolvla.py#L23-L43)、[v3 转换器](https://github.com/huggingface/lerobot/blob/v0.4.4/src/lerobot/datasets/v30/convert_dataset_v21_to_v30.py#L408-L475)。
 
 ## VLA-003 开发环境证据
 

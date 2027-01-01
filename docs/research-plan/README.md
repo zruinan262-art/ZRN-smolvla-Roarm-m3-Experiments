@@ -8,6 +8,8 @@
 
 **January 1 update.** [Round seven](../../experiments/M2-042/) is complete. I retained round six as a comparison after the [opening gain](../../experiments/M2-043/) and [trajectory](../../experiments/M2-044/) experiments. The curriculum remains a proposal. [Stationary calibration](../../experiments/CAL-001/) and [archived review](../../experiments/LELAB-006/) are separate hardware preparation steps.
 
+The next alignment study asks whether the first five joints can position the fingers on opposite sides of the red ball before closure. For the first supervised hardware trial, I plan to use the R6 policy with the ball in a fixed position and an operator present. Physical motion requires completed calibration and safety checks.
+
 ## First milestone and curriculum
 
 The immediate goal is an independent red-ball grasp in simulation. Both fingers must sustain credible contact, the ball must clear its support by at least 20 mm and the policy must hold it there for at least two continuous seconds. The existing safety and penetration checks apply. Transport and placement can wait.
@@ -59,3 +61,5 @@ First identify backlash, gravity-induced sag, structural compliance, servo zero 
 ### 5. Gripper Design and Hardware Adaptation
 
 Compare gripper geometries and contact materials under matched object poses, approach errors and loads. Record grasp success, slip during the hold and the largest offset that still permits a stable grasp. Keep changes to the mechanical design separate from policy adaptation in the records.
+
+[Project documentation](../) · [Project home](../../README.md)

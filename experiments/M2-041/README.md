@@ -36,3 +36,5 @@ Across 100 additional CG2 calls, 72 finished in under 200 ms. The mean was 188.5
 The five predicted steps span one second of recorded motion at 5 Hz. Replanning from a fresh observation every 200 ms is a stricter requirement. The timing results and [observed image gaps](../M2-040/) leave that requirement unverified.
 
 The [public audit](../LELAB-005/verify.py) recomputes both speedups and counts from the aggregate tables. Blank fields in the CSV denote an inapplicable measurement or a comparison that was omitted in the repeat run.
+
+[Experiment archive](../) · [Project documentation](../../docs/)

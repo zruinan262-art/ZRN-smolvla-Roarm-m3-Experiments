@@ -1,6 +1,6 @@
 ## CODEX-CONFIG-001 / WSL-INTEROP-FIX-003 · 2026-12-17 22:45 KST
 
-[零参数命令表、预期输出与退出码](../vla_project/scripts/wsl_interop/fix003/README.md) · [策略检查与恢复命令](WSL-INTEROP-FIX-003.md)。
+[零参数命令表、预期输出与退出码](../../vla_project/scripts/wsl_interop/fix003/README.md) · [策略检查与恢复命令](WSL-INTEROP-FIX-003.md)。
 
 ## DEMO-V1-FINAL-REFINEMENT-001 · 2026-12-07
 
@@ -8,7 +8,7 @@ SYNTHETIC_RENDERED_RGB / MOCK_KINEMATIC_EXECUTION。 DEVELOPMENT_VERIFIED，PEND
 
 本版使用 bash build.bash 编译 overlay，使用 bash start.bash 启动本机 Mock。运行与测量命令见交付 evidence/COMMANDS.md。
 
-[交付报告](../vla_project/outputs/VLA-DEMO-001/DEMO-V1-FINAL-REFINEMENT-001/REPORT.md)
+[交付报告](../../vla_project/outputs/VLA-DEMO-001/DEMO-V1-FINAL-REFINEMENT-001/REPORT.md)
 
 # 命令记录
 
@@ -235,19 +235,19 @@ AI-001.8.2.1 补录的命令仅供历史归档。未找回的命令及日志见 
 - `~/vla_envs/waveshare/bin/python -I -m pip --isolated install --no-cache-dir -i https://pypi.org/simple --upgrade pip setuptools wheel` 隔离 Python、指定公共索引并实际升级构建工具。退出 0。
 - `env -u PYTHONPATH -u PYTHONHOME ~/vla_envs/waveshare/bin/python -B -m unittest discover -s tests -v` 清除继承的 Python 路径，关闭字节码写入，详细运行工程测试和 TCP 回环。第一轮 29 项全部通过，退出 0。
 
-VLA 恢复命令、版本约束和 FFmpeg PATH 见 [运行环境](../vla_project/RUNTIME_SETUP.md)。固定配置通过 `curl -fLsS --max-filesize 32768 URL -o /tmp/vla-sbx005-pi0-config.json` 下载，限制响应体大小并在 HTTP 失败时返回错误。随后以官方 `PreTrainedConfig.from_pretrained` 在本地离线解析。数据集用 `ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,nb_frames,r_frame_rate -of json VIDEO` 独立核实视频流。
+VLA 恢复命令、版本约束和 FFmpeg PATH 见 [运行环境](../../vla_project/RUNTIME_SETUP.md)。固定配置通过 `curl -fLsS --max-filesize 32768 URL -o /tmp/vla-sbx005-pi0-config.json` 下载，限制响应体大小并在 HTTP 失败时返回错误。随后以官方 `PreTrainedConfig.from_pretrained` 在本地离线解析。数据集用 `ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,nb_frames,r_frame_rate -of json VIDEO` 独立核实视频流。
 
 ## VID-007 与 VLA-DEV-003 · 2026-11-30
 
-`bash scripts/with_ffmpeg.sh MODE COMMAND` 为子进程选编码器并传递退出状态。MODE 为 auto、env002、btbn、system 或 cloud。使用 `command -v`、`readlink -f`、`ffmpeg -version` 和 `ffprobe -version` 核验工具来源。`sha256sum -c SHA256.local.txt` 对比 BtbN 本地记录。 `curl -I` 只检查门控文件 HTTP 状态。`python -B -m scripts.check_pi0 --storage PATH` 检查模型配置、缓存、磁盘和 CUDA，`--require-ready` 门槛为授权 tokenizer、空间及原生 BF16。`python -B -m scripts.load_model --device cpu --preflight` 只检查本地文件。完整方案见 [部署](../vla_project/DEPLOYMENT.md)。
+`bash scripts/with_ffmpeg.sh MODE COMMAND` 为子进程选编码器并传递退出状态。MODE 为 auto、env002、btbn、system 或 cloud。使用 `command -v`、`readlink -f`、`ffmpeg -version` 和 `ffprobe -version` 核验工具来源。`sha256sum -c SHA256.local.txt` 对比 BtbN 本地记录。 `curl -I` 只检查门控文件 HTTP 状态。`python -B -m scripts.check_pi0 --storage PATH` 检查模型配置、缓存、磁盘和 CUDA，`--require-ready` 门槛为授权 tokenizer、空间及原生 BF16。`python -B -m scripts.load_model --device cpu --preflight` 只检查本地文件。完整方案见 [部署](../../vla_project/DEPLOYMENT.md)。
 
 ## VLA-DEV-003.8–005 · 2026-11-30
 
-`git -C ~/lerobot_waveshare rev-parse HEAD` 核对源码提交。Hub 固定 revision API 用 `?blobs=true` 查看 LFS 元数据，`curl -sSI` 只发 HEAD。`scripts.fetch_pi0 --plan` 无写入检查，`--verify-only` 对现有文件验大小、SHA256 和张量头。`scripts.check_tokenizer` 离线校验专用缓存及两个抓取指令。实际退出和命令见 [项目实验](../vla_project/EXPERIMENTS.md)。
+`git -C ~/lerobot_waveshare rev-parse HEAD` 核对源码提交。Hub 固定 revision API 用 `?blobs=true` 查看 LFS 元数据，`curl -sSI` 只发 HEAD。`scripts.fetch_pi0 --plan` 无写入检查，`--verify-only` 对现有文件验大小、SHA256 和张量头。`scripts.check_tokenizer` 离线校验专用缓存及两个抓取指令。实际退出和命令见 [项目实验](../../vla_project/EXPERIMENTS.md)。
 
 ## VLA-DEV-003.8–006 下载与回归
 
-`df -B1 /mnt/f vla_project/models` 比较 Windows 挂载和 WSL 虚拟文件系统。`stat -c '%n %s' /mnt/f/WSL/Ubuntu-22.04/ext4.vhdx` 核对实际 WSL 存储路径。`fetch_pi0 --download-weights` 固定 revision 单文件，`--verify-only` 流式哈希并检视张量头；参数见 [运行环境](../vla_project/RUNTIME_SETUP.md)。`python -I -m pip check` 检查依赖，`python -B -m unittest discover -s tests -v` 验收工程。AutoDL 停止、归档、恢复脚本的命令见 [部署](../vla_project/DEPLOYMENT.md)。
+`df -B1 /mnt/f vla_project/models` 比较 Windows 挂载和 WSL 虚拟文件系统。`stat -c '%n %s' /mnt/f/WSL/Ubuntu-22.04/ext4.vhdx` 核对实际 WSL 存储路径。`fetch_pi0 --download-weights` 固定 revision 单文件，`--verify-only` 流式哈希并检视张量头；参数见 [运行环境](../../vla_project/RUNTIME_SETUP.md)。`python -I -m pip check` 检查依赖，`python -B -m unittest discover -s tests -v` 验收工程。AutoDL 停止、归档、恢复脚本的命令见 [部署](../../vla_project/DEPLOYMENT.md)。
 
 ## VLA-DEV-007
 
@@ -269,7 +269,7 @@ VLA 恢复命令、版本约束和 FFmpeg PATH 见 [运行环境](../vla_project
 
 ## VLA-DEV-004.2 · Vast.ai 停机准备（2026-11-30）
 
-本地执行入口检查、逐脚本 bash -n、git archive/ls-tree 统计固定源码、sha256sum -c 校验 A/D、tar -xzf 到隔离目录、实际缓存 scripts.check_tokenizer 和三个 CLI --help，均退出 0。五轮显存报告使用 CPU/替身专项，退出 0。云端完整命令见 [部署](../vla_project/DEPLOYMENT.md)。
+本地执行入口检查、逐脚本 bash -n、git archive/ls-tree 统计固定源码、sha256sum -c 校验 A/D、tar -xzf 到隔离目录、实际缓存 scripts.check_tokenizer 和三个 CLI --help，均退出 0。五轮显存报告使用 CPU/替身专项，退出 0。云端完整命令见 [部署](../../vla_project/DEPLOYMENT.md)。
 
 ## VLA-DEV-004.2.1 · 正式实验门控（2026-11-30）
 

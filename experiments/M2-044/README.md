@@ -30,3 +30,5 @@ The other 48 trials cover masks 3 through 6 on the first noise draw. Mask bits 1
 Reducing drift did little for the closest approach. For example, the median drift fell from 52.95 to 6.07 mm when I restored J6, while the median closest approach remained over 100 mm. The feedback intervention isolates a reason for trajectory changes. It cannot establish that the reference trajectory can grasp the ball. Substituting recorded observations belongs in simulation only.
 
 The CSV uses model, rep and cell as the matching key. The shift3 column measures displacement from the reference tool position at three seconds. The min_mm column measures the smallest tool-to-ball distance across the full run. Use [the checker](../LELAB-006/verify.py) to reproduce the comparison and run `python3 experiments/M2-044/plot.py` to regenerate the figure.
+
+[Experiment archive](../) · [Project documentation](../../docs/)

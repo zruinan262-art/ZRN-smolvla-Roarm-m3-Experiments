@@ -176,7 +176,7 @@ PROJECT-PAUSE-002 对本地 Demo V1 的开发暂停已解除。用户正式授�
 
 # 实验档案
 
-实验模板包括编号、日期、目标、命令与退出状态、涉及文件、原始输出、结论、状态、问题、下一步。历史实验参见 [ROS2 档案](../learning_records/EXPERIMENTS.md)。
+实验模板包括编号、日期、目标、命令与退出状态、涉及文件、原始输出、结论、状态、问题、下一步。历史实验参见 [ROS2 档案](../archive/learning_records/EXPERIMENTS.md)。
 
 ## VLA-001-02 只读环境盘点
 
@@ -541,7 +541,7 @@ ENV-002：unittest 29 项、28 通过、1 跳过；单臂及双臂 MOCK 各 3 �
 
 GemmaTokenizerFast，pad ID 0，固定源码返回两组 [4, 48] Tensor，ID 为 torch.int64，mask 为 torch.bool。四句去除特殊 token 后逐字解码为原句加一个换行。已经带换行的输入输出一致。官方超长单句保留 363 token，另行显式截断得到相同的前 48 个 token。中文编码验收范围为 tokenizer 和文本预处理，任务执行能力待验证。
 
-SDK 访问及下载退出 0。独立进程设置 HF_HUB_OFFLINE=1、TRANSFORMERS_OFFLINE=1，按固定目录和官方仓库 ID 加载并调用固定源码的 prepare_language，退出 0。将 blobs、snapshots、refs/main 归档并解包到独立缓存后复跑退出 0，除路径外 JSON 完全一致。两次专项均通过。详细命令见 [命令档案](../learning_records/COMMANDS.md)，原始证据见 `outputs/VLA-DEV-003.9/`。
+SDK 访问及下载退出 0。独立进程设置 HF_HUB_OFFLINE=1、TRANSFORMERS_OFFLINE=1，按固定目录和官方仓库 ID 加载并调用固定源码的 prepare_language，退出 0。将 blobs、snapshots、refs/main 归档并解包到独立缓存后复跑退出 0，除路径外 JSON 完全一致。两次专项均通过。详细命令见 [命令档案](../archive/learning_records/COMMANDS.md)，原始证据见 `outputs/VLA-DEV-003.9/`。
 
 首次 unittest 退出 1（47 通过，3 错误，0 跳过），默认 Hugging Face datasets 缓存路径只读。将 HF_HOME 指向临时可写目录后退出 0（50 通过，0 失败，0 跳过）。ENV-002 pip check 退出 0。Waveshare 与上游 LeRobot 工作树干净且提交一致。ROS2 跟踪源码相对 b792457 无差异，ENV-003 仅 pip 22.0.2 和 setuptools 59.6.0。Git diff --check 退出 0。
 

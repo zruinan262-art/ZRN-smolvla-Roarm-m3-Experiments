@@ -1,6 +1,6 @@
 # M2-009　空载拖动预测分析
 
-[交互图表](index.html) · [逐轴误差](errors.csv) · [原始评分](results.json)
+交互图表 *(not in this snapshot)* · 逐轴误差 *(not in this snapshot)* · 原始评分 *(not in this snapshot)*
 
 同一条示教的片段留出，标签 DERIVED_ACTION。图像、当前关节、语言和固定噪声种子 7008 保持一致。Step 0 为 M2-008 微调前的本地权重。已逐项核对 M2-008 两端的窗口编号、输入状态与目标，复算 MAE 和 RMSE 与存档一致。每个窗口未来 10 步、六轴等权，RMSE 先汇总平方再开方。各格均为 MAE / RMSE，单位 rad。
 

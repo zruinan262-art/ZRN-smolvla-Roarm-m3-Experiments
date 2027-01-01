@@ -369,3 +369,5 @@ python3 probes.py --plot
 ```
 
 The script verifies the individual gate decisions and paired changes, then checks that tolerances cannot promote a grasp. Plotting needs Matplotlib and the figure style in [M2-035](../M2-035/figures.py). [CPU instructions](../M2-037/README.md) describe how to rerun the geometry experiment. Replaying the physical recordings requires the withheld feedback and scene construction inputs.
+
+[Experiment archive](../) · [Project documentation](../../docs/)

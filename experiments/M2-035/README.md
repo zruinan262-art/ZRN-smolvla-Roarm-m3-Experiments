@@ -61,3 +61,5 @@ python3 figures.py
 The first command uses the Python 3.10+ standard library. It checks row totals, split counts, attribution and timestamp rules. The second uses Matplotlib to rebuild the graphics. Reproducing the episode screening requires access to the private recordings and an independent review of ambiguous events. No source camera frames or individual joint traces are included.
 
 [Portfolio](../../README.md) · [Training](../M2-036/) · [Physics](../M2-037/)
+
+[Experiment archive](../) · [Project documentation](../../docs/)

@@ -8,7 +8,7 @@ SYNTHETIC_RENDERED_RGB / MOCK_KINEMATIC_EXECUTION
 
 Scene B 蓝球曾在 move to place 与障碍物发生规划碰撞。蓝球、红圆柱和蓝圆柱也有附加净空拒绝。通过有限重规划、Scene B 专用布局和搜索余量解决。蓝圆柱、红球缩短最短逼近，实际碰撞和双重审计继续核对。
 
-[专项报告及证据](../vla_project/outputs/VLA-DEMO-001/DEMO-V1-BUGFIX-002/REPORT.md)
+[专项报告及证据](../../vla_project/outputs/VLA-DEMO-001/DEMO-V1-BUGFIX-002/REPORT.md)
 
 ## DEMO-V1-BUGFIX-001 · FAST-TRACK · 2026-12-08
 
@@ -16,7 +16,7 @@ SYNTHETIC_RENDERED_RGB / MOCK_KINEMATIC_EXECUTION
 
 原会话红圆柱三次 MTC 无解有 link5/OBJ-003 在途碰撞，另三次候选因 link5/OBJ-001 净空低于 2 mm 被拒绝。检测输出有独立断档。通过有界重新规划和无损 PNG 传输修复，保留真实失败记录与 450 ms 门限。MoveGroup/RViz 的关闭异常仍留档，ROS 图已清空。
 
-[专项报告与证据](../vla_project/outputs/VLA-DEMO-001/DEMO-V1-BUGFIX-001/REPORT.md)
+[专项报告与证据](../../vla_project/outputs/VLA-DEMO-001/DEMO-V1-BUGFIX-001/REPORT.md)
 
 ## PHASE-02-RECOVERY-005 · 2026-12-02
 
@@ -24,7 +24,7 @@ SYNTHETIC_RENDERED_RGB / MOCK_KINEMATIC_EXECUTION
 
 本轮只做离线审查、计算和归档。未切换控制接口，未启动仿真，未执行 Effort/Velocity、V2、GPU、实机、安装、上传、官方源码修改或 Git commit/push。GPU_PAUSED_BY_USER。001.5-R.16–R.19 已制定但未授权、NOT_RUN。未进入 001.2 或 PHASE-03。
 
-[实验与设计](../vla_project/demo/EXPERIMENTS.md) · [暂停点](../vla_project/demo/NEXT_TASK.md)
+[实验与设计](../../vla_project/demo/EXPERIMENTS.md) · [暂停点](../../vla_project/demo/NEXT_TASK.md)
 
 ## PHASE-02-RECOVERY-004 · 2026-12-02
 
@@ -34,7 +34,7 @@ SYNTHETIC_RENDERED_RGB / MOCK_KINEMATIC_EXECUTION
 
 **BLOCKED：首次 10 mm 无支撑载荷转移。** 继续保持 GPU_PAUSED_BY_USER。V2、云端、实机、安装、上传、Git commit/push、修改官方源码或结构均未在本轮授权。未进入 001.2 与 PHASE-03。
 
-[实验与结果](../vla_project/demo/EXPERIMENTS.md) · [恢复点](../vla_project/demo/NEXT_TASK.md)
+[实验与结果](../../vla_project/demo/EXPERIMENTS.md) · [恢复点](../../vla_project/demo/NEXT_TASK.md)
 
 ## PHASE-02-RECOVERY-003 · 2026-12-02 当前状态
 
@@ -44,7 +44,7 @@ SYNTHETIC_RENDERED_RGB / MOCK_KINEMATIC_EXECUTION
 
 本轮仅本地隔离仿真，保留官方原始夹爪、运动链和碰撞几何。GPU_PAUSED_BY_USER。V2、云端、实机、安装、上传、Git commit/push、修改官方源码和更换控制路线均不在本轮授权内。
 
-[实验](../vla_project/demo/EXPERIMENTS.md) · [恢复点](../vla_project/demo/NEXT_TASK.md) · [SeededJTC](../vla_project/demo/physics/SEEDED_JTC.md)
+[实验](../../vla_project/demo/EXPERIMENTS.md) · [恢复点](../../vla_project/demo/NEXT_TASK.md) · [SeededJTC](../../vla_project/demo/physics/SEEDED_JTC.md)
 
 ## PHASE-02-RECOVERY-002 · 2026-12-02 当前状态
 
@@ -60,7 +60,7 @@ SYNTHETIC_RENDERED_RGB / MOCK_KINEMATIC_EXECUTION
 - Scene-001/002 30 mm 平面双球，采用原固定基座与 2 mm 地面修正，各通过 5 秒稳态、桌面碰撞正对照与静止球心检查。台面尺寸、球初始状态和基座坐标未随地面改变，原始和当前场景参数已保存。
 - 精确版本、函数、行号见 PHASE-02-RECOVERY-002/SOURCE_AUDIT.md。六轴、ROS2 参考、接口归属、启动日志和物理试次见 timeline.jsonl 与逐组证据。此轮均为 DIAGNOSTIC_ONLY。
 
-[恢复点](../vla_project/demo/NEXT_TASK.md) · [故障与实验](../vla_project/demo/EXPERIMENTS.md)
+[恢复点](../../vla_project/demo/NEXT_TASK.md) · [故障与实验](../../vla_project/demo/EXPERIMENTS.md)
 
 # 错误记录
 
@@ -137,13 +137,13 @@ pip 报告其缓存目录或父目录所有者不符或不可写，已禁用缓�
 
 ## VID-007 与 VLA-DEV-003 · 2026-11-30
 
-BtbN 复现 preset 10 画质警告。官方生产时间戳路径已修复。匿名 tokenizer HEAD HTTP 401，CUDA/NVML 未在当前沙箱通过。错误、处理与复验见 [项目错误档案](../vla_project/ERRORS.md)。
+BtbN 复现 preset 10 画质警告。官方生产时间戳路径已修复。匿名 tokenizer HEAD HTTP 401，CUDA/NVML 未在当前沙箱通过。错误、处理与复验见 [项目错误档案](../../vla_project/ERRORS.md)。
 
 ## VLA-DEV-003.8–003.9 · 2026-11-30
 
-真实 verify-only 和 tokenizer 检查各退出 2，分别缺大型权重和经授权的 PaliGemma 缓存。合成回归与公开元数据通过，真实前置条件待用户授权或操作。见 [项目错误](../vla_project/ERRORS.md)。
+真实 verify-only 和 tokenizer 检查各退出 2，分别缺大型权重和经授权的 PaliGemma 缓存。合成回归与公开元数据通过，真实前置条件待用户授权或操作。见 [项目错误](../../vla_project/ERRORS.md)。
 
-VLA-DEV-006 首次回归定位到时钟列表未追加，修复后 40 项通过。003.9 真实门控 HTTP 403 仅阻塞 tokenizer 和依赖其的完整运行，见 [项目错误](../vla_project/ERRORS.md)。
+VLA-DEV-006 首次回归定位到时钟列表未追加，修复后 40 项通过。003.9 真实门控 HTTP 403 仅阻塞 tokenizer 和依赖其的完整运行，见 [项目错误](../../vla_project/ERRORS.md)。
 
 003.8 首次下载后整文件 mmap 返回 ENOMEM。保留原文件，改读 header 和流式校验，独立复验已通过。
 
@@ -168,11 +168,11 @@ VLA-DEV-006 首次回归定位到时钟列表未追加，修复后 40 项通过�
 
 保留 XY 偏差、关停异常、DDS 权限、阶段反馈、离散检测及 Mock 局限。
 
-PAUSED_BY_USER / GPU_PAUSED_BY_USER。恢复点 OFFICIAL-009-UI-001.8，WAITING_USER_VERIFICATION。OFFICIAL-009-B NOT_RUN，XY 专项仍 OPEN。[收尾记录](../vla_project/outputs/VLA-DEMO-001/DAY-CLOSE-20261203/KNOWN-ISSUES.md)。
+PAUSED_BY_USER / GPU_PAUSED_BY_USER。恢复点 OFFICIAL-009-UI-001.8，WAITING_USER_VERIFICATION。OFFICIAL-009-B NOT_RUN，XY 专项仍 OPEN。[收尾记录](../../vla_project/outputs/VLA-DEMO-001/DAY-CLOSE-20261203/KNOWN-ISSUES.md)。
 
 ## DAY-CLOSE-20261204 · KST 12 月 3 日夜间至 12 月 4 日凌晨
 
-现行状态 PAUSED_BY_USER，暂停在 OFFICIAL-010.7 COMPLETED / DEVELOPMENT_VERIFIED。OFFICIAL-009-UI-001.8 保持 EVIDENCE_INCOMPLETE，OFFICIAL-009-B.7 为 COMPLETED / USER_VERIFIED，UI-002.1–.4 开发通过，UI-002.5 USER_ACCEPTANCE_SKIPPED_BY_USER。OFFICIAL-011 仅登记计划，GPU_PAUSED_BY_USER。失败、中断与修复见收尾实验档案，原问题均保持 OPEN。[收尾总览](../vla_project/outputs/VLA-DEMO-001/DAY-CLOSE-20261204/SUMMARY.md) · [实验及失败记录](../vla_project/outputs/VLA-DEMO-001/DAY-CLOSE-20261204/EXPERIMENTS.md) · [下一阶段](../vla_project/outputs/VLA-DEMO-001/DAY-CLOSE-20261204/NEXT_TASK.md)。
+现行状态 PAUSED_BY_USER，暂停在 OFFICIAL-010.7 COMPLETED / DEVELOPMENT_VERIFIED。OFFICIAL-009-UI-001.8 保持 EVIDENCE_INCOMPLETE，OFFICIAL-009-B.7 为 COMPLETED / USER_VERIFIED，UI-002.1–.4 开发通过，UI-002.5 USER_ACCEPTANCE_SKIPPED_BY_USER。OFFICIAL-011 仅登记计划，GPU_PAUSED_BY_USER。失败、中断与修复见收尾实验档案，原问题均保持 OPEN。[收尾总览](../../vla_project/outputs/VLA-DEMO-001/DAY-CLOSE-20261204/SUMMARY.md) · [实验及失败记录](../../vla_project/outputs/VLA-DEMO-001/DAY-CLOSE-20261204/EXPERIMENTS.md) · [下一阶段](../../vla_project/outputs/VLA-DEMO-001/DAY-CLOSE-20261204/NEXT_TASK.md)。
 
 ## OFFICIAL-011 · 2026-12-04
 

@@ -2,11 +2,11 @@
 
 **10 秒测试未完成。COM4 已关闭，单次授权已用完。** 暂停点为 `AFTER_RX03_CLOSED_NO_REOPEN`。没有重连、上电、主动查询、初始化、扭矩操作、运动、固件操作或训练。本轮由 Windows 报告通信错误。无法判断控制板是否复位，也没有足够证据判断六轴或舵机健康。
 
-[上轮暂停点](M3S-SMOL-TRAIN-002.7-M1-RESUME-001.md) · [F 盘目录](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/rx-20261217T142042Z/) · [Windows 原始记录](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/rx-20261217T142042Z/observations/open.json) · [WSL 独立回读](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/rx-20261217T142042Z/checks/readback.json)
+[上轮暂停点](M3S-SMOL-TRAIN-002.7-M1-RESUME-001.md) · F 盘目录 *(local file)* · Windows 原始记录 *(local file)* · WSL 独立回读 *(local file)*
 
 ## RX03-A · AUTH 与 MANUAL · 已确认
 
-23:20 用户确认此前的现场安全清单，并授权 COM4 单次被动接收 10 秒，0 发送，结束关闭，CAM-001 保持预览。主电源关闭、舵机动力隔离、Type-C 连接、支撑和防坠、净空及物理停止条件按用户现场确认记录，没有独立电气测量。[授权摘要](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/rx-20261217T142042Z/checks/onsite.json)绑定接收代码、解析器与配置摘要。未沿用 RX01 的授权。
+23:20 用户确认此前的现场安全清单，并授权 COM4 单次被动接收 10 秒，0 发送，结束关闭，CAM-001 保持预览。主电源关闭、舵机动力隔离、Type-C 连接、支撑和防坠、净空及物理停止条件按用户现场确认记录，没有独立电气测量。授权摘要 *(local file)*绑定接收代码、解析器与配置摘要。未沿用 RX01 的授权。
 
 ## RX03-B · AUTO · 开口和关闭已验证，接收提前停止
 
@@ -20,7 +20,7 @@
 | 反馈证据 | 应用接收 0 B、发送 0 B，机械臂指令 0 条。无可解码启动行、T1051、六轴样本或配对。无完整驱动计数增量。复位、供电电压、过流、温度、扭矩与舵机通信告警均未知 |
 | 实时预览 | 同一 Windows PID 13044，开口前后相机读帧序号 17481 → 17662，显示确认 5543 → 5601。正式 ROI (560, 4, 1328, 1055)，未另存画面。相机心跳只统计相机进程，不代表整个项目串口计数 |
 
-[开口前身份](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/rx-20261217T142042Z/observations/preflight.json) · [单次尝试凭据](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/rx-20261217T142042Z/observations/attempt.json) · [结束凭据](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/rx-20261217T142042Z/observations/finished.json) · [相机实时状态](/mnt/f/VLA_Resources/SmolVLA/M3S-SMOL-TRAIN-002/static/resume-20261217T134916Z/preview-dk_gi_n0/current.json)
+开口前身份 *(local file)* · 单次尝试凭据 *(local file)* · 结束凭据 *(local file)* · 相机实时状态 *(local file)*
 
 ## RX03-C · STUDY · 错误定位
 

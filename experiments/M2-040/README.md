@@ -43,3 +43,5 @@ Mean inference time including tensor transfers was 131.75 ms in this post-captur
 ## Decision
 
 Keep hardware motion disabled. The next checks concern wrist image timing, joint feedback freshness, measured finger and table geometry, stopping behavior and independent supervision. No unloaded step or autonomous grasp took place. Demo V4 filming is deferred. The planned grasp criterion remains a ball lift of at least 20 mm held for two continuous seconds.
+
+[Experiment archive](../) · [Project documentation](../../docs/)

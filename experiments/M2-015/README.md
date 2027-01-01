@@ -8,3 +8,5 @@
 - metrics.json 包含分阶段误差、最大变化、夹爪时机及几何检查。运动学模拟沿用 M2-014 的估计球半径 22 mm，不代表实测尺寸。
 - tokens.json 为检查点 1000 同一真实输入下六任务和重复第一任务的 token、嵌入哈希和归档误差。visual.json 记录实际模型输入张量指纹。模拟相机与真实相机前处理存在差异。
 - 分析脚本沿用 M2-012 的工作目录、native.sh 与 run.sh。phases.py、metrics15.py、roi_plot.py、report.py 使用原生环境，tokens15.py 与 initial.py 使用离线模型环境。check.cjs 在 M2-015 目录执行。未启动训练或采集。未创建含填充值的训练数据集。
+
+[Experiment archive](../) · [Project documentation](../../docs/)

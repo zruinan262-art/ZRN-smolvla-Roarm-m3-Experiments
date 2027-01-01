@@ -112,3 +112,5 @@ The three historical episodes supply 226 overlapping windows. They have been exa
 [Configuration](config.json) · [Scales](scales.json) · [Weight hashes and trainable modules](checkpoints.json) · [Update log](training.csv) · [Selection panel](selection.csv) · [Per-pass exposure](epochs.csv)
 
 [Screening and data lineage](../M2-035/) · [Closed-loop protocol](../M2-037/) · [Alternative window rules](../M2-038/) · [Portfolio](../../README.md)
+
+[Experiment archive](../) · [Project documentation](../../docs/)

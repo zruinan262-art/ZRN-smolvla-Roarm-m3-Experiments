@@ -69,3 +69,5 @@ I revisited the [six round-six Bullet trials](../M2-039/scenes.csv). At E the to
 Run `python3 experiments/LELAB-005/verify.py` from the repository root. It uses the Python standard library to reconstruct the table from [grouped flags](clearance.csv), cross-check the [earlier scene counts](../M2-039/scenes.csv) and recompute the [latency ratios](../M2-041/benchmark.csv). Each flag is one when its condition occurred anywhere in a window. The TCP flag covers only the five targets. The mesh and lower-bound flags include all segments. Rows count observed combinations, so adding the flag columns would double-count windows.
 
 The checker verifies the published arithmetic. Re-running the model, geometric sweep or camera pairing requires the original local inputs.
+
+[Experiment archive](../) · [Project documentation](../../docs/)

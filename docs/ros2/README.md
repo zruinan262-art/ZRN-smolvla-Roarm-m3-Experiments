@@ -1,3 +1,15 @@
+# ROS 2 and MoveIt 2 for RoArm
+
+For the RoArm-M3-S workspace in this repository, start with the [project setup](../../README.md#reproduce-the-analysis) and [source map](../../src/). Use an isolated environment for model preview. Hardware motion requires calibration and safety checks.
+
+![Demo V1 planning scene in RViz](../evidence/planning.jpg)
+
+[Robot model](../../src/roarm_main/roarm_description/urdf/roarm_m3/roarm_m3.xacro) · [STL meshes](../../src/roarm_main/roarm_description/meshes/roarm_m3/) · [Waveshare workspace](https://github.com/waveshareteam/roarm_ws) · [ROS 2 Humble](https://docs.ros.org/en/humble/) · [MoveIt 2](https://moveit.picknik.ai/humble/index.html)
+
+The original guide below clones [DUDULRX/roarm_ws](https://github.com/DUDULRX/roarm_ws). Its setup and hardware instructions belong to that upstream workspace.
+
+---
+
 ![GitHub top language](https://img.shields.io/github/languages/top/dudulrx/roarm_ws) ![GitHub language count](https://img.shields.io/github/languages/count/dudulrx/roarm_ws)
 ![GitHub code size in bytes](https://img.shields.io/github/languages/code-size/dudulrx/roarm_ws)
 ![GitHub repo size](https://img.shields.io/github/repo-size/dudulrx/roarm_ws) ![GitHub](https://img.shields.io/github/license/dudulrx/roarm_ws) ![GitHub last commit](https://img.shields.io/github/last-commit/dudulrx/roarm_ws)
@@ -491,3 +503,5 @@ controls="controls" width="500" height="300"></video>
 
 <video src="https://github.com/user-attachments/assets/DEVICE-ID" 
 controls="controls" width="500" height="300"></video>
+
+[Project documentation](../) · [Project home](../../README.md)
