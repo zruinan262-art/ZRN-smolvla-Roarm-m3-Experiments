@@ -1,6 +1,6 @@
 # ROS 2 source map
 
-Start with the RoArm-M3-S description, then inspect planning and task code. The source tree includes 14 ROS 2 packages across `roarm_main/` and `roarm_else/`.
+Start with the [RoArm-M3-S model](roarm_main/roarm_description/urdf/roarm_m3/roarm_m3.xacro), then follow the [MoveIt 2 planning stages](roarm_main/roarm_moveit_mtc_demo/src/pick_place_task.cpp) from approach to placement. The source tree includes 14 ROS 2 packages across `roarm_main/` and `roarm_else/`.
 
 ![Planning in RViz](../docs/evidence/planning.jpg)
 
