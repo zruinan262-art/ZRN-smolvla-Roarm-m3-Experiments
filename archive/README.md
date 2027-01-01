@@ -1,6 +1,6 @@
 # Project history
 
-These records document how the work developed from ROS 2 exercises to a single-arm SmolVLA study. Start with the [quick start](../docs/quickstart/) for current instructions or the [experiment archive](../experiments/) for published evidence.
+The [ROS 2 learning notes](learning_records/INDEX.md) and [early demos](../docs/demos/) trace the project from motion planning to recording demonstrations on the physical arm. For current instructions and results, see the [quick start](../docs/quickstart/) and the [experiment archive](../experiments/).
 
 | Period | What to read | Records |
 |---|---|---|
