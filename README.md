@@ -137,14 +137,6 @@ I suspected the gripper wasn’t opening far enough, so I made it open wider in 
 
 Controlled comparisons showed that the current gripper angle affects the actions SmolVLA predicts for the other five joints. I’m now studying how to coordinate those joints so the fingers reach opposite sides of the ball before closing.
 
-### From simulation to the physical arm
-
-After seven rounds of fine-tuning, SmolVLA has yet to grasp the red ball on its own in simulation. Round seven did not improve the timing of gripper opening, so I’m continuing with the round-six model (R6).
-
-During stationary tests on the physical arm, I found that the computer sometimes paired fresh joint readings with older camera frames. I’m checking the timing of both cameras against the joint feedback so the images and the arm pose describe the same moment.
-
-**I will enable motion only after calibration and safety checks are complete.**
-
 <details>
 <summary>Explore the experiment records and data</summary>
 
@@ -157,8 +149,6 @@ During stationary tests on the physical arm, I found that the computer sometimes
 ## 06 · Quick start and reproduction guide
 
 I ran the [first arm simulation](vla_project/outputs/VLA-DEMO-001/DEMO-V1-FINAL-ARCHIVE-001/03_ENVIRONMENT.md) on [Ubuntu 22.04 LTS](https://releases.ubuntu.com/22.04/) under [WSL 2](https://learn.microsoft.com/en-us/windows/wsl/install) on Windows.
-
-**You can start without a robot.** Recalculate the results in Python or run a simulated pick-and-place task on your CPU. Click any screenshot below to enlarge it.
 
 ### Software in action
 
